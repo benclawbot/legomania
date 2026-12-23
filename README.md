@@ -102,3 +102,6 @@ These are native WebGL2 frames from the release candidate: eleven captured at ac
 | ![B1 race](docs/screens/B1-race.webp) | ![B2 race](docs/screens/B2-race.webp) | ![B3 race](docs/screens/B3-race.webp) |
 
 [Actual inverted driving frame](docs/screens/K1-inversion.webp) · [Irradiance enabled](docs/screens/K1-with-bounce.webp) · [Irradiance disabled](docs/screens/K1-without-bounce.webp). The native rendering test uses a desktop software WebGL implementation; not a phone frame-rate benchmark.
+
+### Compatibility renderer
+The Canvas fallback now uses a compact mirrored scene pass masked to visible asphalt, so glossy road highlights, nearby scenery and boost reflections remain visible even without WebGL2. Compare [actual compatibility frame](docs/screens/K1-canvas-gloss.webp) with [mirror disabled](docs/screens/K1-canvas-no-mirror.webp), [boost](docs/screens/K1-canvas-boost.webp), and [WebGL2 start grid](docs/screens/K1-webgl-gloss.webp). Graphics settings report the active renderer.

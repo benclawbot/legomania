@@ -3,7 +3,7 @@ import type {Vec3,TrackSample,WorldId} from '../core/contracts';
 
 export type Shape='brick'|'tile'|'stud'|'tube'|'ball'|'cone'|'ring'|'wedge';
 export type Part={shape:Shape;p:Vec3;size:Vec3;color:number;q:Quat;detail:number;tag?:string};
-export type Tri={a:Vec3;b:Vec3;c:Vec3;color:number;na?:Vec3;nb?:Vec3;nc?:Vec3};
+export type Tri={a:Vec3;b:Vec3;c:Vec3;color:number;na?:Vec3;nb?:Vec3;nc?:Vec3;gloss?:boolean};
 export type Quat={x:number;y:number;z:number;w:number};
 export const V=(x=0,y=0,z=0):Vec3=>({x,y,z});
 export const I:Quat={x:0,y:0,z:0,w:1};

@@ -27,7 +27,7 @@ Final source additionally includes exact 120Hz checkpoint event timestamps in pe
 Public smoke test: real keyboard acceleration reached 180 km/h and the first checkpoint in 4.275s. That live check exposed reversed corner chevrons; the follow-up corrected both left/right (flat and banked) arrows, now covered by a 72nd geometry regression test.
 
 ## Brick Festival V3 release checks (24 Dec 2026)
-- 138/138 automated tests in 16 suites, strict TypeScript and production Vite build passed.
+- 140/140 automated tests in 16 suites, strict TypeScript and production Vite build passed.
 - Twelve sampled, validated physical closed circuits: 36 author laps (114.283–125.846 s each); all 36 assisted digital-input laps complete, zero crashes. 180 rival races / 540 AI laps complete without crash or DNF; independent 1/3/5-lap clocks and full-lap timing preserved.
 - 42 seeded future daily courses completed without crashes. Track workshop supports all twelve editable full-size templates, 640 closed-route pieces, LM2 format plus unchanged legacy LM1 compatibility; exact closed seam validated.
 - Managed browser tested actual rival flow, three-lap solo, separate one/five-lap PBs and ghosts across reloads, 401-piece template load/undo, 489 m rookie one-lap creator certification and LM2 import. Menu inspected at desktop, 390×844 and 844×390, including keyboard focus/navigation. Game source is unchanged by test-only QA actions.
@@ -35,3 +35,6 @@ Public smoke test: real keyboard acceleration reached 180 km/h and the first che
 - Native audio: 13 original sample-based console-style scores, 16 isolated event SFX, 12 mixed-rate tests; no clipping and exact digital silence when muted/paused. See audio/README.md for source/license details.
 - Legacy saves stay intact under the old key; new circuit records use versioned compact pose/input storage. All 36 simulated record variants round-tripped losslessly.
 - Physical phone performance, physical controller orientation/tilt and physical speaker output were not verified. Concept hero artwork is intentionally labeled; actual screenshots are not the concept image.
+
+### Final compatibility-renderer fix
+The owner identified that the managed Chromium grid frame was missing the polished road appearance. The final build adds a depth-masked second mirrored scene pass to Canvas, material texture/shadow cues and softer wide boost tails. Both real WebGL2 and Canvas now show distinctive glossy road reflections, with reflection disabled on inverted ribbon surfaces. All 12 native GPU and 12 Canvas regression scenes and 13 rendering tests passed; normal managed browser grid retested with clear gantry/barrier/car reflections and no app failure. Physical Android FPS remains unverified.

@@ -12,7 +12,7 @@ export function makeStage(track:Track):Stage{
  const floor=Math.min(mY-4.4,minRibbonY-1.0), extent={minX,maxX,minZ,maxZ}, cells=new Map<string,Chunk>();
  function cell(p:Vec3){const gx=Math.floor(p.x/60),gz=Math.floor(p.z/60),gy=Math.floor(p.y/60),key=gx+':'+gy+':'+gz;let c=cells.get(key);if(!c){c={center:V(gx*60+30,gy*60+30,gz*60+30),radius:58,parts:[],tris:[]};cells.set(key,c);chunks.push(c)}return c}
  function addParts(ps:Part[]){for(const p of ps){const c=cell(p.p);c.parts.push(p);c.radius=Math.max(c.radius,Math.hypot(c.center.x-p.p.x,c.center.y-p.p.y,c.center.z-p.p.z)+Math.max(p.size.x,p.size.y,p.size.z)*.72)}}
- function quad(c:Chunk,a:Vec3,b:Vec3,d:Vec3,e:Vec3,color:number,startNormal?:Vec3,endNormal?:Vec3){c.tris.push({a,b:b,c:d,color,na:startNormal,nb:endNormal,nc:endNormal},{a,b:d,c:e,color,na:startNormal,nb:endNormal,nc:startNormal});for(const p of [a,b,d,e])c.radius=Math.max(c.radius,Math.hypot(p.x-c.center.x,p.y-c.center.y,p.z-c.center.z))}
+ function quad(c:Chunk,a:Vec3,b:Vec3,d:Vec3,e:Vec3,color:number,startNormal?:Vec3,endNormal?:Vec3,gloss=false){c.tris.push({a,b:b,c:d,color,na:startNormal,nb:endNormal,nc:endNormal,gloss},{a,b:d,c:e,color,na:startNormal,nb:endNormal,nc:startNormal,gloss});for(const p of [a,b,d,e])c.radius=Math.max(c.radius,Math.hypot(p.x-c.center.x,p.y-c.center.y,p.z-c.center.z))}
  // Track-wide 2D spatial hash. Local queries stay bounded on long closed circuits;
  // every sample is indexed, including inversions and elevated returns. Decorations are
  // rejected against all nearby lanes, not just their nominal originating block.
@@ -28,10 +28,10 @@ export function makeStage(track:Track):Stage{
  function free(x:number,z:number,r:number){return !routeBlock(x,z,r+1.05)&&!eachNear(placements,x,z,r+31,p=>(p.x-x)**2+(p.z-z)**2<(p.r+r+.70)**2);}
  function reserve(x:number,z:number,r:number){const k=key(x,z),list=placements.get(k);if(list)list.push({x,z,r});else placements.set(k,[{x,z,r}]);}
  // Same exact sampler as the solver: the whole ribbon deforms with banking, hill height and inversions.
- function strip(a:TrackSample,b:TrackSample,x0:number,x1:number,y0:number,y1:number,co:number){const dx=x1-x0,dy=y1-y0,face=(v:TrackSample)=>dy===0?(dx>0?v.up:scale(v.up,-1)):dx===0?(dy<0?v.right:scale(v.right,-1)):unit(add(scale(v.up,dx),scale(v.right,-dy)));quad(cell(a.pos),basis(a,x0,y0),basis(b,x0,y0),basis(b,x1,y1),basis(a,x1,y1),co,face(a),face(b))}
+ function strip(a:TrackSample,b:TrackSample,x0:number,x1:number,y0:number,y1:number,co:number,gloss=false){const dx=x1-x0,dy=y1-y0,face=(v:TrackSample)=>dy===0?(dx>0?v.up:scale(v.up,-1)):dx===0?(dy<0?v.right:scale(v.right,-1)):unit(add(scale(v.up,dx),scale(v.right,-dy)));quad(cell(a.pos),basis(a,x0,y0),basis(b,x0,y0),basis(b,x1,y1),basis(a,x1,y1),co,face(a),face(b),gloss)}
  // A tangible launch apron supports the rear axle with the start gate exactly on s=0.
  const entry=sampleTrack(track,0),apron=(z:number):TrackSample=>({...entry,pos:basis(entry,0,0,z)});
- if(!track.closed)for(let i=-12;i<0;i+=2){const a=apron(i),b=apron(i+2);strip(a,b,-hw,hw,0,0,P.road);for(const j of [-1,1])strip(a,b,j*(hw-.72),j*hw,.14,.14,i%4?P.edge:0xffedcf)}
+ if(!track.closed)for(let i=-12;i<0;i+=2){const a=apron(i),b=apron(i+2);strip(a,b,-hw,hw,0,0,P.road,true);for(const j of [-1,1])strip(a,b,j*(hw-.72),j*hw,.14,.14,i%4?P.edge:0xffedcf)}
  let idx=0;
  for(const block of track.blocks){
   const {code,start,end}=block,stunt=['LOOP','CORK','WALL'].includes(code),n=Math.max(1,Math.ceil((end-start)/(stunt?.95:2.35)));
@@ -39,11 +39,11 @@ export function makeStage(track:Track):Stage{
    const a=sampleTrack(track,start+(end-start)*j/n),b=sampleTrack(track,start+(end-start)*(j+1)/n),m=sampleTrack(track,(a.s+b.s)/2); if(!m.ground)continue;
    const rc=code==='SOAP'?0x6da9b1:code==='JAM'?0x9c4955:code==='BOOST'?0x2e6b69:code==='SPRING'?0x497774:stunt?lerpColor(P.road,0x263343,.10):P.road;
    const mould=Math.floor((a.s+b.s)/16)%2;
-   strip(a,b,-hw,hw,0,0,shade(rc,mould?.98:1.035));
+   strip(a,b,-hw,hw,0,0,shade(rc,mould?.98:1.035),true);
    // Slim longitudinal mould channels and two safety shoulders leave a calm, high-contrast racing line.
    if(!['SOAP','JAM','BOOST','SPRING'].includes(code))for(const side of [-1,1]){
-    strip(a,b,side*(hw-1.95),side*(hw-1.34),.007,.007,shade(rc,1.15));
-    strip(a,b,side*(hw-3.4),side*(hw-3.32),.009,.009,shade(rc,.78));
+    strip(a,b,side*(hw-1.95),side*(hw-1.34),.007,.007,shade(rc,1.15),true);
+    strip(a,b,side*(hw-3.4),side*(hw-3.32),.009,.009,shade(rc,.78),true);
    }
    // Actual sampled road edges: thick, brightly molded side faces and continuous underside.
    // No raised geometry within driving width except the original peripheral curb.

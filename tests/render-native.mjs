@@ -39,10 +39,17 @@ for(const id of ids){
  if(!soft){const v=backend.festival.gain,old=v.value;v.value=0;backend.lastMirror=-1;draw(frozen);const none=shot(id+'-without-bounce');v.value=old;backend.lastMirror=-1;draw(frozen);gi=delta(none,shot(id+'-with-bounce'));if(gi.changedPixelFraction<.001)throw Error('No visible first-bounce delta '+id);}
  if(!soft&&settings.quality==='low'&&stats.roadReflection)throw Error('Low mode paid for a planar reflection');
  if(stats.jetPairs!==3||dj.changedPixelFraction<.0002||tm.changedPixelFraction<.0001)throw Error('Missing live exhaust effect '+id+': '+JSON.stringify({stats,dj,tm}));
- if(loop){render.cam=null;frame(sample(tr,(loop.start+loop.end)*.5));shot(id+'-inversion');if(!soft&&render.diagnostics().roadReflection)throw Error('Crown incorrectly samples a planar reflection '+id);if(process.env.DEBUG_INVERSION&&!soft){const bb=render.backend,sh=bb.gl.shadowMap.enabled;bb.gl.shadowMap.enabled=false;bb.lastMirror=-1;draw(last);shot(id+'-inversion-noshadow');bb.gl.shadowMap.enabled=sh;
+ if(loop){render.cam=null;frame(sample(tr,(loop.start+loop.end)*.5));shot(id+'-inversion');if(render.diagnostics().roadReflection)throw Error('Crown incorrectly samples a planar reflection '+id);if(process.env.DEBUG_INVERSION&&!soft){const bb=render.backend,sh=bb.gl.shadowMap.enabled;bb.gl.shadowMap.enabled=false;bb.lastMirror=-1;draw(last);shot(id+'-inversion-noshadow');bb.gl.shadowMap.enabled=sh;
  const oldGain=bb.festival.gain.value;bb.festival.gain.value=0;bb.lastMirror=-1;draw(last);shot(id+'-inversion-nogi');bb.festival.gain.value=oldGain;
  const snap={...last,shadow:null};draw(snap);shot(id+'-inversion-nomirror');}}
- render.cam=null;frame(sample(tr,6));shot(id+'-grid');
+ render.cam=null;frame(sample(tr,6));const grid=shot(id+'-grid'),gridPose={...last},gridStats=render.diagnostics();let reflectionDelta;
+ if(soft||settings.quality!=='low'){
+  if(soft){backend.reflectionEnabled=false;draw(gridPose);backend.reflectionEnabled=true;}
+  else{const saved=backend.roadReflection;backend.roadReflection=()=>{backend.festival.showReflection.value=0};draw(gridPose);backend.roadReflection=saved;}
+  const flat=shot(id+'-grid-no-reflection');reflectionDelta=delta(grid,flat);
+  draw(gridPose);
+  if(gridStats.roadReflection&&reflectionDelta.changedPixelFraction<.002)throw Error('Grid reflection did not affect visible road '+id);
+ }
  // Other public gallery viewpoints use actual fixed-tick drives, rather than placing a car in mid-air.
  if(process.env.VIEWS==='1'){
   const select={K1:['LOOP','TOAST'],K2:['J2','CORK'],K3:['J3','TOAST'],Y1:['J1','CORK'],Y2:['LOOP','LOG'],Y3:['CHOMP','CAN'],A1:['FAN','CORK'],A2:['CAN','J3'],A3:['WALL','FAN'],B1:['SOAP','J2'],B2:['DUCK','WALL'],B3:['CORK','CAN']}[id];
@@ -53,6 +60,6 @@ for(const id of ids){
    gallery.push({file:id+'-'+sh.key,camera:sh.cam,tick:actual.tick,at:actual.s,airborne:actual.airborne,speed:actual.speed});
   }if(actual.finished)break}settings.camera='chase';writeFileSync(out+'/'+id+'-drive.json',JSON.stringify(gallery));}
  if(bench)for(let i=0;i<18;i++)frame(sample(tr,near+i*.55,0,.6),1/60);
- const item={id,buildMs:build,stats,boostDelta:dj,motionDelta:tm,giDelta:gi,drawWallMs:times.map(n=>+n.toFixed(1))};console.log(JSON.stringify(item));report.tracks.push(item);backend.frame=original;
+ const item={id,buildMs:build,stats,gridStats,reflectionDelta,boostDelta:dj,motionDelta:tm,giDelta:gi,drawWallMs:times.map(n=>+n.toFixed(1))};console.log(JSON.stringify(item));report.tracks.push(item);backend.frame=original;
 }
 render.dispose();sc?.destroy();report.errors=errors;writeFileSync(out+'/report.json',JSON.stringify(report,null,2));if(errors.some(e=>/shader error|GL_INVALID|program.*not valid|compile_status|invalid_operation/i.test(e)))process.exitCode=2;

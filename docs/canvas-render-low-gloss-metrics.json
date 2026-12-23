@@ -1,0 +1,140 @@
+{
+  "native": "Canvas CPU",
+  "resolution": [
+    960,
+    540
+  ],
+  "settings": {
+    "music": 0.45,
+    "effects": 0.8,
+    "quality": "low",
+    "camera": "chase",
+    "reducedMotion": false,
+    "colorblind": false,
+    "tilt": false,
+    "sensitivity": 1,
+    "autoThrottle": true,
+    "steeringAssist": true,
+    "keys": {
+      "left": "ArrowLeft",
+      "right": "ArrowRight",
+      "gas": "ArrowUp",
+      "brake": "ArrowDown",
+      "restart": "KeyR",
+      "respawn": "Enter",
+      "camera": "KeyC",
+      "pause": "Escape"
+    }
+  },
+  "tracks": [
+    {
+      "id": "K1",
+      "buildMs": 626,
+      "stats": {
+        "kind": "Canvas perspective",
+        "drawCalls": 13775,
+        "triangles": 27406,
+        "instances": 1035,
+        "pixelRatio": 1,
+        "giProbes": 16236,
+        "giRays": 422136,
+        "giBytes": 389664,
+        "giBakeMs": 327,
+        "activeChunks": 20,
+        "jetPairs": 3,
+        "roadReflection": true,
+        "reflectionDraws": 1019,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 117,
+        "world": "kitchen",
+        "track": "K1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "Canvas perspective",
+        "drawCalls": 8802,
+        "triangles": 17606,
+        "instances": 836,
+        "pixelRatio": 1,
+        "giProbes": 16236,
+        "giRays": 422136,
+        "giBytes": 389664,
+        "giBakeMs": 327,
+        "activeChunks": 16,
+        "jetPairs": 0,
+        "roadReflection": true,
+        "reflectionDraws": 619,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 117,
+        "world": "kitchen",
+        "track": "K1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 1.955,
+        "changedPixelFraction": 0.1078
+      },
+      "boostDelta": {
+        "meanRGB": 1.557,
+        "changedPixelFraction": 0.0319
+      },
+      "motionDelta": {
+        "meanRGB": 0.513,
+        "changedPixelFraction": 0.0267
+      },
+      "drawWallMs": [
+        311.6,
+        226.4,
+        98.5,
+        110.9,
+        122.1,
+        85.3,
+        26.2,
+        27.7,
+        45.9,
+        71.5,
+        109.6,
+        95.9,
+        134.1,
+        50.9,
+        53.1,
+        74.4,
+        135.5,
+        110.2,
+        171.2,
+        105.2,
+        100.5,
+        67.3,
+        71.1,
+        40.2,
+        49.5,
+        102,
+        58.8,
+        59.8
+      ]
+    }
+  ],
+  "errors": []
+}

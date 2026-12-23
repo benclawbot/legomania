@@ -101,8 +101,8 @@ export class FestivalLighting{
        vec3 eye=normalize(cameraPosition-festivalWorld);float fres=pow(1.-abs(dot(roadN,eye)),1.7);
        // Only the local tangent sheet reflects, never the other side of a corkscrew.
        float lumRef=dot(ref.rgb,vec3(.2126,.7152,.0722));
-       float mask=reflectWeight*valid*border*(.025+.17*fres)*ref.a*smoothstep(.15,.77,lumRef);
-       outgoingLight=mix(outgoingLight,outgoingLight*.66+ref.rgb*.91,mask);
+       float mask=reflectWeight*valid*border*(.09+.37*fres)*ref.a*smoothstep(.065,.58,lumRef);
+       outgoingLight=mix(outgoingLight,outgoingLight*.79+ref.rgb*1.05,mask);
       }
      }
      for(int i=0;i<4;i++){if(jetHead[i].w>.001){vec3 ax=jetAxis[i],v=festivalWorld-jetHead[i].xyz;float along=clamp(dot(v,ax),0.,4.2);

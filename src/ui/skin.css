@@ -108,3 +108,5 @@
  .lm-festival-art{height:clamp(138px,28vh,260px)}
  .lm-festival-title{font-size:clamp(38px,11vw,64px)}
 }
+
+.lm-graphics-tip{margin:7px 0 12px;color:#bcd9ff;font-size:.84rem;line-height:1.45}.lm-graphics-tip b{color:#ffdc43}
