@@ -12,16 +12,36 @@ test('K1 normal entry, real-input bot, results, instant retry & campaign reload'
  await page.reload();await expect(page.getByTestId('world-tour')).toBeVisible();await page.getByTestId('world-tour').click();await page.getByTestId('track-K1').click();
  await expect(page.getByText('Personal best:',{exact:false})).toContainText(/\d+:\d+\.\d+/);expect(errors).toEqual([]);
 });
-test('all 12 campaign courses run from browser and four world screenshots',async({page})=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/?qa=1');
- await expect(page.getByTestId('quick-race')).toBeVisible();
- for(const id of ['K1','K2','K3','Y1','Y2','Y3','A1','A2','A3','B1','B2','B3']){
-   await page.evaluate(id=>window.__legomania.track(id),id);await page.evaluate(()=>window.__legomania.step(700));
-   if(id.endsWith('1'))await page.screenshot({path:'docs/screens/'+id+'.png'});
-   const result=await page.evaluate(()=>window.__legomania.runBot());expect(result.finished,id).toBe(true);
- }
- expect(errors).toEqual([]);
-});
+// Separate worlds so a slow software GPU on CI cannot consume the entire
+// campaign test's time budget. The QA mid-route action holds the *actual*
+// rendered race frame, and the finish action uses the same 120 Hz solver.
+for (const [world, ids] of [
+ ['Kitchen', ['K1','K2','K3']],
+ ['Yard', ['Y1','Y2','Y3']],
+ ['Attic', ['A1','A2','A3']],
+ ['Bath', ['B1','B2','B3']],
+] as const) {
+ test(world+' — all three campaign tracks and real renderer screenshot',async({page},testInfo)=>{
+   test.setTimeout(180_000);
+   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/?qa=1');
+   await expect(page.getByTestId('quick-race')).toBeVisible();
+   await page.getByTestId('qa-course').selectOption(ids[0]);
+   await page.getByRole('button',{name:'Advance to mid-route'}).click();
+   await expect(page.getByTestId('qa-report')).toContainText('Mid-route frame held');
+   expect(await page.evaluate(()=>window.__legomania.state().course)).toBe(ids[0]);
+   await page.locator('.lm-qabench[open] > summary').click();
+   await page.screenshot({path:testInfo.outputPath(ids[0]+'.png'),timeout:60_000});
+   await page.locator('.lm-qabench > summary').click();
+   await page.getByRole('button',{name:'Drive bot to finish'}).click();
+   await expect(page.getByTestId('qa-report')).toContainText('Finished · '+ids[0]);
+   for(const id of ids.slice(1)){
+     const result=await page.evaluate(id=>window.__legomania.runBot(id),id);
+     expect(result.finished,id).toBe(true);
+     expect(result.screen,id).toBe('results');
+   }
+   expect(errors).toEqual([]);
+ });
+}
 test('brick lab templates, shapes, movement, stickers, undo, reload and render',async({page})=>{
  await page.goto('/?qa=1&persist=1');await page.getByRole('button',{name:'Garage',exact:true}).click();await page.getByTestId('brick-builder').click();
  await expect(page.getByTestId('customization')).toBeVisible();

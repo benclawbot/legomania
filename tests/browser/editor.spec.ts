@@ -9,6 +9,9 @@ async function runCurrentRace(page:Page){
 }
 async function openWorkshop(page:Page){
   await page.goto('/?qa=1');
+  // The QA bench is not part of the player-facing editor and may cover its narrow-screen actions.
+  await page.locator('.lm-qabench[open] > summary').click();
+  await expect(page.locator('.lm-qabench')).not.toHaveAttribute('open','');
   await page.getByRole('button',{name:'Track editor',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Track Workshop',exact:true})).toBeVisible();
 }
