@@ -1,0 +1,161 @@
+{
+  "license": "CC0-1.0",
+  "sampleRate": 32000,
+  "processing": "Trim pre-roll; mono 32 kHz PCM16; HP/LP, selective drum/bass/guitar amp processing, small fades, peak normalization; no songs imported.",
+  "sources": {
+    "bd": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr1.flac",
+      "midi": null,
+      "sourceSha256": "27b2a5a46b0c361f5712c76f577076270edbb019c9c9df5b4de2d25e853ed52d",
+      "pcmSha256": "d19e968c04331866adf913bf2585324373eb4607c094f0eb2395bb6a22e83fb6",
+      "frames": 14400,
+      "sampleRate": 32000
+    },
+    "sn": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/snaremic/snare/snaremic_snare_center_vl30.flac",
+      "midi": null,
+      "sourceSha256": "1cce17dabeb1654657ef3426686e8445967285689de32aec803eceda2bbb455a",
+      "pcmSha256": "f98b11f885c2c53f74ec494e34cbdbb815ff1e21fcdc8b8299aa592e3d974b7d",
+      "frames": 14400,
+      "sampleRate": 32000
+    },
+    "ch": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/hh/mid_hh_closed_vl3_rr2.flac",
+      "midi": null,
+      "sourceSha256": "4d4239f3050af8ec5284ee94bd914c1726a41b0c5375552c2c3f67ff5767c228",
+      "pcmSha256": "992a973233f8aa4af0ba87704988f9372bdf26dd5b2d09806efa1ac322e7a472",
+      "frames": 6080,
+      "sampleRate": 32000
+    },
+    "oh": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/hh/mid_hh_open_vl3_rr2.flac",
+      "midi": null,
+      "sourceSha256": "1e0a8a27ca3d93d07285b23eacc271ed720fc63efb980ee06e871ff7ffb4b66c",
+      "pcmSha256": "1b5c526162f942a14935fad0e7392ca678f58d29b64eb98f0b29ea9c533d82ba",
+      "frames": 20800,
+      "sampleRate": 32000
+    },
+    "ht": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/htom/mid_htom_center_vl14.flac",
+      "midi": null,
+      "sourceSha256": "601e9e952fc42b84d584927bc2b5b1cac0352b53108becad556167f18765c195",
+      "pcmSha256": "ba60a3bbb7bfd437426aa48372ca844b9cb069364d8564c1c5401a2ae86a332e",
+      "frames": 18240,
+      "sampleRate": 32000
+    },
+    "lt": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/ltom/mid_ltom_center_vl14.flac",
+      "midi": null,
+      "sourceSha256": "2ab8978ecfa614f6daba09d55e259375f60f0716f5827f4e40c9cc23a95c40a3",
+      "pcmSha256": "4c55f901a275de74614c17aa5fa230e700c544b175c6e8c1e0efbcf058c0c71a",
+      "frames": 21760,
+      "sampleRate": 32000
+    },
+    "cy": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/crash/mid_crash_crash_vl3_rr1.flac",
+      "midi": null,
+      "sourceSha256": "0469cb31e5228e084d839e425f76efaea093bc18b23fa3fe405d26705182024d",
+      "pcmSha256": "2f32ec9737163d8b5b1a417593836d1097f44c372c571eb44f14845ac37e9843",
+      "frames": 48000,
+      "sampleRate": 32000
+    },
+    "ri": {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "path": "Samples/mid/ride/mid_ride_ride_vl3_rr1.flac",
+      "midi": null,
+      "sourceSha256": "3ba4ca0d97b7a4298d345af6855d4713db73ec4b748209e3857b77dc69fa641a",
+      "pcmSha256": "62b30e9ca060b7486da28588a4ad78f365493043f2d13d0637354752d112cc8e",
+      "frames": 28160,
+      "sampleRate": 32000
+    },
+    "flute": {
+      "repo": "sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "path": "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav",
+      "midi": 72,
+      "pitchBasis": "Verified spectral fundamental; author C-index names are octave-shifted relative to MIDI convention.",
+      "sourceSha256": "e88a0ff35e6b8c29fd88bc778a4c817d955b2c3a2934def97a7d093b72e2ae97",
+      "pcmSha256": "d860f2ba3e60727075e4d58e80347e54716855ebf5de90690638def5cbb5b655",
+      "frames": 57600,
+      "sampleRate": 32000
+    },
+    "brass": {
+      "repo": "sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav",
+      "midi": 84,
+      "pitchBasis": "Verified spectral fundamental; author C-index names are octave-shifted relative to MIDI convention.",
+      "sourceSha256": "ba7dc7050f277c5bba6c59a6dd330c2d50e29dc1d97bd19fb6bcbba4a8cad4d5",
+      "pcmSha256": "c10818b0212a0a3d713b05c3992794df60511e157db471a2a68bf0baa788eda0",
+      "frames": 54400,
+      "sampleRate": 32000
+    },
+    "strings": {
+      "repo": "sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+      "midi": 72,
+      "pitchBasis": "Verified spectral fundamental; author C-index names are octave-shifted relative to MIDI convention.",
+      "sourceSha256": "5857387b40c412f756ef281c1171247664432a4e5078c98142d595d15cd92ef9",
+      "pcmSha256": "5b92af6f0a4f91003f0bb4f1e7a94115fd4b86f1306dc31d6916dbc153d35b17",
+      "frames": 73600,
+      "sampleRate": 32000
+    },
+    "piano": {
+      "repo": "sgossner/VCSL",
+      "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v3_rr1_Player.wav",
+      "midi": 72,
+      "pitchBasis": "Verified spectral fundamental; author C-index names are octave-shifted relative to MIDI convention.",
+      "sourceSha256": "eb5faca3331cd32f15f6a2302dba69b073a2ca600fed606bf456e60260d06e5b",
+      "pcmSha256": "0f2083ebdd7ad902e7116e88c1282e6f14229139cb47a8e1de7e2b008d771e23",
+      "frames": 51200,
+      "sampleRate": 32000
+    },
+    "bassPick": {
+      "repo": "freepats/electric-bass-YR",
+      "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+      "path": "samples/pick/C.flac",
+      "midi": 36,
+      "sourceSha256": "82401893346e48108ae217deead6cd228da1e305e74227ade91c1e7c2e0c0d95",
+      "pcmSha256": "99e8ee872bb1764adf4ffd6893727ea47439a495fb1aee758734484c384c02d5",
+      "frames": 36800,
+      "sampleRate": 32000
+    },
+    "bassFinger": {
+      "repo": "freepats/electric-bass-YR",
+      "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+      "path": "samples/finger/C.flac",
+      "midi": 36,
+      "sourceSha256": "e612eaeec3e502fa6a90382c698b2c4fa41d9ca5ed8f775a9a207beb9609a6f9",
+      "pcmSha256": "96f10f9babb803578a18bd8f3e51d268b879e90f0020536b8493f25fc7f5521d",
+      "frames": 36800,
+      "sampleRate": 32000
+    },
+    "guitarSample": {
+      "repo": "sfzinstruments/karoryfer.emilyguitar",
+      "commit": "b4920dc662fd9cad6dcaccdeecffdd91c8725d8c",
+      "path": "notes/c4_f_rr1.wav",
+      "midi": 60,
+      "sourceSha256": "3caf8ba2f821b2c1ca013fddffc2d66a7bacbf109cb9a0dcbc4002540a26a5b3",
+      "pcmSha256": "61798886d1acf0f7560126a206aa70fdc04e8e3ebfbea9d2da6cbe72f68e1453",
+      "frames": 41600,
+      "sampleRate": 32000
+    }
+  }
+}

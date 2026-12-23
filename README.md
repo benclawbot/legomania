@@ -1,10 +1,10 @@
 # Legomania
 
-![Legomania — actual in-engine world gallery](docs/legomania-hero.webp)
+![Legomania — Brick Festival concept-art hero](docs/legomania-hero.webp)
 
-**Tiny cars, massive stunts.** An original, browser-based toy-brick time-attack racer. Race through four giant household worlds, chase medal ghosts, survive magnetic loops, jump over gaps, build your own courses, and customize a car and driver brick by brick.
+**Tiny cars, massive stunts.** An original browser-based toy-brick arcade racer. The Brick Festival edition has twelve full-length closed circuits, magnetic vertical loops and corkscrews, AI rivals, lap records, a track workshop and a brick-by-brick car and driver builder. The hero above is clearly labeled concept artwork; actual in-engine views are shown below.
 
-Legomania is a user-selected independent project title. All models, logos, textures, music and effects are original procedural assets; no affiliation, endorsement or use of third-party character art is claimed.
+Legomania is a user-selected independent project title. All geometry, logos, textures and track music are original procedural assets; some sound effects use credited freely reusable source audio; no affiliation, endorsement or use of third-party character art is claimed.
 
 **Play:** [Legomania browser game](https://legomania.benclawbot.chatgpt.site/)
 
@@ -28,14 +28,16 @@ npm run build
 - **Gamepad:** left stick, right/left triggers, Y/B, right stick click, Start.
 - **Touch:** steering zones or optional calibrated tilt; brake button, auto throttle by default.
 - Brake and steer at speed to drift; release for a charged burst. Keep sufficient speed through magnetic walls and loops.
+- Steering assistance is enabled by default: gentle line and edge recovery helps beginners. Turn it off in Settings for the original manual handling.
 
 ## Modes
 
-- 12 campaign courses across Kitchen Chaos, Toy Yard, Attic Space and Bath Splash.
-- Time attack with personal-best and medal-pace ghosts; local progress and unlocks.
+- 12 distinct closed-lap campaign courses across four festival districts. Default 3 laps, optional 1 or 5. Each author lap is around two minutes at the calibrated racing pace.
+- Time attack with personal-best and medal-pace ghosts, ordered checkpoints, continuous lap timing and route/lap-count versioned local records.
+- **Race Rivals:** drive against solid AI-controlled toy cars in a separate exhibition race, with a position indicator and finish standings.
 - A deterministic daily challenge certified by the autonomous driver before offering.
-- Pass-and-play party time trials for 2–4 drivers, 90 seconds each.
-- Track editor with snapping, geometry validation, selected-block practice, undo/redo and compressed share codes. A full creator finish certifies your route and author time.
+- Pass-and-play party time trials for 2–4 drivers with a time budget adapted to full circuits.
+- Track editor with snapping, geometry validation, selected-block practice, undo/redo and compressed share codes. A full creator lap certifies your closed route and author time. LM2 codes retain closed-circuit mode; legacy LM1 sprints remain importable, explicitly labeled, and cannot be confused with circuit records.
 - **Brick Lab:** choose a car and original driver template, add/edit bricks, rotate, recolor, apply original racing stickers, and save into your next race. The base chassis and physics remain fixed to preserve fairness.
 
 ## Architecture
@@ -55,12 +57,48 @@ npm run test:browser
 
 Use F3 for an unranked physics tuning bench. The `?qa=1` test interface uses isolated local records; do not mistake synthetic replay evidence for physical-device performance. See `SPEC.md` for the revised full brief and `DECISIONS.md` for design decisions and verified limitations.
 
-## World gallery
+## Circuit catalogue
 
-| Kitchen Chaos | Toy Yard |
-|---|---|
-| ![Kitchen](docs/screens/kitchen.jpg) | ![Yard](docs/screens/yard.jpg) |
-| **Attic Space** | **Bath Splash** |
-| ![Attic](docs/screens/attic.jpg) | ![Bath](docs/screens/bath.jpg) |
+Measured by the actual fixed-step author-driving simulation. Distances are geometric arc lengths; lap times are not multiplied. Maps mark start/finish, ordered checkpoints and stunt features.
 
-These are software-rendered frames from the actual game, not concept art. The GPU renderer uses original procedural glossy materials.
+
+| Circuit | Length | Mean lap | Route map |
+|---|---:|---:|---|
+| Syrup Speedway | 7.83 km | 116.5 s | [Map](docs/maps/K1.svg) |
+| Jam Jar Junction | 7.70 km | 118.4 s | [Map](docs/maps/K2.svg) |
+| Toaster Rocket GP | 8.16 km | 124.1 s | [Map](docs/maps/K3.svg) |
+| Sandcastle Ribbon | 7.79 km | 116.3 s | [Map](docs/maps/Y1.svg) |
+| Timberline Bowl | 7.82 km | 118.3 s | [Map](docs/maps/Y2.svg) |
+| Dinosaur Quarry | 8.01 km | 122.3 s | [Map](docs/maps/Y3.svg) |
+| Moonfan Observatory | 7.72 km | 115.3 s | [Map](docs/maps/A1.svg) |
+| Cannonball Constellation | 7.97 km | 119.5 s | [Map](docs/maps/A2.svg) |
+| Orbital Switchyard | 8.05 km | 122.4 s | [Map](docs/maps/A3.svg) |
+| Bubble Boardwalk | 7.65 km | 115.1 s | [Map](docs/maps/B1.svg) |
+| Rubber Duck Regatta | 8.11 km | 121.1 s | [Map](docs/maps/B2.svg) |
+| The Big Drain | 8.15 km | 123.4 s | [Map](docs/maps/B3.svg) |
+
+## Visual and audio documentation
+
+The screenshots below are actual game-renderer captures. The game now uses calibrated static directional irradiance for local diffuse bounce and animated exhaust lighting; the art target remains a higher-fidelity reference. See [closed-circuit design](docs/closed-circuit-design.md), [handling and lap verification](docs/handling-v3.md), [circuit guide](docs/circuit-guide.md), and [retro audio credits and tests](docs/audio/README.md). The reference image is concept artwork, not a gameplay screenshot. Physical-phone FPS and output routing require device verification.
+
+### Actual game renderer: all 12 tracks
+
+These are native WebGL2 frames from the release candidate: eleven captured at actual fixed-step driving moments and one fixed comparison pose with active boost and AI rivals. Not screenshots of the concept image.
+
+| K1 | K2 | K3 |
+|---|---|---|
+| ![K1 race](docs/screens/K1-race.webp) | ![K2 race](docs/screens/K2-race.webp) | ![K3 race](docs/screens/K3-race.webp) |
+
+| Y1 | Y2 | Y3 |
+|---|---|---|
+| ![Y1 race](docs/screens/Y1-race.webp) | ![Y2 race](docs/screens/Y2-race.webp) | ![Y3 race](docs/screens/Y3-race.webp) |
+
+| A1 | A2 | A3 |
+|---|---|---|
+| ![A1 race](docs/screens/A1-race.webp) | ![A2 race](docs/screens/A2-race.webp) | ![A3 race](docs/screens/A3-race.webp) |
+
+| B1 | B2 | B3 |
+|---|---|---|
+| ![B1 race](docs/screens/B1-race.webp) | ![B2 race](docs/screens/B2-race.webp) | ![B3 race](docs/screens/B3-race.webp) |
+
+[Actual inverted driving frame](docs/screens/K1-inversion.webp) · [Irradiance enabled](docs/screens/K1-with-bounce.webp) · [Irradiance disabled](docs/screens/K1-without-bounce.webp). The native rendering test uses a desktop software WebGL implementation; not a phone frame-rate benchmark.

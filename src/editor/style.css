@@ -68,3 +68,5 @@
 
 .lm-editor .lm-bend{margin-top:5px}
 .lm-editor input,.lm-editor textarea{user-select:text;-webkit-user-select:text}
+/* Closed-circuit mode is explicit and never silently changes historical sprint drafts. */
+.lm-editor .lm-settings-line label:last-child{grid-column:1/-1}

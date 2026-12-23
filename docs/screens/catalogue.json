@@ -1,0 +1,129 @@
+{
+  "K1": {
+    "image": "K1-race.webp",
+    "caption": "Syrup Speedway · field accelerating toward the festival loop",
+    "reference": "K1-boost",
+    "captureKind": "fixed race-camera VFX regression pose"
+  },
+  "K2": {
+    "image": "K2-race.webp",
+    "caption": "Jam Jar Junction · racing up the corkscrew in Far view",
+    "reference": "K2-1-1-CORK",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "far",
+    "tick": 5773,
+    "at": 2889.895785307888,
+    "airborne": false,
+    "speed": 88.04867688822976
+  },
+  "K3": {
+    "image": "K3-race.webp",
+    "caption": "Toaster Rocket GP · charging the triple jump",
+    "reference": "K3-0-0-J3",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "chase",
+    "tick": 7721,
+    "at": 4148.011796096919,
+    "airborne": false,
+    "speed": 90.48787975774236
+  },
+  "Y1": {
+    "image": "Y1-race.webp",
+    "caption": "Sandcastle Ribbon · dinosaurs and the orange ribbon",
+    "reference": "Y1-1-0-CORK",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "chase",
+    "tick": 4384,
+    "at": 2284.9117401899675,
+    "airborne": false,
+    "speed": 91.01347349074702
+  },
+  "Y2": {
+    "image": "Y2-race.webp",
+    "caption": "Timberline Bowl · threading past a rolling log",
+    "reference": "Y2-1-1-LOG",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "far",
+    "tick": 3423,
+    "at": 1791.1085314473694,
+    "airborne": false,
+    "speed": 68.42768852241774
+  },
+  "Y3": {
+    "image": "Y3-race.webp",
+    "caption": "Dinosaur Quarry · the open dinosaur jaws",
+    "reference": "Y3-0-0-CHOMP",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "chase",
+    "tick": 7598,
+    "at": 4016.698113358144,
+    "airborne": false,
+    "speed": 68.4577004913659
+  },
+  "A1": {
+    "image": "A1-race.webp",
+    "caption": "Moonfan Observatory · the rotating crosswind fan",
+    "reference": "A1-0-0-FAN",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "chase",
+    "tick": 2653,
+    "at": 1359.6312365984008,
+    "airborne": false,
+    "speed": 68.42803855673449
+  },
+  "A2": {
+    "image": "A2-race.webp",
+    "caption": "Cannonball Constellation · entering the neon launcher",
+    "reference": "A2-0-0-CAN",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "chase",
+    "tick": 6722,
+    "at": 3637.9869051319415,
+    "airborne": false,
+    "speed": 68.42769265277121
+  },
+  "A3": {
+    "image": "A3-race.webp",
+    "caption": "Orbital Switchyard · climbing the night wallride",
+    "reference": "A3-0-1-WALL",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "far",
+    "tick": 1530,
+    "at": 709.5618370092109,
+    "airborne": false,
+    "speed": 89.81960312417681
+  },
+  "B1": {
+    "image": "B1-race.webp",
+    "caption": "Bubble Boardwalk · crossing the slick soap pad",
+    "reference": "B1-0-1-SOAP",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "far",
+    "tick": 2692,
+    "at": 1382.3393189935962,
+    "airborne": false,
+    "speed": 68.42814649524665
+  },
+  "B2": {
+    "image": "B2-race.webp",
+    "caption": "Rubber Duck Regatta · passing the moving duck",
+    "reference": "B2-0-1-DUCK",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "far",
+    "tick": 6742,
+    "at": 3609.5078107153467,
+    "airborne": false,
+    "speed": 68.43347940050282
+  },
+  "B3": {
+    "image": "B3-race.webp",
+    "caption": "The Big Drain · a hood view down the twisted descent",
+    "reference": "B3-0-2-CORK",
+    "captureKind": "deterministic simulation tick, real playable camera",
+    "camera": "hood",
+    "tick": 8986,
+    "at": 4819.132357418696,
+    "airborne": false,
+    "speed": 68.42593953227374
+  }
+}

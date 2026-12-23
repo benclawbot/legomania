@@ -4,7 +4,7 @@ import {deadzone,tiltDegrees,tiltSteer} from './axes';
 
 type Callbacks={restart:()=>void;respawn:()=>void;camera:()=>void;pause:()=>void};
 type PadRole='left'|'right'|'brake'|'gas'|'air';
-interface Finger {role:PadRole;x:number;y:number;nowX:number;nowY:number}
+interface Finger {role:PadRole;steerContact?:boolean;x:number;y:number;nowX:number;nowY:number}
 const reserved:Record<string,string[]>={left:['KeyA'],right:['KeyD'],gas:['KeyW'],brake:['KeyS'],restart:['Backspace'],respawn:[],camera:[],pause:[],pitchup:['KeyI'],pitchdown:['KeyK'],rollleft:['KeyQ'],rollright:['KeyE']};
 const activeInput=(target:EventTarget|null)=>{
   const t=target as Element|null;return !!t?.closest?.('input,textarea,select,[contenteditable="true"]');
@@ -22,7 +22,8 @@ background:#183349ac;color:var(--lm-foam);font:800 12px/1 system-ui,sans-serif;l
 .lm-drive-input .lm-air{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:clamp(76px,18vw,145px);height:clamp(45px,9.5vh,70px);border-radius:100px;letter-spacing:.05em;font-size:11px;background:#17294191;border:1px dashed #fff9e777}
 .lm-drive-input .lm-air[aria-pressed=true]{transform:translateX(-50%);background:#213c56d9;color:white}
 .lm-drive-input .lm-air small{font-size:9px;font-weight:650;opacity:.76;letter-spacing:.05em}
-@media(max-width:420px){.lm-drive-input .lm-wheelgroup,.lm-drive-input .lm-pedals{gap:4px}.lm-drive-input button{width:45px}.lm-drive-input .lm-brake{width:54px!important}.lm-drive-input .lm-air{width:62px}}
+@media(max-width:420px){.lm-drive-input .lm-wheelgroup,.lm-drive-input .lm-pedals{gap:6px}.lm-drive-input .lm-wheelgroup{left:max(10px,env(safe-area-inset-left))}.lm-drive-input .lm-pedals{right:max(10px,env(safe-area-inset-right))}.lm-drive-input button{width:clamp(48px,14vw,58px);min-height:55px}.lm-drive-input .lm-brake{width:64px!important}.lm-drive-input .lm-air{width:62px}}
+@media(max-width:359px){.lm-drive-input .lm-air{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 62px)}}
 `;
 export class InputManager {
   private layer:HTMLDivElement;
@@ -100,13 +101,16 @@ export class InputManager {
     const t=this.touch.get(e.pointerId);if(!t)return;e.preventDefault();
     t.nowX=e.clientX;t.nowY=e.clientY;
     if(t.role==='left'||t.role==='right'){
-      const hit=document.elementFromPoint?.(e.clientX,e.clientY)?.closest<HTMLElement>('button[data-drive]')?.dataset.drive;
-      if(hit==='left'||hit==='right')t.role=hit;
+      if(typeof document.elementFromPoint==='function'){
+        const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('button[data-drive]')?.dataset.drive;
+        t.steerContact=hit==='left'||hit==='right';
+        if(hit==='left'||hit==='right')t.role=hit;
+      }
     }
     this.paintTouches();
   };
   private pointerEnd=(e:PointerEvent)=>{if(this.touch.delete(e.pointerId)){e.preventDefault();this.paintTouches();}};
-  private paintTouches(){for(const [r,b] of this.buttons)b.setAttribute('aria-pressed',String(Array.from(this.touch.values()).some(t=>t.role===r)));}
+  private paintTouches(){for(const [r,b] of this.buttons)b.setAttribute('aria-pressed',String(Array.from(this.touch.values()).some(t=>t.role===r&&t.steerContact!==false)));}
   private screenAngle(){const w=window as typeof window&{orientation?:number};return Number(screen.orientation?.angle??w.orientation??0);}
   private orientation=(e:DeviceOrientationEvent)=>{
     if(e.beta==null||e.gamma==null||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
@@ -164,14 +168,14 @@ export class InputManager {
       }
     }else{this.padButtons.clear();this.skipPadEdges=true;}
     const fingers=Array.from(this.touch.values());
-    const pressed=(r:PadRole)=>fingers.some(f=>f.role===r);
+    const pressed=(r:PadRole)=>fingers.some(f=>f.role===r&&f.steerContact!==false);
     const kSteer=Number(this.action('right'))-Number(this.action('left')),tSteer=Number(pressed('right'))-Number(pressed('left'));
     const brake=Math.max(this.action('brake')?1:0,pressed('brake')?1:0,gpBrake);
     const auto=this.touchScreen&&settings.autoThrottle&&this.modality==='touch';
     const throttle=Math.max(this.action('gas')?1:0,pressed('gas')?1:0,gpGas,auto&&brake<.12?1:0);
     const tilt=this.modality==='touch'&&this.hasTilt()?tiltSteer(this.sensor,this.neutral,settings.sensitivity):0;
     const air=fingers.find(f=>f.role==='air'),cl=(v:number)=>Math.max(-1,Math.min(1,v));
-    return {steer:cl(kSteer||tSteer||gpSteer||tilt),throttle,brake,
+    return {steer:cl(kSteer||tSteer||gpSteer||tilt),throttle,brake,...(settings.steeringAssist!==false?{assist:true}:{}),
       pitch:cl(Number(this.action('pitchup'))-Number(this.action('pitchdown'))||gpPitch||(air?(air.y-air.nowY)/42:0)),
       roll:cl(Number(this.action('rollright'))-Number(this.action('rollleft'))||gpRoll||(air?(air.nowX-air.x)/42:0))};
   }

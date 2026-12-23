@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 // The workshop's public behavior is tested independent of Canvas/DOM.
-import {CATALOGUE,MAX_BLOCKS,MAX_EDITS,WorkshopModel,blankDraft,demoDraft,draftKey,makeMeta,type Draft,type Quarter,WORLDS} from '../src/editor/model';
+import {CATALOGUE,MAX_BLOCKS,CIRCUIT_MAX_BLOCKS,MAX_EDITS,circuitTemplate,circuitTemplates,WorkshopModel,blankDraft,demoDraft,draftKey,makeMeta,type Draft,type Quarter,WORLDS} from '../src/editor/model';
 import {encodeShare,decodeShare} from '../src/editor/share';
-import {BLOCK_CODES,parseTrack} from '../src/track';
+import {BLOCK_CODES,parseTrack,campaign} from '../src/track';
 import {createCar,botInput,stepCar} from '../src/sim';
 describe('workshop snap and history',()=>{
  it('has an actual palette entry for every simulation block code',()=>{expect(CATALOGUE.map(v=>v[0]).sort()).toEqual([...BLOCK_CODES].sort())});
@@ -20,12 +20,12 @@ describe('workshop snap and history',()=>{
   for(let i=0;i<100;i++)expect(m.undo()).toBe(true);expect(m.d.blocks.length).toBe(final-100);expect(m.undo()).toBe(false);expect(m.redo()).toBe(true);m.insert('BL');expect(m.redo()).toBe(false);
  });
  it('rotates the real physical course by four quarter-turns and flips selected turn handedness',()=>{
-  const m=new WorkshopModel();const start=parseTrack(makeMeta(m.d)),next=(t:typeof start)=>t.blocks.at(-1)!.exit;
+  const m=new WorkshopModel(demoDraft());const start=parseTrack(makeMeta(m.d)),next=(t:typeof start)=>t.blocks.at(-1)!.exit;
   for(let i=1;i<=3;i++){m.quay();expect(parseTrack(makeMeta(m.d)).errors).toEqual([]);expect(next(parseTrack(makeMeta(m.d)))).not.toEqual(next(start))}
   m.quay();expect(next(parseTrack(makeMeta(m.d)))).toEqual(next(start));m.select(m.d.blocks.indexOf('R'));expect(m.flip()).toBe(true);expect(m.d.blocks[m.selected]).toBe('L');expect(next(parseTrack(makeMeta(m.d))).x).toBe(-next(start).x);
  });
  it('turns the chosen piece and its successors using a real, connected quarter-turn adapter',()=>{
-  const m=new WorkshopModel();m.select(3);const before=parseTrack(makeMeta(m.d));const code=m.d.blocks[m.selected];expect(m.bend(1)).toBe('');
+  const m=new WorkshopModel(demoDraft());m.select(3);const before=parseTrack(makeMeta(m.d));const code=m.d.blocks[m.selected];expect(m.bend(1)).toBe('');
   const after=parseTrack(makeMeta(m.d));expect(after.errors).toEqual([]);expect(m.d.blocks[m.selected]).toBe(code);expect(after.blocks[m.selected].heading-before.blocks[3].heading).toBeCloseTo(Math.PI/2);expect(after.blocks[m.selected-1].exit).toEqual(after.blocks[m.selected].origin);
  });
  it('does not author-certify mid-track runs, bad times, or stale drafts',()=>{
@@ -65,5 +65,82 @@ describe('versioned bounded course exchange',()=>{
   const t=parseTrack(makeMeta(m.d));expect(t.errors).toEqual([]);let car=createCar(t);for(let tick=0;tick<120*60&&!car.finished;tick++)car=stepCar(t,car,botInput(t,car));
   expect(car.finished).toBe(true);expect(car.time).toBeGreaterThan(0);expect(m.certify(car.time,true,draftKey(m.d))).toBe(true);
   const restored=decodeShare(encodeShare(m.d,m.author!));const t2=parseTrack(makeMeta(restored.draft,restored.authorTime));expect(t2.errors).toEqual([]);expect(t2.blocks).toEqual(t.blocks);expect(restored.authorTime).toBeCloseTo(car.time,3);
+ });
+});
+
+describe('closed circuit workshop exchange',()=>{
+ it('requires an exact closed seam before using LM2 and preserves its mode in the share',()=>{
+  const d:Draft={name:'Rookie circuit',world:'yard',rotation:0,circuit:true,blocks:['ST','S','S','CK','S','BR','S','S','S','BR','S','S','S','S','S','CK','BR','S','S','S','BR','FN']};
+  const t=parseTrack(makeMeta(d));expect(t.errors).toEqual([]);expect(t.closed).toBe(true);
+  expect(t.samples[0].pos).toEqual(t.samples.at(-1)!.pos);
+  const code=encodeShare(d,22.51);expect(code).toMatch(/^LM2\./);expect(decodeShare(code)).toEqual({draft:d,authorTime:22.51});
+  const malformed={...d,blocks:d.blocks.filter((_,i)=>i!==1)};expect(()=>encodeShare(malformed,20)).toThrow();
+  const old={...d};delete old.circuit;expect(draftKey(old)).not.toBe(draftKey(d));expect(encodeShare(old,22.51)).toMatch(/^LM1\./);
+ });
+});
+
+describe('full-scale circuit workshop and bounded LM2 exchange',()=>{
+ /** Equal opposite legs, arbitrary even count; alternating the permits access to
+  * both sides of the old one-byte AND the old transfer-text ceiling. */
+ function square640(n=640):Draft{
+  const half=(n-4)/2,a=Math.floor(half/2),b=half-a,north=Math.floor(a/2),south=a-north;
+  const straight=(n:number)=>Array.from({length:n},(_,i)=>i%2?'S' as const:'BOOST' as const);
+  const d:Draft={name:'Maximum race · 640 🏁',world:'yard',rotation:3,circuit:true,blocks:[
+    'ST',...straight(north-1),'BR',...straight(b),'BR',...straight(a),'BR',...straight(b),'BR',...straight(south-1),'FN']};
+  d.blocks[12]='CK';return d;
+ }
+ function retag(text:string,edit:(b:Uint8Array)=>void){
+  const b=Uint8Array.from(atob(text.slice(4).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  edit(b);let c=2166136261;for(const x of b.subarray(0,-4))c=Math.imul(c^x,16777619)>>>0;new DataView(b.buffer).setUint32(b.length-4,c);
+  return 'LM2.'+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+ }
+ it('starts new UI/model sessions on a safe closed course; legacy stays explicit',()=>{
+   expect(new WorkshopModel().d.circuit).toBe(true);expect(parseTrack(makeMeta(new WorkshopModel().d)).closed).toBe(true);
+   expect(demoDraft().circuit).toBeUndefined();expect(blankDraft(true).circuit).toBe(true);
+   expect(()=>circuitTemplate('absent')).toThrow();
+ });
+ it('round-trips every full-size campaign template including every radius, stunt hand, position and sector',()=>{
+  const names=new Set<string>();
+  for(const meta of campaign){
+    const draft=circuitTemplate(meta.id);names.add(draft.name);expect(draft.blocks.length).toBeGreaterThanOrEqual(400);
+    const code=encodeShare(draft,119.213),copied=decodeShare(code);
+    expect(copied).toEqual({draft,authorTime:119.213});expect(encodeShare(copied.draft,copied.authorTime)).toBe(code);
+    const original=parseTrack(meta),copy=parseTrack(makeMeta(copied.draft));
+    expect(copy.errors).toEqual([]);expect(copy.closed).toBe(true);expect(copy.length).toBeCloseTo(original.length,12);
+    expect(copy.checkpoints).toEqual(original.checkpoints);expect(copy.samples.length).toBe(original.samples.length);
+    for(let i=0;i<original.samples.length;i+=127){expect(copy.samples[i].pos).toEqual(original.samples[i].pos);expect(copy.samples[i].up).toEqual(original.samples[i].up);}
+  }
+  expect(circuitTemplates.length).toBe(12);expect(names.size).toBe(12);
+ });
+ it('supports 400–640-piece circuits even with incompressible data; rejects 641 or invalid variant tables',()=>{
+  for(const count of [400,512,640]){
+   const d=square640(count),code=encodeShare(d,120.001);expect(d.blocks).toHaveLength(count);expect(decodeShare(code)).toEqual({draft:d,authorTime:120.001});
+   if(count===640)expect(code.length).toBeGreaterThan(680);
+  }
+  expect(CIRCUIT_MAX_BLOCKS).toBe(640);const d=square640(),m=new WorkshopModel(d);
+  expect(m.insert('R')).toContain('640');m.select(3);expect(m.bend(1)).toMatch(/space/);
+  expect(()=>encodeShare({...d,blocks:[...d.blocks.slice(0,-1),'S','FN']},120)).toThrow(/length/);
+  expect(()=>encodeShare({...d,circuit:false},120)).toThrow(/length/);
+  expect(()=>encodeShare({...d,variants:[9]},120)).toThrow(/geometry/);
+  const v=d.blocks.map(()=>0);v[12]=8;expect(()=>encodeShare({...d,variants:v},120)).toThrow(/geometry/);
+ });
+ it('keeps signed stunt variants attached to the correct piece across splice, bend, flip, undo and redo',()=>{
+  const m=new WorkshopModel(circuitTemplate('Y2')),base=draftKey(m.d),index=m.d.blocks.indexOf('LOOP'),k=m.d.variants![index];
+  m.select(index);expect(k).toBe(2);expect(m.flip()).toBe(true);expect(m.d.variants![index]).toBe(-2);
+  expect(draftKey(m.d)).not.toBe(base);m.undo();expect(draftKey(m.d)).toBe(base);m.redo();
+  m.select(index-1);m.insert('S');expect(m.d.blocks[index+1]).toBe('LOOP');expect(m.d.variants![index+1]).toBe(-2);
+  expect(m.d.variants![index]).toBe(0);m.remove();expect(m.d.variants![index]).toBe(-2);
+  m.select(index);m.bend(1);expect(m.d.blocks[m.selected]).toBe('LOOP');expect(m.d.variants![m.selected]).toBe(-2);
+  m.select(index);expect(m.setVariant(7)).toBe(true);expect(m.setVariant(-3)).toBe(false);
+  const original=circuitTemplate('Y2');expect(original.variants![original.blocks.indexOf('LOOP')]).toBe(2);
+ });
+ it('bounds extended headers and variant token decoding before geometry validation',()=>{
+  const d=circuitTemplate('K1'),good=encodeShare(d,122.221),tooLong='LM2.'+'A'.repeat(4000);
+  const ext=(b:Uint8Array)=>{for(let i=10+b[9];i<b.length-4;i++)if((b[i]&31)===31)return i;throw Error('missing fixture variant');};
+  expect(()=>decodeShare(tooLong)).toThrow(/long/);
+  for(const f of [(b:Uint8Array)=>new DataView(b.buffer).setUint16(3,641),(b:Uint8Array)=>new DataView(b.buffer).setUint16(3,0),
+    (b:Uint8Array)=>{b[ext(b)+1]=31;},(b:Uint8Array)=>{b[ext(b)+2]=127;},(b:Uint8Array)=>{b[ext(b)+2]=0;},
+    (b:Uint8Array)=>{b[b.length-5]=31;},(b:Uint8Array)=>{new DataView(b.buffer).setUint32(5,0);}])
+    expect(()=>decodeShare(retag(good,f))).toThrow();
  });
 });

@@ -1,3 +1,4 @@
+import {campaign,expandLayout,MAX_BLOCKS as CIRCUIT_LIMIT} from '../track';
 import type {BlockCode,TrackMeta,WorldId} from '../core/contracts';
 
 export const CATALOGUE = [
@@ -21,26 +22,51 @@ export const idOf=(code:BlockCode)=>CATALOGUE.findIndex(a=>a[0]===code);
 export const labelOf=(code:BlockCode)=>CATALOGUE[idOf(code)]?.[1]??code;
 export const familyOf=(code:BlockCode)=>CATALOGUE[idOf(code)]?.[2]??'Road';
 export const WORLDS:WorldId[]=['kitchen','yard','attic','bath'];
-export const MAX_BLOCKS=192, MAX_EDITS=100;
+/** LM1's byte-count and 192-piece cap remain unchanged. Closed circuits use
+ * a wider versioned count, sufficient for every campaign blueprint. */
+export const MAX_BLOCKS=192, CIRCUIT_MAX_BLOCKS=CIRCUIT_LIMIT, MAX_EDITS=100;
+export const blockLimit=(d:{circuit?:boolean})=>d.circuit?CIRCUIT_MAX_BLOCKS:MAX_BLOCKS;
+export const circuitTemplates=campaign.map(({id,name,world})=>({id,name,world}));
 export type Quarter=0|1|2|3;
-export interface Draft {name:string;world:WorldId;rotation:Quarter;blocks:BlockCode[]}
+export interface Draft {name:string;world:WorldId;rotation:Quarter;blocks:BlockCode[];circuit?:boolean;variants?:number[]}
 export interface Certificate{key:string;time:number}
 export interface Blueprint {draft:Draft;selected:number}
 export const demoDraft=():Draft=>({name:'Mint Switchback',world:'kitchen',rotation:0,blocks:['ST','S','S','S','S','CK','R','S','S','FN']});
-export const blankDraft=():Draft=>({name:'Untitled circuit',world:'kitchen',rotation:0,blocks:['ST']});
-const copyDraft=(d:Draft):Draft=>({...d,blocks:[...d.blocks]});
+export const closedDemoDraft=():Draft=>({name:'Festival Rookie Circuit',world:'yard',rotation:0,circuit:true,blocks:['ST','S','S','CK','S','BR','S','S','S','BR','S','S','S','S','S','CK','BR','S','S','S','BR','FN']});
+export const blankDraft=(circuit=false):Draft=>({name:circuit?'Untitled circuit':'Untitled sprint',world:'kitchen',rotation:0,blocks:['ST'],...(circuit?{circuit:true}:{})});
+export function validVariant(code:BlockCode,k:number):boolean{
+ if(k===0)return true;if(!Number.isInteger(k))return false;
+ if(['L','R','BL','BR'].includes(code))return k>=2&&k<=9;
+ if(code==='LOOP')return [-3,-2,2,3].includes(k);
+ if(code==='CORK')return k===-1||k===1;
+ return false;
+}
+export function validVariants(d:Draft){
+ if(d.variants===undefined)return true;
+ return d.circuit===true&&Array.isArray(d.variants)&&d.variants.length===d.blocks.length&&d.variants.every((k,i)=>validVariant(d.blocks[i],k));
+}
+function replaceBlocks(d:Draft,blocks:BlockCode[],variants?:number[]):Draft{
+ const {variants:unused,...rest}=d;return {...rest,blocks,...variants?.some(n=>n!==0)?{variants}:{}};
+}
+const copyDraft=(d:Draft):Draft=>replaceBlocks(d,[...d.blocks],d.variants?[...d.variants]:undefined);
+export function circuitTemplate(id:string):Draft{
+ if(id==='rookie')return closedDemoDraft();
+ const m=campaign.find(m=>m.id===id);if(!m)throw Error('Unknown circuit template.');
+ const e=expandLayout(m.layout);if(e.errors.length)throw Error(e.errors[0]);
+ return {name:m.name,world:m.world,rotation:(e.rotation/90) as Quarter,blocks:e.codes,variants:e.variants,circuit:true};
+}
 export function cleanName(s:string):string {return [...s.trim()].slice(0,40).join('')||'Untitled circuit'}
-export function draftKey(d:Draft){return d.world+'|'+d.rotation+'|'+d.blocks.join(',')}
+export function draftKey(d:Draft){return d.world+'|'+d.rotation+'|'+d.blocks.join(',')+(d.circuit?'|circuit-v1':'')+(d.variants?.some(Boolean)?'|v:'+d.variants.join(','):'')}
 export function makeMeta(d:Draft,author?:number):TrackMeta&{authorTime?:number} {
   const codes:string[]=[];let i=0;
-  while(i<d.blocks.length){const b=d.blocks[i++];if(b==='S'){let n=1;while(i<d.blocks.length&&d.blocks[i]==='S'&&n<16){n++;i++}codes.push(n===1?'S':'S'+n)}else codes.push(b)}
+  while(i<d.blocks.length){const j=i++,b=d.blocks[j],variant=d.variants?.[j]??0;if(b==='S'){let n=1;while(i<d.blocks.length&&d.blocks[i]==='S'&&n<16){n++;i++}codes.push(n===1?'S':'S'+n)}else codes.push(variant?b+':'+variant:b)}
   let hash=2166136261; for(const ch of draftKey(d)){hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0}
-  return {id:'workshop-'+hash.toString(36),name:d.name,world:d.world,description:'A custom creation from the Legomania Workshop.',layout:(d.rotation?'@'+d.rotation*90+' ':'')+codes.join(' '),...(author?{authorTime:author}:{})};
+  return {id:'workshop-'+hash.toString(36),name:d.name,world:d.world,description:d.circuit?'A closed circuit from the Legomania Workshop.':'A legacy point-to-point sprint from the Legomania Workshop.',...(d.circuit?{circuit:true}:{}),layout:(d.rotation?'@'+d.rotation*90+' ':'')+codes.join(' '),...(author?{authorTime:author}:{})};
 }
 function clone(b:Blueprint):Blueprint{return {draft:copyDraft(b.draft),selected:b.selected}}
 export class WorkshopModel{
   state:Blueprint; past:Blueprint[]=[];future:Blueprint[]=[];certificate:Certificate|null=null;imported:Certificate|null=null;
-  constructor(d:Draft=demoDraft()){this.state={draft:copyDraft(d),selected:Math.max(0,d.blocks.length-2)}}
+  constructor(d:Draft=closedDemoDraft()){this.state={draft:copyDraft(d),selected:Math.max(0,d.blocks.length-2)}}
   get d(){return this.state.draft} get selected(){return this.state.selected}
   get author(){return this.certificate?.key===draftKey(this.d)?this.certificate.time:null}
   get target(){return this.imported?.key===draftKey(this.d)?this.imported.time:null}
@@ -50,21 +76,29 @@ export class WorkshopModel{
   undo(){const b=this.past.pop();if(!b)return false;this.future.push(clone(this.state));this.state=b;return true}
   redo(){const b=this.future.pop();if(!b)return false;this.past.push(clone(this.state));this.state=b;return true}
   insert(code:BlockCode){
-    if(this.d.blocks.length>=MAX_BLOCKS)return 'A circuit can contain up to '+MAX_BLOCKS+' blocks.';
+    if(this.d.blocks.length>=blockLimit(this.d))return 'This '+(this.d.circuit?'circuit':'legacy sprint')+' can contain up to '+blockLimit(this.d)+' blocks.';
     if((code==='ST'||code==='FN')&&this.d.blocks.includes(code))return 'A circuit has only one '+labelOf(code).toLowerCase()+'.';
     const b=[...this.d.blocks]; const fin=b.indexOf('FN');
     const pos=code==='ST'?0:code==='FN'?b.length:Math.max(0,Math.min(this.selected+1,fin<0?b.length:fin));
-    b.splice(pos,0,code);this.set({...this.d,blocks:b},pos);return '';
+    b.splice(pos,0,code);const v=this.d.variants?.slice();v?.splice(pos,0,0);this.set(replaceBlocks(this.d,b,v),pos);return '';
   }
-  remove(){if(!this.d.blocks.length)return false;const b=[...this.d.blocks];b.splice(this.selected,1);this.set({...this.d,blocks:b},Math.min(this.selected,b.length-1));return true}
+  remove(){if(!this.d.blocks.length)return false;const b=[...this.d.blocks];b.splice(this.selected,1);const v=this.d.variants?.slice();v?.splice(this.selected,1);this.set(replaceBlocks(this.d,b,v),Math.min(this.selected,b.length-1));return true}
   quay(dir=1){this.set({...this.d,rotation:((this.d.rotation+dir+4)%4) as Quarter},this.selected)}
   bend(dir:-1|1){
     if(this.selected<0)return 'Snap in a piece first.';
     if(this.selected===0){this.quay(dir);return ''}
-    if(this.d.blocks.length>=MAX_BLOCKS)return 'No space for a connecting turn.';
-    const b=[...this.d.blocks];b.splice(this.selected,0,dir<0?'L':'R');this.set({...this.d,blocks:b},this.selected+1);return '';
+    if(this.d.blocks.length>=blockLimit(this.d))return 'No space for a connecting turn.';
+    const b=[...this.d.blocks];b.splice(this.selected,0,dir<0?'L':'R');const v=this.d.variants?.slice();v?.splice(this.selected,0,0);this.set(replaceBlocks(this.d,b,v),this.selected+1);return '';
   }
-  flip(){const c=this.d.blocks[this.selected];const p:Partial<Record<BlockCode,BlockCode>>={L:'R',R:'L',BL:'BR',BR:'BL',RU:'RD',RD:'RU'};
+  setVariant(k:number){
+    const code=this.d.blocks[this.selected];if(!this.d.circuit||!code||!validVariant(code,k))return false;
+    if((this.d.variants?.[this.selected]??0)===k)return true;
+    const v=this.d.variants?.slice()??this.d.blocks.map(()=>0);v[this.selected]=k;
+    this.set(replaceBlocks(this.d,[...this.d.blocks],v),this.selected);return true;
+  }
+  flip(){const c=this.d.blocks[this.selected];
+    if(this.d.circuit&&c==='CORK')return this.setVariant(this.d.variants?.[this.selected]===-1?0:-1);
+    if(this.d.circuit&&c==='LOOP'&&this.d.variants?.[this.selected])return this.setVariant(-this.d.variants[this.selected]);const p:Partial<Record<BlockCode,BlockCode>>={L:'R',R:'L',BL:'BR',BR:'BL',RU:'RD',RD:'RU'};
     const n=p[c];if(!n)return false;const b=[...this.d.blocks];b[this.selected]=n;this.set({...this.d,blocks:b},this.selected);return true}
   certify(time:number,fullStart:boolean,startedKey:string){
     if(!fullStart||!Number.isFinite(time)||time<=0||time>86400||draftKey(this.d)!==startedKey)return false;

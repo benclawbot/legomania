@@ -1,111 +1,398 @@
 {
-  "description": "Native OfflineAudioContext stereo verification; no device loudspeaker or physical input used.",
+  "description": "Revised N64-inspired sample-bank native OfflineAudioContext stereo verification, all original songs and CC0 voices. No device loudspeaker/physical input used.",
   "test": "tests/audio-native.mjs",
   "nodeWebAudioApi": "2.3.0",
   "srcDigests": {
-    "src/audio/index.ts": "ead8530b4660c9d3c7683e2a9244e6b40165614aef6df2c44d0292b63158ad4b",
-    "src/audio/score.ts": "317a4b1bb69209450fb7f55a9c6a3999bfba8be17dbbdbf3b0a4f8f022e61cee"
+    "src/audio/index.ts": "14dcfc3513a7792c387e610f6144d72c99cf35df10944cb47430c70e9a60eee6",
+    "src/audio/score.ts": "414004e6df42da1afaa3c3b49cb695226e1eef4c4894fa2e524522269599fb0b",
+    "src/audio/arcade-voices.ts": "94033982dd9dd72de8637415191c007bf5b1b0da65584e18a5a4c55d5ba1c80a",
+    "src/audio/music-data.ts": "5b794781ab6f5a22f1cb73111afe619eca8ab510a9198ef18f52a025e86f2ccd",
+    "src/audio/music-provenance.json": "4532792eb4ecdb39fcc677d0979dc16d6728ed9e9eb17d5798cccbe423e9bca5",
+    "src/audio/sfx-data.ts": "047159c0a90d9c1df56370127b2042216db236e6f517d9fb47df2f617c881e1c",
+    "src/audio/sfx-provenance.json": "cb306840d3f274015149e290f3b0b28b7f4610d4da10f50589ba6a521ab93096"
   },
-  "results": [
+  "rates": [
     {
-      "world": "kitchen",
+      "id": "K1",
       "rate": 44100,
-      "rms": 0.12323727051032311,
-      "peak": 0.5477225184440613,
-      "maxJump": 0.058763766661286354,
-      "digest": "f1bd8bcebb17"
+      "rms": 0.18376806091832673,
+      "peak": 0.7468550801277161,
+      "maxJump": 0.21922743320465088,
+      "digest": "91df64bc5514",
+      "tail": 0.10992763282935267
     },
     {
-      "world": "yard",
+      "id": "Y1",
       "rate": 44100,
-      "rms": 0.12325188230354497,
-      "peak": 0.5062980651855469,
-      "maxJump": 0.058886127546429634,
-      "digest": "d6610041bc59"
+      "rms": 0.18561411597007058,
+      "peak": 0.7438473105430603,
+      "maxJump": 0.2319977879524231,
+      "digest": "c0c3b75f9c16",
+      "tail": 0.11409805510759635
     },
     {
-      "world": "attic",
+      "id": "A1",
       "rate": 44100,
-      "rms": 0.12355537744797285,
-      "peak": 0.5462753176689148,
-      "maxJump": 0.06676977500319481,
-      "digest": "354a2bcf4cae"
+      "rms": 0.1862565762643395,
+      "peak": 0.7933382391929626,
+      "maxJump": 0.22506868839263916,
+      "digest": "4de782c32661",
+      "tail": 0.11164291133591774
     },
     {
-      "world": "bath",
+      "id": "B1",
       "rate": 44100,
-      "rms": 0.12385353980348546,
-      "peak": 0.506665050983429,
-      "maxJump": 0.058657169342041016,
-      "digest": "c5d8cbe85dc7"
+      "rms": 0.1839145119979409,
+      "peak": 0.7488729953765869,
+      "maxJump": 0.21854597330093384,
+      "digest": "b90ebf3fd047",
+      "tail": 0.11686441827108454
     },
     {
-      "world": "kitchen",
+      "id": "K1",
       "rate": 48000,
-      "rms": 0.12262815759579308,
-      "peak": 0.4271153509616852,
-      "maxJump": 0.05293196439743042,
-      "digest": "f88921cbdbbb"
+      "rms": 0.1847965197902007,
+      "peak": 0.800666868686676,
+      "maxJump": 0.17359405755996704,
+      "digest": "af5d80e56ada",
+      "tail": 0.10896787704541959
     },
     {
-      "world": "yard",
+      "id": "Y1",
       "rate": 48000,
-      "rms": 0.12306133128820082,
-      "peak": 0.4340241849422455,
-      "maxJump": 0.053827106952667236,
-      "digest": "7cc018778a7f"
+      "rms": 0.18525001125574883,
+      "peak": 0.823432981967926,
+      "maxJump": 0.1813666820526123,
+      "digest": "fc8414aad52c",
+      "tail": 0.11404719613752899
     },
     {
-      "world": "attic",
+      "id": "A1",
       "rate": 48000,
-      "rms": 0.1230580978158959,
-      "peak": 0.4356237053871155,
-      "maxJump": 0.05878019239753485,
-      "digest": "9a6fd80fd311"
+      "rms": 0.18567116565375225,
+      "peak": 0.7793861627578735,
+      "maxJump": 0.17638444900512695,
+      "digest": "70647c316051",
+      "tail": 0.11255264438916358
     },
     {
-      "world": "bath",
+      "id": "B1",
       "rate": 48000,
-      "rms": 0.1236749406702488,
-      "peak": 0.43395254015922546,
-      "maxJump": 0.052919596433639526,
-      "digest": "23fb68122528"
+      "rms": 0.1845232889483287,
+      "peak": 0.7943026423454285,
+      "maxJump": 0.18529647588729858,
+      "digest": "b562bd522781",
+      "tail": 0.11660840697383468
     },
     {
-      "world": "kitchen",
+      "id": "K1",
       "rate": 96000,
-      "rms": 0.12195382298928707,
-      "peak": 0.4599344730377197,
-      "maxJump": 0.05080972984433174,
-      "digest": "5da46ff2220b"
+      "rms": 0.18475433696543528,
+      "peak": 0.7884186506271362,
+      "maxJump": 0.10309821367263794,
+      "digest": "4c1809fc35e9",
+      "tail": 0.10914372861095041
     },
     {
-      "world": "yard",
+      "id": "Y1",
       "rate": 96000,
-      "rms": 0.12225373012541317,
-      "peak": 0.46171990036964417,
-      "maxJump": 0.03941383585333824,
-      "digest": "c537a5dc3474"
+      "rms": 0.18621381195648448,
+      "peak": 0.799009382724762,
+      "maxJump": 0.10669147968292236,
+      "digest": "de78c64ab1cd",
+      "tail": 0.11642498644091946
     },
     {
-      "world": "attic",
+      "id": "A1",
       "rate": 96000,
-      "rms": 0.12237031888137352,
-      "peak": 0.4647807478904724,
-      "maxJump": 0.03933398425579071,
-      "digest": "8ef7ff5a1d8f"
+      "rms": 0.18562665428655273,
+      "peak": 0.801333487033844,
+      "maxJump": 0.10347574949264526,
+      "digest": "829796f87a08",
+      "tail": 0.11173631924276552
     },
     {
-      "world": "bath",
+      "id": "B1",
       "rate": 96000,
-      "rms": 0.12290491063057167,
-      "peak": 0.46163061261177063,
-      "maxJump": 0.03922358714044094,
-      "digest": "88cf4049d453"
+      "rms": 0.18486437315227094,
+      "peak": 0.7784997820854187,
+      "maxJump": 0.10257339477539062,
+      "digest": "e45e9c3a00fc",
+      "tail": 0.117225828765042
     }
   ],
-  "slowMusicRms": 0.010090159929006602,
-  "fastMusicRms": 0.011385214042456878,
+  "songs": [
+    {
+      "id": "K1",
+      "title": "Breakfast Grand Prix",
+      "bpm": 148,
+      "rms": 0.12711426382572835,
+      "peak": 0.6443665027618408,
+      "maxJump": 0.10044723749160767,
+      "digest": "fbff1ea8eb0e",
+      "tail": 0.16381666136353584
+    },
+    {
+      "id": "K2",
+      "title": "Strawberry Shift",
+      "bpm": 145,
+      "rms": 0.1293390663455113,
+      "peak": 0.6588708162307739,
+      "maxJump": 0.10346299409866333,
+      "digest": "0956cb9d1a0e",
+      "tail": 0.1557931522767021
+    },
+    {
+      "id": "K3",
+      "title": "Toast to the Limit",
+      "bpm": 158,
+      "rms": 0.13810178987078417,
+      "peak": 0.6972745656967163,
+      "maxJump": 0.1667872667312622,
+      "digest": "42305d90dfb7",
+      "tail": 0.15218700976560817
+    },
+    {
+      "id": "Y1",
+      "title": "Sandbox Skyline",
+      "bpm": 138,
+      "rms": 0.1295139077110339,
+      "peak": 0.7652515769004822,
+      "maxJump": 0.09931254386901855,
+      "digest": "9ef71c922864",
+      "tail": 0.09311725483211725
+    },
+    {
+      "id": "Y2",
+      "title": "Timber Turbo",
+      "bpm": 153,
+      "rms": 0.1475479012605347,
+      "peak": 0.6810875535011292,
+      "maxJump": 0.10338950157165527,
+      "digest": "490e6388b321",
+      "tail": 0.08361181292290984
+    },
+    {
+      "id": "Y3",
+      "title": "Jurassic Dragster",
+      "bpm": 159,
+      "rms": 0.16528791861279815,
+      "peak": 0.7329126596450806,
+      "maxJump": 0.10349839925765991,
+      "digest": "5f6a77723351",
+      "tail": 0.16902283151483583
+    },
+    {
+      "id": "A1",
+      "title": "Lunar Slipstream",
+      "bpm": 152,
+      "rms": 0.13792311674486624,
+      "peak": 0.7235369682312012,
+      "maxJump": 0.09707200527191162,
+      "digest": "6ac398c2c687",
+      "tail": 0.15239891143071502
+    },
+    {
+      "id": "A2",
+      "title": "Rocket Relay",
+      "bpm": 155,
+      "rms": 0.1377164957874964,
+      "peak": 0.6884342432022095,
+      "maxJump": 0.09795832633972168,
+      "digest": "1a1bf80cc339",
+      "tail": 0.10598819146442558
+    },
+    {
+      "id": "A3",
+      "title": "Terminal Velocity",
+      "bpm": 160,
+      "rms": 0.1601158710970606,
+      "peak": 0.6860370635986328,
+      "maxJump": 0.11965715885162354,
+      "digest": "5a8a485861b8",
+      "tail": 0.16150399026052448
+    },
+    {
+      "id": "B1",
+      "title": "Soapstream Samba",
+      "bpm": 141,
+      "rms": 0.13446288826604091,
+      "peak": 0.7121137976646423,
+      "maxJump": 0.10288774967193604,
+      "digest": "13face49731a",
+      "tail": 0.19050484513401952
+    },
+    {
+      "id": "B2",
+      "title": "Duck Parade",
+      "bpm": 149,
+      "rms": 0.14243896456608712,
+      "peak": 0.7482774257659912,
+      "maxJump": 0.09507197141647339,
+      "digest": "abc277719b77",
+      "tail": 0.1260275980031709
+    },
+    {
+      "id": "B3",
+      "title": "Drainstorm Finale",
+      "bpm": 156,
+      "rms": 0.1563077192280393,
+      "peak": 0.753978967666626,
+      "maxJump": 0.10454654693603516,
+      "digest": "8811257ba98c",
+      "tail": 0.19802467443264923
+    },
+    {
+      "id": "menu",
+      "title": "Pit Lane Party",
+      "bpm": 124,
+      "rms": 0.10444080956109862,
+      "peak": 0.6657332181930542,
+      "maxJump": 0.0880511999130249,
+      "digest": "dcc7d3382f8c",
+      "tail": 0.09818046055308652
+    }
+  ],
+  "effects": [
+    {
+      "kind": "start",
+      "rms": 0.09232202338795746,
+      "peak": 0.266327440738678,
+      "maxJump": 0.0889056921005249,
+      "digest": "e9698f90c041"
+    },
+    {
+      "kind": "checkpoint",
+      "rms": 0.07916716781567959,
+      "peak": 0.2358086109161377,
+      "maxJump": 0.07221949100494385,
+      "digest": "f241b0da76e0"
+    },
+    {
+      "kind": "lap",
+      "rms": 0.05956767012779771,
+      "peak": 0.36258935928344727,
+      "maxJump": 0.10416758060455322,
+      "digest": "f4cca69b48cb"
+    },
+    {
+      "kind": "boost",
+      "rms": 0.04359904702378159,
+      "peak": 0.35934484004974365,
+      "maxJump": 0.10276597738265991,
+      "digest": "01e9a577f915"
+    },
+    {
+      "kind": "drift",
+      "rms": 0.036900779781130946,
+      "peak": 0.18069171905517578,
+      "maxJump": 0.06541478633880615,
+      "digest": "32ecbfd3040a"
+    },
+    {
+      "kind": "jump",
+      "rms": 0.019244966346781547,
+      "peak": 0.3173048496246338,
+      "maxJump": 0.0457301139831543,
+      "digest": "173bd62f3027"
+    },
+    {
+      "kind": "landing",
+      "rms": 0.05941799477385427,
+      "peak": 0.602365255355835,
+      "maxJump": 0.02431011199951172,
+      "digest": "e28a9d3cdf55"
+    },
+    {
+      "kind": "perfect",
+      "rms": 0.04157211032986536,
+      "peak": 0.2348332405090332,
+      "maxJump": 0.06358236074447632,
+      "digest": "0aabcb00e4fa"
+    },
+    {
+      "kind": "crash",
+      "rms": 0.06625011367024351,
+      "peak": 0.6571314334869385,
+      "maxJump": 0.03521132469177246,
+      "digest": "e9eaa4e9ffa6"
+    },
+    {
+      "kind": "respawn",
+      "rms": 0.014296859624246271,
+      "peak": 0.1545853614807129,
+      "maxJump": 0.01056361198425293,
+      "digest": "25fd2893aea4"
+    },
+    {
+      "kind": "finish",
+      "rms": 0.01595895785068028,
+      "peak": 0.16027766466140747,
+      "maxJump": 0.012995719909667969,
+      "digest": "7c761e6c1c45"
+    },
+    {
+      "kind": "hazard",
+      "rms": 0.03734779403178696,
+      "peak": 0.2831456661224365,
+      "maxJump": 0.01697671413421631,
+      "digest": "36327156daf7"
+    },
+    {
+      "kind": "brick",
+      "rms": 0.03687838301527267,
+      "peak": 0.43967413902282715,
+      "maxJump": 0.047632575035095215,
+      "digest": "0482fea5d771"
+    },
+    {
+      "kind": "cannon",
+      "rms": 0.0790946596497376,
+      "peak": 0.43840694427490234,
+      "maxJump": 0.0710604190826416,
+      "digest": "febc34adc02a"
+    },
+    {
+      "kind": "spring",
+      "rms": 0.02256465426116738,
+      "peak": 0.35758471488952637,
+      "maxJump": 0.04441988468170166,
+      "digest": "558756ad72da"
+    },
+    {
+      "kind": "trick",
+      "rms": 0.04148504005485228,
+      "peak": 0.21945077180862427,
+      "maxJump": 0.09286636114120483,
+      "digest": "10adfc97ca80"
+    }
+  ],
+  "slowMusicRms": 0.05771445911241924,
+  "fastMusicRms": 0.06054198453225274,
   "mutedPeak": 0,
-  "dedupRmsDiff": 0
+  "dedupRmsDiff": 0,
+  "pauseTailRms": 0,
+  "engine": {
+    "rms": 0.08483783995186714,
+    "peak": 0.18613123893737793,
+    "maxJump": 0.02560901641845703,
+    "digest": "d353102b71d4",
+    "tail": 0.0845756716515565
+  },
+  "airborne": {
+    "rms": 0.08444688992809556,
+    "peak": 0.17307913303375244,
+    "maxJump": 0.024331390857696533,
+    "digest": "4ed2be81c1c1",
+    "tail": 0.08445081325555313
+  },
+  "fullLoop": {
+    "duration": 29.145945945945947,
+    "phraseLength": 25.945945945945947,
+    "rms": 0.1264159290982457,
+    "peak": 0.6846081614494324,
+    "maxJump": 0.10118061304092407,
+    "digest": "6eceab92f38d",
+    "tail": 0.06073934287810071
+  }
 }

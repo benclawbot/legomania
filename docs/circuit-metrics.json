@@ -1,0 +1,290 @@
+[
+  {
+    "id": "K1",
+    "name": "Syrup Speedway",
+    "world": "kitchen",
+    "length": 7832.938766042394,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      118.17535881931488,
+      115.66470525662908,
+      115.66027318735783
+    ],
+    "time": 349.5003372633018,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 1,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 1,
+      "J2": 0,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "K2",
+    "name": "Jam Jar Junction",
+    "world": "kitchen",
+    "length": 7699.547284905448,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      120.11550459724953,
+      117.59999923482113,
+      117.59999999735001
+    ],
+    "time": 355.31550382942066,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 0,
+      "CORK": 2,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "K3",
+    "name": "Toaster Rocket GP",
+    "world": "kitchen",
+    "length": 8162.491846683213,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      125.84646671846389,
+      123.2572666494599,
+      123.27602625055505
+    ],
+    "time": 372.37975961847883,
+    "checkpointCount": 7,
+    "stunts": {
+      "LOOP": 2,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 0,
+      "J3": 1,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "Y1",
+    "name": "Sandcastle Ribbon",
+    "world": "yard",
+    "length": 7793.718290524736,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      118.02404838488656,
+      115.50744666973532,
+      115.50980087603114
+    ],
+    "time": 349.041295930653,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 0,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 1,
+      "J2": 0,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "Y2",
+    "name": "Timberline Bowl",
+    "world": "yard",
+    "length": 7819.697540522057,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      119.99036181333871,
+      117.46767984381141,
+      117.47262263086915
+    ],
+    "time": 354.9306642880193,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 2,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "Y3",
+    "name": "Dinosaur Quarry",
+    "world": "yard",
+    "length": 8011.555908074232,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      124.01165593159801,
+      121.50038835031857,
+      121.49960150010759
+    ],
+    "time": 367.0116457820242,
+    "checkpointCount": 7,
+    "stunts": {
+      "LOOP": 1,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 1,
+      "J2": 0,
+      "J3": 0,
+      "CAN": 1
+    }
+  },
+  {
+    "id": "A1",
+    "name": "Moonfan Observatory",
+    "world": "attic",
+    "length": 7722.344804505533,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      116.93027248984535,
+      114.41445174757064,
+      114.41234085143381
+    ],
+    "time": 345.7570650888498,
+    "checkpointCount": 7,
+    "stunts": {
+      "LOOP": 0,
+      "CORK": 2,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "A2",
+    "name": "Cannonball Constellation",
+    "world": "attic",
+    "length": 7971.704212883375,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      121.22469434683241,
+      118.70260193094548,
+      118.70834445545165
+    ],
+    "time": 358.63564073322954,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 2,
+      "CORK": 1,
+      "WALL": 0,
+      "J1": 0,
+      "J2": 0,
+      "J3": 1,
+      "CAN": 1
+    }
+  },
+  {
+    "id": "A3",
+    "name": "Orbital Switchyard",
+    "world": "attic",
+    "length": 8051.897885146304,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      124.04983331230784,
+      121.53233033245161,
+      121.53331521025277
+    ],
+    "time": 367.1154788550122,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 1,
+      "CORK": 2,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 1
+    }
+  },
+  {
+    "id": "B1",
+    "name": "Bubble Boardwalk",
+    "world": "bath",
+    "length": 7654.31926459512,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      116.80118534183391,
+      114.28335057385884,
+      114.28315662303208
+    ],
+    "time": 345.36769253872484,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 0,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 0
+    }
+  },
+  {
+    "id": "B2",
+    "name": "Rubber Duck Regatta",
+    "world": "bath",
+    "length": 8111.87584592602,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      122.79099937509324,
+      120.27578131829532,
+      120.27939548910845
+    ],
+    "time": 363.346176182497,
+    "checkpointCount": 7,
+    "stunts": {
+      "LOOP": 1,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 1,
+      "J3": 0,
+      "CAN": 1
+    }
+  },
+  {
+    "id": "B3",
+    "name": "The Big Drain",
+    "world": "bath",
+    "length": 8151.093310546632,
+    "closed": true,
+    "errors": [],
+    "lapTimes": [
+      125.04275638985371,
+      122.5400635655165,
+      122.53334500039767
+    ],
+    "time": 370.1161649557679,
+    "checkpointCount": 6,
+    "stunts": {
+      "LOOP": 2,
+      "CORK": 1,
+      "WALL": 1,
+      "J1": 0,
+      "J2": 0,
+      "J3": 1,
+      "CAN": 1
+    }
+  }
+]

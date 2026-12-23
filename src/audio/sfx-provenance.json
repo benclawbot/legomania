@@ -1,0 +1,204 @@
+{
+  "author": "Sandra (sindriax)",
+  "license": "CC0-1.0",
+  "archive": "https://sindriax.itch.io/blip8-sounds",
+  "generator": "https://github.com/sindriax/blip8-sounds/blob/a88f04fa69575eab80f16b8f61cf69a567d7f1e2/generate.py",
+  "authorLicense": "https://github.com/sindriax/blip8-sounds/blob/a88f04fa69575eab80f16b8f61cf69a567d7f1e2/LICENSE",
+  "generatorSha256": "819af9052206f51fcb5ff59eb3f6da7da38570e59bea53653db1296aa6fc954c",
+  "synthesisPackage": "blip8 0.1.0 (build-time only)",
+  "synthesisWheelSha256": "be6e80a333e74923bcceea83fff975330c3c9d962081404de2adca7bdba006d3",
+  "processing": "Resample mono to 22050Hz; lowpass, DC trim, tiny fades, peak normalization. Clacks tuned using original plastic resonance; loops built from documented sources and original DSP. All PCM16 little-endian.",
+  "samples": {
+    "jump": {
+      "sourcePath": "player/jump_classic.wav",
+      "originalWavSha256": "b0394b55c9f781a37b61ff18e0e9cca427703dfc17a50302ad47f989cf5c709f",
+      "rate": 22050,
+      "frames": 2867,
+      "duration": 0.13,
+      "pcmSha256": "ca594e04c98e9e4bce7a2e421aca0941f2dcdc32250b39dc8f8e560729aef5a1",
+      "peak": 0.82999
+    },
+    "spring": {
+      "sourcePath": "player/jump_high.wav",
+      "originalWavSha256": "a23e65603ac60a2486860cec0123029cec81c992eb8df7f513472e0819fd404c",
+      "rate": 22050,
+      "frames": 2867,
+      "duration": 0.13,
+      "pcmSha256": "452d57225d7ad402462ea6f1b3108f2f610705153a6d3beb7209457bdd4fd33f",
+      "peak": 0.82999
+    },
+    "land": {
+      "sourcePath": "player/land_2.wav",
+      "originalWavSha256": "4324755b11868cdb30a8f8cd56bfb38de28485f54f1f8f251cabb466059ce831",
+      "rate": 22050,
+      "frames": 2205,
+      "duration": 0.1,
+      "pcmSha256": "7fb29fd25bfe145cd9d712a102c47cff28f7474897144197b5e2414390633854",
+      "peak": 0.82999
+    },
+    "landSoft": {
+      "sourcePath": "player/land_3.wav",
+      "originalWavSha256": "21a945d15527aaba4d70bfb0e051b0c270c1ce401a2486f1e9eda5110a61da42",
+      "rate": 22050,
+      "frames": 2205,
+      "duration": 0.1,
+      "pcmSha256": "d074e095d4dd8a509a24dac17a2de518c93fdbf10be3b567a41e900f4b570bcf",
+      "peak": 0.82999
+    },
+    "crash": {
+      "sourcePath": "explosions/explosion_mid.wav",
+      "originalWavSha256": "6270a5ca80cf45bd2b0ff2bbe70e7823cdff86b768bd790a18ba0a2be638fc36",
+      "rate": 22050,
+      "frames": 15435,
+      "duration": 0.7,
+      "pcmSha256": "64cc42ca82a513aaf791814aa1d935885ba1ab586ae15db8f3f3dee2f7eb6283",
+      "peak": 0.82999
+    },
+    "brick": {
+      "sourcePath": "explosions/explosion_small_crunched.wav",
+      "originalWavSha256": "ce56ad37c3f9d71ea6e4aed8c8e485beb18705d0469939390a2291596d13ce13",
+      "rate": 22050,
+      "frames": 7213,
+      "duration": 0.3271,
+      "pcmSha256": "8ff64d9780a8ec53ea50385c29da7900850ad513670cd1312c401c993d0fb958",
+      "peak": 0.82999
+    },
+    "cannon": {
+      "sourcePath": "character/big_impact.wav",
+      "originalWavSha256": "d80587ec92b8b17a8d54e23183cc0baaba61092843c72cd9ac658aff15a328e3",
+      "rate": 22050,
+      "frames": 19845,
+      "duration": 0.9,
+      "pcmSha256": "ec42cf5a68076921358d41bb049be7d686fdd0bbb22bf4590459800f731986ae",
+      "peak": 0.82999
+    },
+    "contact": {
+      "sourcePath": "player/hurt_hard.wav",
+      "originalWavSha256": "29af5b7462cb7bad819ec400ed5b3d723ef770db74720873b0cb0ec7f9f95dc5",
+      "rate": 22050,
+      "frames": 4851,
+      "duration": 0.22,
+      "pcmSha256": "f7eda871ce2ff69661f15688060db3bc05312eb7a206fb570db1dbd8fe48d3ec",
+      "peak": 0.82999
+    },
+    "boost": {
+      "sourcePath": "player/dash_2.wav",
+      "originalWavSha256": "54faeb37f019b1f859fe2ed3dee627b55a75ac0d0980bb1b443354842a87f879",
+      "rate": 22050,
+      "frames": 3308,
+      "duration": 0.15,
+      "pcmSha256": "42b8c2f9f1ffef693bed7f91da9f6b63e0baf7546cdd9bb4f393bd8d4ce01e7d",
+      "peak": 0.82999
+    },
+    "charge": {
+      "sourcePath": "pickups/powerup_major_fast.wav",
+      "originalWavSha256": "fec30e65849ee9674a76fb935c9e4b9b1dc0e399c3da38128d721b9016bdceed",
+      "rate": 22050,
+      "frames": 3968,
+      "duration": 0.18,
+      "pcmSha256": "4a6b3a9d25de496a51e72410b7d8a4c6d1ac63168313800c396ca64030a78338",
+      "peak": 0.82999
+    },
+    "checkpoint": {
+      "sourcePath": "pickups/coin_fat.wav",
+      "originalWavSha256": "06e97022b744329aa5307bfbdfb8e2bc51940622b7b525fc2908bbdea4066e84",
+      "rate": 22050,
+      "frames": 8600,
+      "duration": 0.39,
+      "pcmSha256": "c94ce9a835d97fe0dabb4d3dd2d75d884a4dd6919c38080e77089697c62df315",
+      "peak": 0.82999
+    },
+    "lap": {
+      "sourcePath": "ui/confirm_high.wav",
+      "originalWavSha256": "691fd1d19aec9d12dbc15685828f79bf91768815b7e35faade36e31f339f26dd",
+      "rate": 22050,
+      "frames": 3087,
+      "duration": 0.14,
+      "pcmSha256": "65e1d66c032c138ed79d3dbdde432e5ab7951e31a66f370caf9d21803f4e6c85",
+      "peak": 0.82999
+    },
+    "perfect": {
+      "sourcePath": "pickups/gem_2.wav",
+      "originalWavSha256": "e144026f6fbe1ee835a3016894b33373dd18149cee22517a7aea629a0872405e",
+      "rate": 22050,
+      "frames": 7717,
+      "duration": 0.35,
+      "pcmSha256": "4f6072b85a84659e63f67fe0726f0cfa6a4584faf292d3fa5a151512f7ce4580",
+      "peak": 0.82999
+    },
+    "click": {
+      "sourcePath": "ui/blip_mid_short.wav",
+      "originalWavSha256": "dfc3ce607f3bc6e2d32e74646f60ef46d34a8faa87fcb22f25882975b2b38402",
+      "rate": 22050,
+      "frames": 992,
+      "duration": 0.045,
+      "pcmSha256": "c8ae12d986413f961411f76bb43514a7c126c0978ffff78ffb1a83a42272198c",
+      "peak": 0.82999
+    },
+    "countdown": {
+      "sourcePath": "alerts/countdown_tick.wav",
+      "originalWavSha256": "3412351ca651011ef87dc8aed7c2a923ad6ab6a31936d47fd435a19a6d5d96f9",
+      "rate": 22050,
+      "frames": 1323,
+      "duration": 0.06,
+      "pcmSha256": "309f95f6e8941ad9aa49a30c6ed0e78b25e654793f3539046e4c116f7a2717d7",
+      "peak": 0.82999
+    },
+    "go": {
+      "sourcePath": "alerts/countdown_go.wav",
+      "originalWavSha256": "92f7b84e04de0c4895778cb6a4fd099d4aa9df68a9597dfbb6eabe1798b17607",
+      "rate": 22050,
+      "frames": 7717,
+      "duration": 0.35,
+      "pcmSha256": "d898fe0f3903f78b8e71f40eab205f5cb6367167d1342a3d8c5f6f7247d4771b",
+      "peak": 0.82999
+    },
+    "squeak": {
+      "sourcePath": "water/bubble_2.wav",
+      "originalWavSha256": "e3bd70e9c856fc440b5582d679494a301cde74f9439af8d8583b0a38e79c9681",
+      "rate": 22050,
+      "frames": 2646,
+      "duration": 0.12,
+      "pcmSha256": "523250476edf668803335ed2a6860a7a0bc2f923d60f31e1c5bf2c1bf08160f1",
+      "peak": 0.82999
+    },
+    "clackA": {
+      "sourcePath": "footsteps/step_wood_1.wav",
+      "originalWavSha256": "8215f8415f10043565b0d934842ce63f37d977d38554da8ba1bd9566233ba94d",
+      "rate": 22050,
+      "frames": 1874,
+      "duration": 0.085,
+      "pcmSha256": "d1e6fd359403186e9da852308a46f92bdfdfc34437b16429329d50346236d20f",
+      "peak": 0.82999
+    },
+    "clackB": {
+      "sourcePath": "footsteps/step_metal_2.wav",
+      "originalWavSha256": "d63d441adc973d477d830f0fa5d3141c3a373991d6db04af631d43e239d16384",
+      "rate": 22050,
+      "frames": 1874,
+      "duration": 0.085,
+      "pcmSha256": "2d0b03777f7e1d0c8325370dfbbb4649ee3dedb980adbdf5b9bc49c6f22ce8db",
+      "peak": 0.82999
+    },
+    "bodyLoop": {
+      "derivedFrom": [
+        "clackA",
+        "clackB"
+      ],
+      "originalSynthesis": "Modal hull, resonance and floor-rumble loop",
+      "rate": 22050,
+      "frames": 39426,
+      "duration": 1.788,
+      "pcmSha256": "6de42561515c1e0448c2089e18f6da62f9b030389b6dea9b5494ce201ba245a1",
+      "peak": 0.82999
+    },
+    "tireLoop": {
+      "originalSynthesis": "Filtered tire-rub/bearing noise",
+      "rate": 22050,
+      "frames": 39426,
+      "duration": 1.788,
+      "pcmSha256": "efb9b70cd9c36f9fade475e961af2837f881bd0f0ea9d45be6705cdcacef0e19",
+      "peak": 0.82999
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "native": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    720,
+    405
+  ],
+  "settings": {
+    "music": 0.45,
+    "effects": 0.8,
+    "quality": "low",
+    "camera": "chase",
+    "reducedMotion": false,
+    "colorblind": false,
+    "tilt": false,
+    "sensitivity": 1,
+    "autoThrottle": true,
+    "steeringAssist": true,
+    "keys": {
+      "left": "ArrowLeft",
+      "right": "ArrowRight",
+      "gas": "ArrowUp",
+      "brake": "ArrowDown",
+      "restart": "KeyR",
+      "respawn": "Enter",
+      "camera": "KeyC",
+      "pause": "Escape"
+    }
+  },
+  "tracks": [
+    {
+      "id": "K1",
+      "buildMs": 260,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 92,
+        "triangles": 147426,
+        "pixelRatio": 0.95,
+        "instances": 3355,
+        "giProbes": 16236,
+        "giRays": 422136,
+        "giBytes": 389664,
+        "giBakeMs": 98,
+        "activeChunks": 26,
+        "residentChunks": 29,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": false,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 117,
+        "world": "kitchen",
+        "track": "K1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "boostDelta": {
+        "meanRGB": 2.938,
+        "changedPixelFraction": 0.0521
+      },
+      "motionDelta": {
+        "meanRGB": 0.204,
+        "changedPixelFraction": 0.0214
+      },
+      "giDelta": {
+        "meanRGB": 2.584,
+        "changedPixelFraction": 0.2425
+      },
+      "drawWallMs": [
+        1192.9,
+        52.9,
+        26.7,
+        46.3,
+        32.6,
+        67.1,
+        37.5,
+        49,
+        38,
+        74.9,
+        25.3,
+        24.2,
+        35.3,
+        42.7,
+        33.2,
+        23.9,
+        26.5,
+        24,
+        36.8,
+        38.6,
+        30.2,
+        38.4,
+        28.3,
+        21.4,
+        27.1,
+        22.4,
+        28.3,
+        43.4
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -25,11 +25,11 @@ export function top(back?:string,label?:string){return '<header class="lm-top">'
 export function head(kicker:string,title:string,sub=''){return '<header class="lm-head"><div><span class="lm-kicker">'+esc(kicker)+'</span><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></header>';}
 const routeCache=new Map<string,string>();
 export function routePicture(t:Track){
- const key=t.meta.id+'|'+t.meta.layout;let output=routeCache.get(key);if(output)return output;
- const pts=t.samples.filter((_,i)=>i%Math.max(1,Math.floor(t.samples.length/160))===0).map(q=>({x:q.pos.x+.34*q.pos.z,y:-q.pos.z*.60-q.pos.y*.11+q.pos.x*.2})); if(!pts.length) return '';
+ const key=t.meta.id+'|'+String(t.closed===true)+'|'+t.meta.layout;let output=routeCache.get(key);if(output)return output;
+ const pts=t.samples.filter((_,i)=>i===t.samples.length-1||i%Math.max(1,Math.floor(t.samples.length/160))===0).map(q=>({x:q.pos.x+.34*q.pos.z,y:-q.pos.z*.60-q.pos.y*.11+q.pos.x*.2})); if(!pts.length) return '';
  const xs=pts.map(v=>v.x),ys=pts.map(v=>v.y),lo=Math.min(...xs),hi=Math.max(...xs),top=Math.min(...ys),bot=Math.max(...ys),scale=Math.min(190/Math.max(8,hi-lo),95/Math.max(8,bot-top));
  const coords=pts.map(q=>[+(120+(q.x-(lo+hi)/2)*scale).toFixed(1),+(68+(q.y-(top+bot)/2)*scale).toFixed(1)]);
- const start=coords[0],end=coords[coords.length-1];
- output='<div class="lm-routepic"><svg aria-label="'+esc(t.meta.name)+' track map" role="img" viewBox="0 0 240 136"><path d="M'+coords.map(x=>x.join(' ')).join('L')+'" fill="none" stroke="#0c202c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M'+coords.map(x=>x.join(' ')).join('L')+'" fill="none" stroke="'+worldColor[t.meta.world]+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+start[0]+'" cy="'+start[1]+'" r="4.5" fill="#182d38" stroke="white" stroke-width="2"/><rect x="'+(end[0]-4)+'" y="'+(end[1]-4)+'" width="8" height="8" rx="1" fill="#fff8d8" stroke="#16303a" stroke-width="1.5"/></svg></div>';if(routeCache.size>100)routeCache.clear();routeCache.set(key,output);return output;
+ const start=coords[0],end=coords[coords.length-1];const finalPath=coords.map(x=>x.join(' ')).join('L')+(t.closed?'Z':'');
+ output='<div class="lm-routepic"><svg aria-label="'+esc(t.meta.name)+' track map" role="img" viewBox="0 0 240 136"><path d="M'+finalPath+'" fill="none" stroke="#0c202c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="M'+finalPath+'" fill="none" stroke="'+worldColor[t.meta.world]+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+start[0]+'" cy="'+start[1]+'" r="4.5" fill="#182d38" stroke="white" stroke-width="2"/><rect x="'+(end[0]-4)+'" y="'+(end[1]-4)+'" width="8" height="8" rx="1" fill="#fff8d8" stroke="#16303a" stroke-width="1.5"/></svg></div>';if(routeCache.size>100)routeCache.clear();routeCache.set(key,output);return output;
 }
 export const titleFor=(w:WorldId)=>WORLD_NAMES[w];

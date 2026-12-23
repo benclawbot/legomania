@@ -9,6 +9,7 @@
 import type {BlockCode,CarState,Ghost,GhostSample,InputFrame,MedalTimes,SimEventType,Track,TrackSample,Vec3} from '../core/contracts';
 import {sampleTrack} from '../track';
 import values from '../data/tuning.json';
+import {assistedYaw,bendPace,curvePace,easeWheel} from './assist';
 
 export const FIXED_DT=1/120;
 export const TUNING={...values};
@@ -26,16 +27,32 @@ const cross=(a:Vec3,b:Vec3)=>v(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x);
 function comb(a:Vec3,ka:number,b:Vec3,kb:number){return v(a.x*ka+b.x*kb,a.y*ka+b.y*kb,a.z*ka+b.z*kb);}
 function plusScaled(a:Vec3,b:Vec3,s:number){return v(a.x+b.x*s,a.y+b.y*s,a.z+b.z*s);}
 function surface(q:TrackSample,l:number){return plusScaled(q.pos,q.right,l);}
-function frame(track:Track,s:number){return sampleTrack(track,clamp(s,0,track.length));}
+function frame(track:Track,s:number):TrackSample{
+  // A closed ribbon's suspension and steering preview must see road on both
+  // sides of the seam. Unwrapped station keeps angular curvature continuous.
+  if(track.closed&&track.length>0&&(s<0||s>track.length)){
+    const local=((s%track.length)+track.length)%track.length;
+    return {...sampleTrack(track,local),s};
+  }
+  return sampleTrack(track,clamp(s,0,track.length));
+}
+export const DEFAULT_LAPS=3;
+export function raceLaps(track:Track,laps=DEFAULT_LAPS){
+  return track.closed?clamp(Math.floor(finite(laps,DEFAULT_LAPS)),1,5):1;
+}
+export function raceLength(track:Track,laps?:number){return track.length*raceLaps(track,laps);}
+const completed=(c:CarState)=>c.completedLaps??0;
+function setDistance(track:Track,c:SimCar){if(track.closed)c.totalDistance=completed(c)*track.length+c.s;}
+
 
 interface Dynamics {
   ride:number;rideV:number;rayLengths:number[];wheelCompression:number[];
-  steer:number;airY:number;airV:number;airTargetSpeed:number;pitchV:number;rollV:number;airElapsed:number;launch:'jump'|'cannon'|'spring'|'toast'|'fall';tricks:number;
+  steer:number;assistDriftHold:number;assistBraking:number;airY:number;airV:number;airTargetSpeed:number;pitchV:number;rollV:number;airElapsed:number;launch:'jump'|'cannon'|'spring'|'toast'|'fall';tricks:number;
   driftPower:number;boostAccel:number;boostFeed:number;checkpointS:number;checkpointSpeed:number;lastHazard:number;lastPad:number;lastCrash:string;offroadTime:number;
 }
 export interface SimCar extends CarState {dynamics:Dynamics}
 function equilibrium(){return Math.max(.02,TUNING.springRest-TUNING.mass*TUNING.gravity/(4*TUNING.spring)-TUNING.rayMount);}
-function dynamics():Dynamics{return {ride:equilibrium(),rideV:0,rayLengths:Array(4).fill(TUNING.rayMount+equilibrium()),wheelCompression:Array(4).fill(.25),steer:0,airY:0,airV:0,airTargetSpeed:0,pitchV:0,rollV:0,airElapsed:0,launch:'jump',tricks:0,driftPower:0,boostAccel:0,boostFeed:0,checkpointS:0,checkpointSpeed:0,lastHazard:-1,lastPad:-1,lastCrash:'',offroadTime:0};}
+function dynamics():Dynamics{return {ride:equilibrium(),rideV:0,rayLengths:Array(4).fill(TUNING.rayMount+equilibrium()),wheelCompression:Array(4).fill(.25),steer:0,assistDriftHold:0,assistBraking:0,airY:0,airV:0,airTargetSpeed:0,pitchV:0,rollV:0,airElapsed:0,launch:'jump',tricks:0,driftPower:0,boostAccel:0,boostFeed:0,checkpointS:0,checkpointSpeed:0,lastHazard:-1,lastPad:-1,lastCrash:'',offroadTime:0};}
 function pose(c:SimCar,q:TrackSample){
   const d=c.dynamics, base=surface(q,c.lateral);
   c.pos=c.airborne?v(base.x,d.airY,base.z):plusScaled(base,q.up,d.ride);
@@ -50,26 +67,33 @@ function pose(c:SimCar,q:TrackSample){
   c.right=norm(comb(side,Math.cos(c.roll),tiltUp,Math.sin(c.roll)));
   c.up=norm(cross(c.forward,c.right));
 }
-function fresh(track:Track,s:number,currentCheckpoint:number,speed=0):SimCar{
+function fresh(track:Track,s:number,currentCheckpoint:number,speed=0,laps?:number,completedLaps=0,lapTimes:number[]=[]):SimCar{
   const q=frame(track,s),d=dynamics();
-  d.checkpointS=currentCheckpoint>0?track.checkpoints[currentCheckpoint-1]!:0;
+  const localCount=currentCheckpoint-completedLaps*track.checkpoints.length;
+  d.checkpointS=localCount>0?track.checkpoints[localCount-1]!:0;
   const c:SimCar={tick:0,time:0,pos:{...q.pos},forward:{...q.forward},up:{...q.up},right:{...q.right},s:q.s,lateral:0,speed,sideSpeed:0,heading:0,pitch:0,roll:0,airborne:false,drift:0,boost:0,checkpoint:currentCheckpoint,finished:false,crashed:false,respawnTimer:0,block:q.block,events:[],dynamics:d};
+  if(track.closed)Object.assign(c,{lap:completedLaps+1,laps:raceLaps(track,laps),completedLaps,totalDistance:completedLaps*track.length+c.s,lapTimes:[...lapTimes]});
   pose(c,q);return c;
 }
-export function createCar(track:Track):SimCar{return fresh(track,0,0);}
-export function createCarAt(track:Track,index:number):SimCar{
-  if(index<=0)return createCar(track);
+export function createCar(track:Track,laps?:number):SimCar{return fresh(track,0,0,0,laps);}
+/** Staggered start grid inside the starting piece; the wheels start at rest. */
+export function createGridCar(track:Track,s:number,lane:number,laps?:number):SimCar{
+  const c=fresh(track,clamp(finite(s),0,Math.max(0,Math.min((track.blocks[0]?.end??1)-1,15))),0,0,laps);
+  c.lateral=clamp(finite(lane),-track.width*.36,track.width*.36);pose(c,frame(track,c.s));return c;
+}
+export function createCarAt(track:Track,index:number,laps=1):SimCar{
+  if(index<=0)return createCar(track,laps);
   const s=track.blocks[clamp(Math.floor(index),0,track.blocks.length-1)]?.start??0;
   const code=track.blocks[Math.min(track.blocks.length-1,Math.floor(index))]?.code;
   const entry=code==='J3'?59:code==='J2'?49:code==='J1'?37:code==='LOOP'||code==='CORK'||code==='WALL'?42:TUNING.respawnSpeed;
-  return fresh(track,s,track.checkpoints.filter(x=>x<=s).length,entry);
+  return fresh(track,s,track.checkpoints.filter(x=>x<=s).length,entry,laps);
 }
 export const placeAtBlock=createCarAt;
 function event(c:SimCar,type:SimEventType,value?:number,detail?:string){c.events.push({type,time:c.time,block:c.block,...value===undefined?{}:{value},...detail===undefined?{}:{detail}});}
 function respawn(track:Track,c:SimCar){
   const tick=c.tick,time=c.time,count=c.checkpoint,s=c.dynamics.checkpointS;
-  const entry=s>0?clamp(c.dynamics.checkpointSpeed,TUNING.respawnSpeed,60):0;
-  Object.assign(c,fresh(track,s,count,entry),{tick,time});c.dynamics.checkpointSpeed=entry;
+  const entry=s>0||completed(c)>0?clamp(c.dynamics.checkpointSpeed,TUNING.respawnSpeed,60):0;
+  Object.assign(c,fresh(track,s,count,entry,c.laps,completed(c),c.lapTimes??[]),{tick,time});c.dynamics.checkpointSpeed=entry;
   event(c,'respawn');
 }
 function crash(c:SimCar,reason:string){
@@ -181,7 +205,11 @@ function advanceAir(track:Track,c:SimCar,q:TrackSample,input:InputFrame){
   if(Math.abs(c.lateral)>8.5&&d.airElapsed>.32){crash(c,'off the road');return;}
   if(!q.ground&&d.airY<base.y-1.6){crash(c,'short of landing');return;}
   const rate=d.airV-q.forward.y*c.speed;
-  if(q.ground&&d.airElapsed>.065&&rate<0&&d.airY<=base.y+equilibrium()){
+  // A ground station is not support when all four wheels are outside its width.
+  // Old recordings retain the former test; new assists cannot "land" every
+  // 0.15 s on the mathematical plane of a road that is nowhere under the car.
+  const overRibbon=!track.closed&&input.assist!==true||Math.abs(c.lateral)<=track.width*.5+TUNING.wheelTrack*.45;
+  if(overRibbon&&q.ground&&d.airElapsed>.065&&rate<0&&d.airY<=base.y+equilibrium()){
     const net=d.launch==='cannon'&&q.code==='CAN';
     const flatForward=norm(v(q.forward.x,0,q.forward.z)),flatRight=v(flatForward.z,0,-flatForward.x);
     const velocity=comb(flatForward,Math.sqrt(Math.max(0,c.speed*c.speed-c.sideSpeed*c.sideSpeed)),flatRight,c.sideSpeed);velocity.y=d.airV;
@@ -205,7 +233,7 @@ function advanceAir(track:Track,c:SimCar,q:TrackSample,input:InputFrame){
 export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   const c=state as SimCar;
   if(!c.dynamics)Object.assign(c,{dynamics:dynamics()});
-  if(input.restart){Object.assign(c,createCar(track));return c;}
+  if(input.restart){Object.assign(c,createCar(track,c.laps));return c;}
   c.events=[];
   if(c.finished)return c;
   c.tick++;c.time=c.tick*dt;
@@ -214,8 +242,14 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   if(c.crashed){c.respawnTimer-=dt;if(c.respawnTimer<=1e-9)respawn(track,c);return c;}
   const d=c.dynamics,q=frame(track,c.s),ahead=frame(track,c.s+1),k=angularCurvature(q,ahead);
   const gas=clamp(finite(input.throttle),0,1),brake=clamp(finite(input.brake),0,1),steer=clamp(finite(input.steer),-1,1);
-  d.steer+=(steer-d.steer)*(1-Math.exp(-TUNING.steerResponse*dt));
-  const wantDrift=!c.airborne&&brake>.21&&Math.abs(steer)>(c.drift>0?.08:.19)&&c.speed>TUNING.driftSpeed-(c.drift>0?3:0);
+  // Opt-in is carried by the recorded frame, not by a global or a UI timer.
+  // Pre-assist ghosts (no flag), bots and Classic still use the original equations.
+  const aided=input.assist===true&&!c.airborne&&q.ground;
+  if(aided)d.steer=easeWheel(d.steer,steer,dt);
+  else d.steer+=(steer-d.steer)*(1-Math.exp(-TUNING.steerResponse*dt));
+  const driftCommand=!c.airborne&&brake>.21&&Math.abs(steer)>(c.drift>0?.08:aided?.39:.19)&&c.speed>TUNING.driftSpeed-(c.drift>0?3:0);
+  d.assistDriftHold=aided&&driftCommand?d.assistDriftHold+dt:0;
+  const wantDrift=driftCommand&&(!aided||c.drift>0||d.assistDriftHold>=TUNING.assistDriftHold);
   if(wantDrift){
     const old=driftTier(c.drift);c.drift+=dt;
     if(driftTier(c.drift)>old)event(c,'drift',driftTier(c.drift),'charge');
@@ -228,10 +262,14 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   }
   if(!c.airborne&&q.code==='BOOST'&&d.lastPad!==q.block){d.lastPad=q.block;c.boost=TUNING.padDuration;c.speed=Math.min(TUNING.boostMax,c.speed+TUNING.padBonus);event(c,'boost',TUNING.padBonus,'pad');}
   const cap=q.code==='JAM'&&!c.airborne?TUNING.jamMax:c.boost>0?TUNING.boostMax:TUNING.maxSpeed;
-  const propulsion=c.airborne?gas*.08:gas;
+  const pace=aided?bendPace(track,q.block,c.s,c.speed,TUNING.assistBend,TUNING.assistBank):Infinity;
+  const over=c.speed-pace;
+  const wantedBrake=clamp(over*4,0,TUNING.assistBrakeMax);
+  d.assistBraking=aided?d.assistBraking+(wantedBrake-d.assistBraking)*(-Math.expm1(-12*dt)):0;
+  const propulsion=c.airborne?gas*.08:aided?gas*(1-brake*(wantDrift?.7:.95))*clamp((1.5-over)/2.2,0,1):gas;
   const acc=TUNING.acceleration*(1-(Math.min(c.speed,cap)/cap)**2)*propulsion;
   const drag=(1-propulsion)*(TUNING.coastDrag+c.speed*c.speed*TUNING.coastQuadratic);
-  const brakeF=c.airborne?0:brake*TUNING.braking*(wantDrift?.12:1);
+  const brakeF=c.airborne?0:Math.max(d.assistBraking,brake*TUNING.braking*(wantDrift?(aided?.47:.12):1));
   const slopeForce=c.airborne||q.magnet?0:-TUNING.gravity*q.forward.y;
   c.speed=clamp(c.speed+(acc-drag-brakeF+slopeForce)*dt+(d.boostFeed>0?Math.min(dt,d.boostFeed)*d.boostAccel:0),0,TUNING.boostMax);
   if(c.speed>cap)c.speed=Math.max(cap,c.speed-(q.code==='JAM'?95:5.5)*dt);
@@ -241,8 +279,10 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   const along=c.speed*Math.max(.2,Math.cos(tr))/mapFactor;
   // Magnet sections keep local heading stable against the rotating road frame.
   const transport=q.magnet?0:k*along;
-  const neutral=TUNING.neutralReturn*(1-Math.abs(d.steer));
-  const steerYaw=d.steer*yawAuthority(c.speed,q.code,wantDrift)*(c.airborne?.22:1);
+  const authority=yawAuthority(c.speed,q.code,wantDrift);
+  const help=aided?assistedYaw(d.steer,c.speed,authority,transport,c.lateral,c.sideSpeed,track.width,wantDrift,q.code==='SOAP'):null;
+  const neutral=help?.damping??(TUNING.neutralReturn*(1-Math.abs(d.steer)));
+  const steerYaw=help?.yaw??(d.steer*authority*(c.airborne?.22:1));
   c.heading=clamp(c.heading+(steerYaw-transport-neutral*c.heading)*dt,-1.37,1.37);
   const grip=c.airborne?.014:q.code==='SOAP'?TUNING.soapGrip:wantDrift?TUNING.driftGrip:TUNING.groundGrip;
   const mixGrip=1-(1-grip)**(dt/.1);
@@ -250,9 +290,10 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   c.sideSpeed+=(Math.sin(c.heading)*c.speed-c.sideSpeed)*mixGrip;
   if(q.code==='FAN'){const gust=Math.sin((c.time/2.25+q.block*.137)*tau);c.sideSpeed+=(8.5+4.5*gust)*(q.block%2?1:-1)*dt;c.heading+=(q.block%2?1:-1)*.085*dt;}
   c.sideSpeed=clamp(c.sideSpeed,-Math.max(1,c.speed*.96),Math.max(1,c.speed*.96));
-  const oldS=c.s;c.lateral+=c.sideSpeed*dt;c.s=Math.min(track.length,c.s+along*dt);
+  const oldS=c.s,unwrappedS=oldS+along*dt;
+  c.lateral+=c.sideSpeed*dt;c.s=Math.min(track.length,unwrappedS);setDistance(track,c);
   const next=frame(track,c.s);c.block=next.block;
-  while(c.checkpoint<track.checkpoints.length&&c.s>=track.checkpoints[c.checkpoint]!){d.checkpointS=track.checkpoints[c.checkpoint]!;d.checkpointSpeed=c.speed;c.checkpoint++;event(c,'checkpoint',c.checkpoint);}
+  if(!track.closed)while(c.checkpoint<track.checkpoints.length&&c.s>=track.checkpoints[c.checkpoint]!){d.checkpointS=track.checkpoints[c.checkpoint]!;d.checkpointSpeed=c.speed;c.checkpoint++;event(c,'checkpoint',c.checkpoint);}
   if(!c.airborne){
     if(q.ground&&!next.ground){
       if(next.code==='CAN'){
@@ -284,7 +325,38 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   }
   if(!c.crashed){activeHazard(track,c,next);if(c.airborne)advanceAir(track,c,next,input);}
   pose(c,next);
-  if(!c.crashed&&c.s>=track.length-1e-8){
+  if(track.closed&&!c.crashed){
+    // A circuit gate is an ordered physical crossing of the grounded ribbon,
+    // not merely proximity to another part of the route or a jump outside it.
+    const count=track.checkpoints.length,base=completed(c)*count;
+    const validGate=()=>next.ground&&!c.airborne&&Math.abs(c.lateral)<=track.width*.5&&along>0;
+    const crossingTime=(at:number)=>(c.tick-1)*dt+clamp((at-oldS)/Math.max(along,1e-9),0,dt);
+    while(c.checkpoint<base+count){
+      const gate=track.checkpoints[c.checkpoint-base]!;
+      if(gate>c.s)break;
+      if(oldS>=gate||!validGate()){crash(c,'missed checkpoint');break;}
+      d.checkpointS=gate;d.checkpointSpeed=c.speed;c.checkpoint++;
+      c.events.push({type:'checkpoint',time:crossingTime(gate),block:c.block,value:c.checkpoint});
+    }
+    if(!c.crashed&&unwrappedS>=track.length){
+      if(c.checkpoint!==base+count||!validGate()||oldS>=track.length){crash(c,'missed lap gate');return c;}
+      const time=crossingTime(track.length),laps=completed(c)+1;
+      const previous=c.lapTimes?.reduce((sum,n)=>sum+n,0)??0;
+      c.lapTimes=[...(c.lapTimes??[]),time-previous];c.completedLaps=laps;
+      c.events.push({type:'lap',time,block:c.block,value:laps});
+      if(laps>=raceLaps(track,c.laps)){
+        c.finished=true;c.time=time;c.lap=c.laps;c.totalDistance=raceLength(track,c.laps);
+        event(c,'finish',c.time);
+      }else{
+        // Preserve all velocities and attitudes and consume the fixed step's
+        // residual distance. The matching seam frame makes this one continuous
+        // road, not a restart or a checkpoint teleport.
+        c.lap=laps+1;c.s=unwrappedS-track.length;setDistance(track,c);
+        d.checkpointS=0;d.checkpointSpeed=c.speed;d.lastHazard=-1;d.lastPad=-1;
+        const seam=frame(track,c.s);c.block=seam.block;pose(c,seam);
+      }
+    }
+  }else if(!track.closed&&!c.crashed&&c.s>=track.length-1e-8&&!(input.assist===true&&c.airborne&&d.launch==='fall')){
     c.finished=true;
     if(along>0)c.time=(c.tick-1)*dt+(track.length-oldS)/along;
     event(c,'finish',c.time);
@@ -294,27 +366,32 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
 
 /** Geometric look-ahead bot: never writes car state, never uses a privileged
  * trajectory. Identical input frames can be replayed through the public step. */
-export function botInput(track:Track,c:CarState):InputFrame{
+export interface BotProfile {lane?:number;cruise?:number;flat?:number;banked?:number}
+export function botInput(track:Track,c:CarState,profile?:BotProfile):InputFrame{
+  const flat=profile?.flat??TUNING.botFlat, banked=profile?.banked??TUNING.botBanked;
   const q=frame(track,c.s),lead=clamp(c.speed*TUNING.botLookAhead,2,8.5),a=frame(track,c.s+lead),b=frame(track,c.s+lead+3);
   const kNear=angularCurvature(q,frame(track,c.s+2)),kLead=angularCurvature(a,b);
-  let wanted=TUNING.botCruise,targetLane=0;
-  const cc=track.blocks[q.block];
-  for(let i=Math.max(0,q.block);i<track.blocks.length;i++){
-    const block=track.blocks[i]!,dist=Math.max(0,block.start-c.s);
+  let wanted=profile?.cruise??TUNING.botCruise,targetLane=profile?.lane??0;
+  const cc=track.blocks[q.block],n=track.blocks.length;
+  for(let i=Math.max(0,q.block);i<(track.closed?q.block+n:n);i++){
+    const block=track.blocks[i%n]!,offset=i>=n?track.length:0,dist=Math.max(0,block.start+offset-c.s);
     if(dist>170)break;
-    let max=(block.code==='L'||block.code==='R')?TUNING.botFlat:(block.code==='BL'||block.code==='BR')?TUNING.botBanked:1e3;
+    let max=curvePace(track,block,flat,banked);if(max===Infinity)max=1e3;
     // Brake BEFORE a long spring flight if a bend follows the landing. The air
     // brake arrests rotation, it cannot remove the car's forward momentum.
     if(block.code==='SPRING'){
-      const bend=track.blocks.slice(i+1,i+10).find(x=>x.code==='R'||x.code==='L'||x.code==='BL'||x.code==='BR');
+      const bend=track.closed?Array.from({length:Math.min(9,n-1)},(_,j)=>{
+        const k=i+j+1, x=track.blocks[k%n]!;
+        return {...x,start:x.start+Math.floor(k/n)*track.length-offset,end:x.end+Math.floor(k/n)*track.length-offset};
+      }).find(x=>x.code==='R'||x.code==='L'||x.code==='BL'||x.code==='BR'):track.blocks.slice(i+1,i+10).find(x=>x.code==='R'||x.code==='L'||x.code==='BL'||x.code==='BR');
       if(bend){const available=Math.max(0,bend.start-(block.start+block.end)/2-8);
-        const flight=2*TUNING.springLaunch/TUNING.gravity,vt=(bend.code==='L'||bend.code==='R')?TUNING.botFlat:TUNING.botBanked;
+        const flight=2*TUNING.springLaunch/TUNING.gravity,vt=curvePace(track,bend,flat,banked);
         max=Math.min(max,Math.max(24,-25*flight+Math.sqrt((25*flight)**2+vt*vt+2*25*available)));
       }
     }
     wanted=Math.min(wanted,Math.sqrt(max*max+2*25*Math.max(0,dist-6)));
     if(['HAMMER','LOG','CHOMP','DUCK'].includes(block.code)){
-      const hit=(block.start+block.end)/2,remaining=hit-c.s;
+      const hit=(block.start+block.end)/2+offset,remaining=hit-c.s;
       if(remaining>-3&&remaining<55){
         const prediction=hazardPose(block.code,c.time+Math.max(0,remaining)/Math.max(10,c.speed),block.index,track.width);
         if(prediction.active&&Math.abs(prediction.lateral)<4)targetLane=prediction.lateral>=0?-4.2:4.2;
@@ -332,28 +409,57 @@ export function botInput(track:Track,c:CarState):InputFrame{
   const brake=c.airborne?((Math.abs(c.pitch)<.06&&Math.abs(c.roll)<.08)?1:0):tooFast>2?clamp(.2+tooFast*.18,.2,1):drifting?.34:0;
   return {steer,throttle:tooFast>1?0:clamp(.62+(wanted-c.speed)*.25,0,1),brake,pitch:0,roll:0};
 }
-export function recordSample(c:CarState):GhostSample{return {t:c.time,s:c.s,lateral:c.lateral,pos:{...c.pos},forward:{...c.forward},up:{...c.up},roll:c.roll};}
+export function recordSample(c:CarState):GhostSample{return {t:c.time,s:c.s,lateral:c.lateral,pos:{...c.pos},forward:{...c.forward},up:{...c.up},roll:c.roll,...c.totalDistance!==undefined?{totalDistance:c.totalDistance,lap:c.lap}:{} };}
 export function sampleGhost(g:Ghost,t:number):GhostSample{
   const s=g.samples;if(!s.length)throw new Error('Empty ghost recording');
   if(t<=s[0]!.t)return s[0]!;
   if(t>=s[s.length-1]!.t)return s[s.length-1]!;
   let lo=0,hi=s.length-1;while(hi-lo>1){const m=(hi+lo)>>>1;if(s[m]!.t<=t)lo=m;else hi=m;}
   const a=s[lo]!,b=s[hi]!,u=clamp((t-a.t)/Math.max(1e-8,b.t-a.t),0,1);
-  return {t,s:a.s+(b.s-a.s)*u,lateral:a.lateral+(b.lateral-a.lateral)*u,pos:mix(a.pos,b.pos,u),forward:norm(mix(a.forward,b.forward,u)),up:norm(mix(a.up,b.up,u)),roll:a.roll+(b.roll-a.roll)*u};
+  let local=a.s+(b.s-a.s)*u,extra:Partial<GhostSample>={};
+  if(a.totalDistance!==undefined&&b.totalDistance!==undefined){
+    if(Math.abs(b.totalDistance-a.totalDistance)>20)return t<b.t?a:b;
+    const distance=a.totalDistance+(b.totalDistance-a.totalDistance)*u;
+    let lap=a.lap??1;
+    if(b.s<a.s&&b.totalDistance>=a.totalDistance){
+      const length=(b.totalDistance-b.s)-(a.totalDistance-a.s);
+      if(length>0){const seam=(a.totalDistance-a.s)+length;lap=distance<seam?lap:(b.lap??lap);local=distance-(a.totalDistance-a.s)-(distance>=seam?length:0);}
+    }
+    extra={totalDistance:distance,lap};
+  }
+  return {t,s:local,lateral:a.lateral+(b.lateral-a.lateral)*u,pos:mix(a.pos,b.pos,u),forward:norm(mix(a.forward,b.forward,u)),up:norm(mix(a.up,b.up,u)),roll:a.roll+(b.roll-a.roll)*u,...extra};
 }
-const cache=new WeakMap<Track,{key:string;ghost:Ghost}>();
-export function runBot(track:Track):Ghost{
+// Six-minute recordings can contain 45,000+ input frames. Bound retained
+// caches across ALL routes/lap variants so a phone browsing the campaign
+// does not keep hundreds of thousands of otherwise unreachable objects.
+type CachedGhost={ghost:Ghost;owner:Map<string,CachedGhost>;key:string};
+const cache=new WeakMap<Track,Map<string,CachedGhost>>();
+const recentlyUsed=new Map<CachedGhost,number>();
+const MAX_CACHED_INPUTS=240000;
+let cacheInputs=0;
+function used(entry:CachedGhost){
+  if(recentlyUsed.has(entry))recentlyUsed.delete(entry);
+  else cacheInputs+=entry.ghost.inputs.length;
+  recentlyUsed.set(entry,entry.ghost.inputs.length);
+  while(cacheInputs>MAX_CACHED_INPUTS&&recentlyUsed.size>1){
+    const oldest=recentlyUsed.entries().next().value;
+    if(!oldest)break;
+    const [e,n]=oldest;recentlyUsed.delete(e);e.owner.delete(e.key);cacheInputs-=n;
+  }
+  return entry.ghost;
+}
+export function runBot(track:Track,laps?:number):Ghost{
   if(track.errors.length)throw new Error('Invalid track: '+track.errors.join('; '));
-  const key=JSON.stringify(TUNING),cached=cache.get(track);if(cached?.key===key)return cached.ghost;
-  const c=createCar(track),inputs:InputFrame[]=[],samples:GhostSample[]=[recordSample(c)],splits:number[]=[];
-  const maxTicks=Math.ceil((30+Math.max(track.length/9,55))*120);let crashes=0;
+  const targetLaps=raceLaps(track,laps),key=JSON.stringify(TUNING)+':'+targetLaps,cached=cache.get(track);if(cached?.has(key))return used(cached.get(key)!);
+  const c=createCar(track,targetLaps),inputs:InputFrame[]=[],samples:GhostSample[]=[recordSample(c)],splits:number[]=[];
+  const maxTicks=Math.ceil((30+Math.max(track.length/9,55))*targetLaps*120);let crashes=0;
   for(let i=0;i<maxTicks&&!c.finished;i++){
     const input=botInput(track,c);inputs.push(input);stepCar(track,c,input);
     for(const e of c.events)if(e.type==='checkpoint'&&e.value!==undefined)splits[e.value-1]=e.time;
-    if(c.events.some(e=>e.type==='crash')&&++crashes>8)break;
+    if(c.events.some(e=>e.type==='crash')&&++crashes>8*targetLaps)break;
     if(c.tick%12===0||c.finished)samples.push(recordSample(c));
   }
   if(!c.finished)throw new Error('Bot could not finish '+track.meta.id+' at '+c.s.toFixed(1)+' m / '+track.length.toFixed(1)+' ('+crashes+' crashes, '+c.dynamics.lastCrash+')');
-  const ghost={time:c.time,inputs,samples,splits};cache.set(track,{key,ghost});return ghost;
+  const ghost={time:c.time,inputs,samples,splits,...track.closed?{laps:targetLaps,lapTimes:c.lapTimes}:{} };const entries=cached??new Map<string,CachedGhost>();const entry={ghost,owner:entries,key};entries.set(key,entry);cache.set(track,entries);return used(entry);
 }
-export function medalsFor(track:Track):MedalTimes{const a=runBot(track).time;return {author:a,gold:a*1.06,silver:a*1.15,bronze:a*1.30};}
+export function medalsFor(track:Track,laps?:number):MedalTimes{const a=runBot(track,laps).time;return {author:a,gold:a*1.06,silver:a*1.15,bronze:a*1.30};}

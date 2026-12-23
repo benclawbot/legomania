@@ -17,3 +17,94 @@
    the same camera and HUD can be captured unobstructed. */
 .lm-qabench{position:absolute;z-index:35;right:max(.45rem,env(safe-area-inset-right));bottom:max(.45rem,env(safe-area-inset-bottom));width:min(19rem,calc(100% - 1rem));max-height:45%;overflow:auto;padding:.42rem .62rem;background:#102333f0;color:#eef7f9;border:1px solid #6bb0ba;border-radius:.55rem;font:600 11px/1.35 system-ui,sans-serif;text-align:left;box-shadow:0 2px 12px #0006}
 .lm-qabench:not([open]){width:auto}.lm-qabench summary{cursor:pointer;font-weight:850}.lm-qabench summary span{margin-left:.38rem;color:#80e1d6;font-size:10px;text-transform:uppercase;letter-spacing:.09em}.lm-qabench>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:.42rem}.lm-qabench label{width:100%;display:flex;align-items:center;gap:.45rem}.lm-qabench select{flex:1;min-width:0;border-radius:.25rem;background:#fff;color:#132638;padding:.22rem}.lm-qabench button{background:#1e4456;border:1px solid #5891a1;border-radius:.25rem;font:inherit;padding:5px 7px;min-height:26px}.lm-qabench output{display:block;width:100%;color:#c6e6e9;font:500 10px/1.35 ui-monospace,monospace}
+
+/* Exhibition: one prominent entry, one uncluttered setup, one live position. */
+.lm-rivals-entry{background:#1c5195;border-color:#72b3ff;color:#fff}.lm-rivals-entry:hover{background:#2368b4}
+.lm-rival-cover .lm-inside h2{margin:.35em 0 .7em}.lm-rival-gridkey{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:750}.lm-rival-gridkey>span{display:inline-flex;align-items:center;gap:5px}
+.lm-rival-gridkey i,.lm-rival-board i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--driver-color);box-shadow:inset 0 2px 0 #ffffff6b}
+.lm-rival-options fieldset{padding:0;border:0;margin:14px 0 0}.lm-rival-options legend{margin:0 0 6px;font-weight:750}.lm-rival-options small{display:block;margin-top:6px;color:#d6e3df}.lm-rival-options .lm-rival-note{font-size:13px;margin:15px 0 10px}
+.lm-rival-route{display:flex;gap:5px;margin-top:7px}.lm-rival-route button,.lm-rival-route select{background:#253c4c;color:#f8faee;border:1px solid #7295a2;border-radius:7px;min-height:38px}.lm-rival-route button{min-width:44px;font-size:13px;font-weight:750}.lm-rival-route select{flex:1;min-width:0;padding:0 8px;font:inherit;font-size:14px}
+.lm-place{font-size:clamp(14px,2.1vw,22px);font-weight:900;color:#ffe051;line-height:1.05;margin-bottom:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lm-rival-board li{display:grid;grid-template-columns:1.8em 11px 1fr auto;align-items:center;gap:7px;text-align:left;font-variant-numeric:tabular-nums}.lm-rival-board .lm-rank{color:#c4d5e3;font-weight:800}.lm-rival-board li.is-you{color:#ffdf75;background:#ffffff0c}.lm-rival-board .lm-score{font-size:clamp(12px,2.8vw,17px)}
+.lm-rival-results{max-height:calc(100dvh - 16px);overflow-y:auto}
+@media(max-height:480px) and (orientation:landscape){.lm-rival-options fieldset{margin-top:8px}.lm-rival-board{margin:4px 0}.lm-rival-board li{padding:3px 0}.lm-rival-results h1{font-size:26px}.lm-rival-results p{margin:3px 0}.lm-place{font-size:14px}}
+/* The QA tools aren't useful in an editor and must never intercept its controls. */
+.lm-app[data-screen=editor] .lm-qabench,.lm-app[data-screen=builder] .lm-qabench{display:none}
+
+/* Compact circuit controls; all time and lap data remain readable on small screens. */
+.lm-lap-choice{margin:12px 0;border:0;padding:0}.lm-lap-choice legend{font-size:13px;color:#f1f4eb;font-weight:800;margin:0 0 6px}
+.lm-lapstat{display:block;font-size:11px;font-weight:800;color:#ffdf63;letter-spacing:.04em;margin-top:4px}.lm-laptime{display:block;font-size:12px;color:#dce9f4;font-variant-numeric:tabular-nums;margin-top:2px}
+.lm-lapsummary{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:12px;line-height:1.5;max-height:76px;overflow:auto}.lm-lapsummary span{color:#cbdbef}.lm-lapsummary b{color:#fff}.lm-historynote{display:block;color:#f2df8a;font-size:12px;margin-top:4px}
+
+/* Brick Festival identity. This is a static, explicitly labeled concept
+   illustration in the title screen, not a claim about captured gameplay. */
+.lm-app{--mint:#43d4e8;--cream:#ffe05b;--accent:#ffca29;--border:rgba(143,190,255,.23)}
+.lm-ui:not(.lm-home):not(.lm-garage){background:linear-gradient(110deg,#0a1a40fc,#102650e8 62%,#0a204ab8)}
+.lm-ui .lm-panel,.lm-ui .lm-card{background:#132b50f0;border-color:#4278b774}
+.lm-ui .lm-btn.primary{background:#ffcf32;color:#102344;border-color:#ffe476;box-shadow:inset 0 1px 0 #fff1a1,0 4px 0 #9a6a12}.lm-ui .lm-btn.primary:hover{background:#ffdf55}
+.lm-ui .lm-tabs .selected{background:#ffdb45;border-color:#ffea91;color:#101f42}
+.lm-ui.lm-festival-menu{background:#0b1d44;overflow:auto;padding:calc(18px + var(--safe-t)) calc(3.4vw + var(--safe-r)) calc(16px + var(--safe-b)) calc(3.4vw + var(--safe-l));border-top:7px solid #1969ed;scrollbar-color:#5588d4 #0b1d44}
+.lm-festival-menu .lm-top{position:relative;z-index:3;margin-bottom:6px}
+.lm-festival-menu .lm-brand{color:#fff;font-size:13px;letter-spacing:.13em}
+.lm-festival-menu .lm-brandmark{background:#ffd432;box-shadow:inset 0 -4px 0 #c78b11}.lm-festival-menu .lm-brandmark:before,.lm-festival-menu .lm-brandmark:after{background:#ffec84}
+.lm-festival-menu .lm-topend button{background:#101e3eeb;border-color:#7fbcf99c}
+.lm-festival-art{position:absolute;z-index:-1;inset:0 0 0 auto;width:58%;background:#ffd32a;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.lm-festival-arttrim{position:absolute;inset:0 0 0 11px;background:#ef3536;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.lm-festival-artpane{position:absolute;inset:0 0 0 7px;overflow:hidden;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);background:#1264da}
+.lm-festival-artpane img{display:block;position:absolute;left:0;top:-9%;width:100%;height:109%;object-fit:cover;object-position:50% 60%}
+.lm-concept-label{position:absolute;right:4%;bottom:4%;z-index:2;background:#091b42ee;border:1px solid #cae4ff7a;border-radius:5px;padding:7px 10px;text-transform:uppercase;letter-spacing:.07em;font-size:10px;font-weight:850;color:#fff}
+.lm-festival-menu .lm-homebody{position:relative;z-index:1;min-height:0;flex:1 0 auto;align-items:center}
+.lm-festival-menu .lm-hero{width:min(38vw,670px);padding:clamp(4px,2vh,22px) 0}
+.lm-race-stripes{display:flex;gap:8px;margin:0 0 clamp(8px,1.3vh,15px) 4px;align-items:center}.lm-race-stripes i{width:22px;height:15px;transform:skewX(-25deg);background:#ffd63b}.lm-race-stripes i:last-child{background:#ee3133}
+.lm-festival-title{font-family:Impact,'Arial Narrow','Arial Black',system-ui,sans-serif;font-weight:1000;font-style:italic;font-size:clamp(40px,5.9vw,108px);letter-spacing:-.065em;line-height:1.02;transform:skewX(-4deg);margin:0 0 clamp(8px,1.6vh,20px);color:#ffdb30;text-shadow:0 2px #c78a18,2px 5px #040e26,3px 8px #040e26;white-space:nowrap}
+.lm-festival-subtitle{display:flex;flex-direction:column;line-height:1;font-family:Impact,'Arial Narrow','Arial Black',system-ui,sans-serif;font-size:clamp(21px,2.4vw,44px);font-weight:950;letter-spacing:-.025em;gap:3px;color:#fff}.lm-festival-subtitle strong{color:#3ed9ed;font-weight:950}
+.lm-festival-menu .lm-festival-spec{display:inline-flex;gap:10px;align-items:center;max-width:none;margin:clamp(12px,2vh,24px) 0 0;padding:8px 12px;background:#164d9c;border-radius:6px;color:#ffef9d;letter-spacing:.07em;font-size:clamp(10px,1.05vw,14px);font-weight:900}.lm-festival-spec span{color:#fff}
+.lm-festival-menu .lm-festival-copy{font-weight:600;color:#d5e6ff;margin:clamp(9px,2vh,18px) 0 13px;max-width:none;font-size:clamp(15px,1.55vw,22px)}
+.lm-festival-menu .lm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px;max-width:590px}.lm-festival-menu .lm-actions .lm-btn{min-height:50px;padding:10px 7px;font-size:clamp(13px,1.25vw,18px);border-radius:7px;font-weight:900;text-transform:none;gap:7px;min-width:0;white-space:nowrap}
+.lm-festival-menu .lm-actions .lm-rivals-entry{background:#1768df;color:#fff;border-color:#77b6ff;box-shadow:inset 0 1px 0 #87c8ff,0 4px 0 #0a3a92}
+.lm-festival-menu .lm-actions .lm-rivals-entry:hover{background:#2486ff}
+.lm-festival-menu .lm-actions .lm-world-entry{grid-column:1/-1;background:#163465;color:#e7f0ff;border:1px solid #5a89c4;box-shadow:inset 0 1px 0 #9accff29,0 3px 0 #08182d;min-height:42px}
+.lm-festival-menu .lm-miniactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-width:590px}
+.lm-festival-menu .lm-miniactions .lm-textbutton{background:#102b53;border:1px solid #416995a9;display:flex;align-items:center;gap:7px;justify-content:flex-start;color:#eaf3ff;min-height:42px;margin:0;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:800;white-space:nowrap}
+.lm-festival-menu .lm-miniactions .lm-textbutton:hover{background:#194f99;border-color:#9bcaf8}
+.lm-festival-menu .lm-textbutton:focus-visible,.lm-festival-menu .lm-btn:focus-visible{outline:3px solid #fff1a0;outline-offset:2px}
+.lm-festival-menu .lm-foot{position:relative;z-index:2;width:min(38vw,670px);font-size:12px;color:#b8d5f6;padding-top:12px;flex-shrink:0}
+.lm-festival-menu .lm-footright{display:flex}.lm-festival-menu .lm-footright .lm-textbutton{margin:0;padding:5px;color:#f1f5ff}
+.lm-festival-menu .lm-foot strong{color:#ffe04b}
+@media(max-height:570px) and (orientation:landscape){
+ .lm-ui.lm-festival-menu{padding-top:calc(6px + var(--safe-t));padding-bottom:calc(6px + var(--safe-b));border-top-width:4px}
+ .lm-festival-menu .lm-hero{padding:2px 0}.lm-race-stripes{margin-bottom:5px}.lm-race-stripes i{width:16px;height:9px;gap:5px}
+ .lm-festival-title{font-size:clamp(35px,5.15vw,64px);margin-bottom:7px}.lm-festival-subtitle{font-size:clamp(16px,2.2vw,25px);gap:0}
+ .lm-festival-menu .lm-festival-spec{margin-top:7px;padding:5px 8px;font-size:10px}
+ .lm-festival-menu .lm-festival-copy{margin:5px 0 8px;font-size:13px}.lm-festival-menu .lm-actions{gap:6px;margin-bottom:7px}
+ .lm-festival-menu .lm-actions .lm-btn{min-height:36px;padding:5px 5px;font-size:12px}.lm-festival-menu .lm-actions .lm-world-entry{min-height:33px}
+ .lm-festival-menu .lm-miniactions .lm-textbutton{min-height:32px;font-size:11px;padding:4px 6px}.lm-festival-menu .lm-foot{padding-top:5px;font-size:10px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .lm-ui.lm-festival-menu{padding:calc(11px + var(--safe-t)) calc(15px + var(--safe-r)) calc(12px + var(--safe-b)) calc(15px + var(--safe-l));border-top-width:5px;background:#0b1d44}
+ .lm-festival-menu .lm-top{margin-bottom:9px}.lm-festival-menu .lm-brand{font-size:11px;letter-spacing:.08em}
+ .lm-festival-art{position:relative;z-index:0;inset:auto;width:100%;height:clamp(135px,25vh,236px);clip-path:none;flex-shrink:0;border-radius:8px;border-bottom:4px solid #ef3635;overflow:hidden}
+ .lm-festival-arttrim{inset:0 0 3px;clip-path:none;background:#ffd32a}.lm-festival-artpane{inset:0 0 3px;clip-path:none}
+ .lm-concept-label{font-size:9px;bottom:8px;right:8px;padding:4px 7px}
+ .lm-festival-menu .lm-homebody{flex:0 0 auto;display:block;padding-top:11px}
+ .lm-festival-menu .lm-hero{width:100%;padding:0}.lm-race-stripes{margin-bottom:6px;gap:5px}.lm-race-stripes i{width:17px;height:10px}
+ .lm-festival-title{font-size:clamp(38px,10vw,61px);letter-spacing:-.055em;margin-bottom:9px;line-height:1.04}.lm-festival-subtitle{font-size:clamp(17px,5.2vw,27px);flex-direction:row;flex-wrap:wrap;gap:4px 8px}
+ .lm-festival-menu .lm-festival-spec{font-size:11px;margin:10px 0 0;padding:7px 9px;gap:9px}.lm-festival-menu .lm-festival-copy{font-size:14px;margin:8px 0 11px}
+ .lm-festival-menu .lm-actions .lm-btn{min-height:44px;font-size:14px}.lm-festival-menu .lm-actions .lm-world-entry{min-height:42px}
+ .lm-festival-menu .lm-miniactions .lm-textbutton{min-height:44px;padding:7px 9px;font-size:13px}
+ .lm-festival-menu .lm-rotatetip{display:block;font-size:11px;color:#9fbbdb;margin-top:8px}.lm-festival-menu .lm-foot{width:100%;margin-top:12px;padding-top:8px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ .lm-festival-menu .lm-top{margin-bottom:3px}
+ .lm-race-stripes{margin-bottom:3px}.lm-race-stripes i{height:6px}
+ .lm-festival-title{font-size:clamp(32px,4.8vw,58px);margin-bottom:5px}
+ .lm-festival-subtitle{font-size:clamp(15px,2vw,21px)}
+ .lm-festival-menu .lm-festival-spec{margin-top:5px;padding:4px 8px}
+ .lm-festival-menu .lm-festival-copy{margin:3px 0 6px}
+ .lm-festival-menu .lm-foot{padding-top:3px}
+ .lm-festival-menu .lm-footright .lm-textbutton{min-height:25px;padding:2px 5px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .lm-festival-art{height:clamp(138px,28vh,260px)}
+ .lm-festival-title{font-size:clamp(38px,11vw,64px)}
+}

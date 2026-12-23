@@ -6,5 +6,6 @@
   "padBonus":25,"padDuration":1.5,"springLaunch":24,"toastLaunch":13,"jamMax":35,"brickSmashSpeed":20,
   "respawnTime":0.4,"respawnSpeed":24,"flatCornerSpeed":38,"bankCornerSpeed":70,
   "steerResponse":13,"neutralReturn":0.85,"driftYawMultiplier":1.55,"bankYawMultiplier":1.9,"coastDrag":0.52,"coastQuadratic":0.00019,
-  "kerbMargin":0.38,"fallMargin":1.25,"airTrim":0.9,"botCruise":68.5,"botFlat":35,"botBanked":58,"botLookAhead":0.105
+  "kerbMargin":0.38,"fallMargin":1.25,"airTrim":0.9,"botCruise":68.5,"botFlat":35,"botBanked":58,"botLookAhead":0.105,
+  "assistBend":33,"assistBank":42,"assistBrakeMax":25,"assistDriftHold":0.15
 }

@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import type {Track,TrackMeta,InputFrame} from '../src/core/contracts';
-import {parseTrack,campaign,sampleTrack,dailyTrack} from '../src/track';
+import {parseTrack,sampleTrack,dailyTrack} from '../src/track';
+import {legacyCampaign as campaign} from './legacy-sprint-tracks';
 import {FIXED_DT,TUNING,createCar,createCarAt,stepCar,botInput,runBot,medalsFor,sampleGhost,driftTier,hazardPose} from '../src/sim';
 const straight=(layout='ST S100 FN'):Track=>parseTrack({id:'QA',name:'QA skidpan',world:'kitchen',description:'',layout});
 const gas:InputFrame={steer:0,throttle:1,brake:0,pitch:0,roll:0};

@@ -1,3 +1,9 @@
+# Brick Festival release addendum
+
+The original sprint specification below is retained as architectural history. The current campaign uses twelve physically closed circuits, with measured author laps of 114–126 seconds, default three laps and selectable one/five laps, true vertical stunt surfaces, actual AI rivals, route/lap-keyed records, LM2 closed course workshop templates, vivid modular festival architecture, baked directional one-bounce diffuse irradiance plus local boost lighting, and individually composed 16-bit racing themes. Legacy LM1 sprints remain explicitly supported in the workshop only. The current requirements and measured evidence are described in [closed circuit design](docs/closed-circuit-design.md), [course guide](docs/circuit-guide.md), [audio credits](docs/audio/README.md), and [handling tests](docs/handling-v3.md). Physical mobile performance remains unverified.
+
+---
+
 # Legomania: build-ready game spec
 
 Dec 23, 2026 · revised title and original artwork clarification
@@ -13,7 +19,7 @@ Build Legomania exactly as specified in the attached document. Deliver a complet
 Rules:
 1. Follow the build order in the last section. Do not start a milestone until the previous gate passes.
 2. No placeholders, TODOs or stub screens. Every menu item works.
-3. No downloaded assets. Generate all models, textures, sounds and music in code.
+3. Original generated geometry, textures, artwork and music. Brick Festival v3 additionally uses individually credited, verified CC0 retro sound effects at the owner’s request (see docs/audio/README.md).
 4. Where the spec is silent, pick the more fun option and record it in DECISIONS.md.
 5. Run the tests, then play every track with the bot and take screenshots. Fix what looks or feels wrong before reporting.
 6. Report what passes, what fails and what you changed. Never claim an untested feature works.
@@ -260,3 +266,12 @@ In addition to the six complete car bodies and cosmetic unlocks, the garage incl
 - Acceptance: start with a template, add a differently shaped brick, change its color, rotate and move it, undo/redo, save, reload, and observe the edited brick on the race car; repeat for driver. Standard bodies remain available and a factory reset restores them.
 
 - The brick editor also includes selectable original graphic stickers/decals (bolt, star, flame, checkered flag, race number, rocket, duck and skull) per part. Chosen stickers must be visible on the saved model in races. Provide a coherent original Legomania wordmark and world badges; avoid third-party logos.
+
+## V3 revision: vibrant brick world, forgiving driving, AI rivals
+
+User requested: more vivid colors; easier to stay on track and control; recognizable toy-brick environments; option to race other cars from the main menu.
+
+- Increase the recognizable construction-brick identity of all four worlds: saturated plastic palettes, real studded elements and layered brick structures, legible road edges and colorful landmarks. Keep all art original and geometry procedural.
+- Default player steering assistance should help maintain the line and recover at road edges without auto-driving the entire track; allow it to be disabled in Settings. Preserve manual skill expression, gravity, stunts and drifts. Maintain deterministic input replays and existing saves/medals.
+- The main menu exposes Race Rivals, with track and difficulty choices, live solid AI opponent cars using the same fixed-tick simulation, live position and ranked results. Keep Time Attack and personal best records separate. Opponent choices must not hide the race entry or cause impossible collisions at narrow stunts.
+- Test: compare old/new digital driver handling, complete all 12 campaign tracks with deterministic bot, verify rival finishing order and restart, confirm all four world render paths and retain the existing garage, track editor, and customization.
