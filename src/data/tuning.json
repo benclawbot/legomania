@@ -1,0 +1,10 @@
+{
+  "mass":1000,"length":4,"width":2.2,"height":1.4,"gravity":30,"spring":30000,"damper":3300,"springRest":0.45,"wheelbase":2.65,"wheelTrack":1.62,"rayMount":0.10,
+  "acceleration":18,"maxSpeed":70,"boostMax":100,"braking":30,"yawLow":2.4,"yawHigh":1.1,"groundGrip":0.9,"driftGrip":0.35,"soapGrip":0.10,
+  "airTorque":2.5,"magnetSpeed":27,"crashNormalSpeed":25,"perfectAngle":0.1745329252,"perfectBonus":5,
+  "driftSpeed":20,"driftTier1":0.6,"driftTier2":1.2,"driftTier3":2.0,"driftBonus1":6,"driftBonus2":12,"driftBonus3":20,"driftBoostTime":0.8,
+  "padBonus":25,"padDuration":1.5,"springLaunch":24,"toastLaunch":13,"jamMax":35,"brickSmashSpeed":20,
+  "respawnTime":0.4,"respawnSpeed":24,"flatCornerSpeed":38,"bankCornerSpeed":70,
+  "steerResponse":13,"neutralReturn":0.85,"driftYawMultiplier":1.55,"bankYawMultiplier":1.9,"coastDrag":0.52,"coastQuadratic":0.00019,
+  "kerbMargin":0.38,"fallMargin":1.25,"airTrim":0.9,"botCruise":68.5,"botFlat":35,"botBanked":58,"botLookAhead":0.105
+}

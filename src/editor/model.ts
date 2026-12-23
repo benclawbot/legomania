@@ -1,0 +1,73 @@
+import type {BlockCode,TrackMeta,WorldId} from '../core/contracts';
+
+export const CATALOGUE = [
+  ['ST','Start gate','Road','Start of the lap'],['S','Straight','Road','16 m of open road'],
+  ['L','Left turn','Road','Flat 90° left'],['R','Right turn','Road','Flat 90° right'],
+  ['BL','Banked left','Road','Full-speed 90° left'],['BR','Banked right','Road','Full-speed 90° right'],
+  ['RU','Rise','Road','Climb one 6 m level'],['RD','Descent','Road','Drop one 6 m level'],
+  ['CK','Checkpoint','Road','Sets the respawn gate'],['FN','Finish gate','Road','Ends the timed lap'],
+  ['BOOST','Boost pad','Stunts','Kicks the car up to speed'],['J1','Short jump','Stunts','Hop a one-tile gap'],
+  ['J2','Double jump','Stunts','Clear a two-tile gap'],['J3','Triple jump','Stunts','Fly over three tiles'],
+  ['SPRING','Springboard','Stunts','Launches the car upward'],['LOOP','Loop-the-loop','Stunts','Vertical magnet loop'],
+  ['CORK','Corkscrew','Stunts','Full roll through a twist'],['WALL','Wall ride','Stunts','Ride a magnetic wall'],
+  ['CAN','Cannon','Stunts','Shoot across a seven-tile gap'],['TOAST','Toaster','Stunts','A popping toast ramp'],
+  ['FAN','Crosswind','Hazards','A fan pushes sideways'],['SOAP','Soap slick','Hazards','Drops tyre grip'],
+  ['JAM','Jam splash','Hazards','Sticky syrup slows the car'],['LOG','Rolling log','Hazards','A sweeping timber obstacle'],
+  ['HAMMER','Mallet','Hazards','A swinging hammer'],['CHOMP','Dino bite','Hazards','A timed jaw trap'],
+  ['DUCK','Rubber duck','Hazards','A sliding bath toy'],['BRK','Breakwall','Hazards','Smash through at speed']
+] as const satisfies ReadonlyArray<readonly [BlockCode,string,string,string]>;
+export type Family=typeof CATALOGUE[number][2];
+export const idOf=(code:BlockCode)=>CATALOGUE.findIndex(a=>a[0]===code);
+export const labelOf=(code:BlockCode)=>CATALOGUE[idOf(code)]?.[1]??code;
+export const familyOf=(code:BlockCode)=>CATALOGUE[idOf(code)]?.[2]??'Road';
+export const WORLDS:WorldId[]=['kitchen','yard','attic','bath'];
+export const MAX_BLOCKS=192, MAX_EDITS=100;
+export type Quarter=0|1|2|3;
+export interface Draft {name:string;world:WorldId;rotation:Quarter;blocks:BlockCode[]}
+export interface Certificate{key:string;time:number}
+export interface Blueprint {draft:Draft;selected:number}
+export const demoDraft=():Draft=>({name:'Mint Switchback',world:'kitchen',rotation:0,blocks:['ST','S','S','S','S','CK','R','S','S','FN']});
+export const blankDraft=():Draft=>({name:'Untitled circuit',world:'kitchen',rotation:0,blocks:['ST']});
+const copyDraft=(d:Draft):Draft=>({...d,blocks:[...d.blocks]});
+export function cleanName(s:string):string {return [...s.trim()].slice(0,40).join('')||'Untitled circuit'}
+export function draftKey(d:Draft){return d.world+'|'+d.rotation+'|'+d.blocks.join(',')}
+export function makeMeta(d:Draft,author?:number):TrackMeta&{authorTime?:number} {
+  const codes:string[]=[];let i=0;
+  while(i<d.blocks.length){const b=d.blocks[i++];if(b==='S'){let n=1;while(i<d.blocks.length&&d.blocks[i]==='S'&&n<16){n++;i++}codes.push(n===1?'S':'S'+n)}else codes.push(b)}
+  let hash=2166136261; for(const ch of draftKey(d)){hash=Math.imul(hash^ch.charCodeAt(0),16777619)>>>0}
+  return {id:'workshop-'+hash.toString(36),name:d.name,world:d.world,description:'A custom creation from the Legomania Workshop.',layout:(d.rotation?'@'+d.rotation*90+' ':'')+codes.join(' '),...(author?{authorTime:author}:{})};
+}
+function clone(b:Blueprint):Blueprint{return {draft:copyDraft(b.draft),selected:b.selected}}
+export class WorkshopModel{
+  state:Blueprint; past:Blueprint[]=[];future:Blueprint[]=[];certificate:Certificate|null=null;imported:Certificate|null=null;
+  constructor(d:Draft=demoDraft()){this.state={draft:copyDraft(d),selected:Math.max(0,d.blocks.length-2)}}
+  get d(){return this.state.draft} get selected(){return this.state.selected}
+  get author(){return this.certificate?.key===draftKey(this.d)?this.certificate.time:null}
+  get target(){return this.imported?.key===draftKey(this.d)?this.imported.time:null}
+  select(n:number){this.state.selected=this.d.blocks.length?Math.max(0,Math.min(this.d.blocks.length-1,Math.floor(n))):-1}
+  private replace(next:Blueprint){this.past.push(clone(this.state));if(this.past.length>MAX_EDITS)this.past.shift();this.future=[];this.state=clone(next);this.select(this.state.selected)}
+  set(d:Draft,selected=0){this.replace({draft:d,selected})}
+  undo(){const b=this.past.pop();if(!b)return false;this.future.push(clone(this.state));this.state=b;return true}
+  redo(){const b=this.future.pop();if(!b)return false;this.past.push(clone(this.state));this.state=b;return true}
+  insert(code:BlockCode){
+    if(this.d.blocks.length>=MAX_BLOCKS)return 'A circuit can contain up to '+MAX_BLOCKS+' blocks.';
+    if((code==='ST'||code==='FN')&&this.d.blocks.includes(code))return 'A circuit has only one '+labelOf(code).toLowerCase()+'.';
+    const b=[...this.d.blocks]; const fin=b.indexOf('FN');
+    const pos=code==='ST'?0:code==='FN'?b.length:Math.max(0,Math.min(this.selected+1,fin<0?b.length:fin));
+    b.splice(pos,0,code);this.set({...this.d,blocks:b},pos);return '';
+  }
+  remove(){if(!this.d.blocks.length)return false;const b=[...this.d.blocks];b.splice(this.selected,1);this.set({...this.d,blocks:b},Math.min(this.selected,b.length-1));return true}
+  quay(dir=1){this.set({...this.d,rotation:((this.d.rotation+dir+4)%4) as Quarter},this.selected)}
+  bend(dir:-1|1){
+    if(this.selected<0)return 'Snap in a piece first.';
+    if(this.selected===0){this.quay(dir);return ''}
+    if(this.d.blocks.length>=MAX_BLOCKS)return 'No space for a connecting turn.';
+    const b=[...this.d.blocks];b.splice(this.selected,0,dir<0?'L':'R');this.set({...this.d,blocks:b},this.selected+1);return '';
+  }
+  flip(){const c=this.d.blocks[this.selected];const p:Partial<Record<BlockCode,BlockCode>>={L:'R',R:'L',BL:'BR',BR:'BL',RU:'RD',RD:'RU'};
+    const n=p[c];if(!n)return false;const b=[...this.d.blocks];b[this.selected]=n;this.set({...this.d,blocks:b},this.selected);return true}
+  certify(time:number,fullStart:boolean,startedKey:string){
+    if(!fullStart||!Number.isFinite(time)||time<=0||time>86400||draftKey(this.d)!==startedKey)return false;
+    this.certificate={key:startedKey,time:Math.min(time,this.author??Infinity)};return true;
+  }
+}

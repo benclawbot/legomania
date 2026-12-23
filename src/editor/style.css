@@ -1,0 +1,70 @@
+.lm-editor{--paper:#f3efde;--ink:#152934;--teal:#026e68;--gray:#637777;--line:#c6c9b6;position:absolute;inset:0;z-index:30;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper);color:var(--ink);font:500 15px/1.24 system-ui,sans-serif;isolation:isolate;text-align:left;letter-spacing:normal;text-transform:none;overflow:hidden}
+.lm-editor[hidden],.lm-editor [hidden]{display:none!important}
+.lm-editor *{box-sizing:border-box}
+.lm-editor button,.lm-editor select,.lm-editor input,.lm-editor textarea{font:inherit;color:inherit;letter-spacing:normal;text-transform:none;line-height:1.16}
+.lm-editor button{border:1px solid #b5bcae;background:#f6f3e7;color:var(--ink);border-radius:7px;box-shadow:0 2px 0 #a8afa3;min-height:35px;padding:6px 10px;cursor:pointer;font-size:14px;font-weight:750}
+.lm-editor button:hover:not(:disabled){background:#fffdf2;transform:translateY(-1px)}
+.lm-editor button:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.lm-editor button:disabled{opacity:.45;cursor:not-allowed}
+.lm-editor :focus-visible{outline:3px solid #ef9e21;outline-offset:2px}
+.lm-editor .lm-build-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left));border-bottom:2px solid #c0c4b4;background:#faf7ea}
+.lm-editor .lm-build-headgroup,.lm-editor .lm-build-acts,.lm-editor .lm-ledger{display:flex;align-items:center;gap:8px;min-width:0}
+.lm-editor .lm-work-back{font-size:19px;width:40px;min-height:40px;padding:2px}
+.lm-editor .lm-work-brand{font-size:10px;font-weight:900;letter-spacing:.16em;color:#397267;display:block;margin-bottom:1px}
+.lm-editor h1{margin:0;font-size:clamp(20px,2.3vw,32px);line-height:1;letter-spacing:-.055em;color:#17303c;font-weight:900;text-shadow:none}
+.lm-editor .lm-test{background:#f6b747;border-color:#965922;color:#2b271f;box-shadow:0 3px 0 #925c31}
+.lm-editor .lm-test:hover:not(:disabled){background:#ffca66}
+.lm-editor .lm-build-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(213px,26%,345px);min-height:0}
+.lm-editor .lm-work-layout{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;border-right:2px solid #c1c5b5;background:#172c37}
+.lm-editor .lm-board{position:relative;min-height:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 45% 38%,#344956 0%,#162e39 70%,#10242f 100%)}
+.lm-editor .lm-board canvas{width:100%;height:100%;display:block;cursor:grab;position:absolute;inset:0}
+.lm-editor .lm-board canvas:active{cursor:grabbing}
+.lm-editor .lm-telemetry{position:absolute;z-index:1;left:14px;top:13px;pointer-events:none;color:#d8eee1;font:bold 11px/1.46 ui-monospace,monospace;letter-spacing:.07em;background:#152f39db;border:1px solid #496268;padding:5px 9px;border-radius:5px;display:flex;align-items:center;gap:8px}
+.lm-editor .lm-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#80e5c4;box-shadow:0 0 10px #53c6a778}
+.lm-editor .lm-map-controls{position:absolute;z-index:1;bottom:10px;right:10px;display:flex;gap:4px}
+.lm-editor .lm-map-controls button{min-width:33px;color:#e8ead8;background:#1f3a44e8;border-color:#69817e;box-shadow:none;font-size:14px}
+.lm-editor .lm-map-controls button:hover{color:#15332c}
+.lm-editor .lm-strip{display:flex;gap:5px;overflow:auto;align-items:center;padding:9px 12px;background:#dce1d0;border-top:1px solid #a2b2a5;min-height:50px;scrollbar-width:thin}
+.lm-editor .lm-strip button{flex:0 0 auto;display:grid;place-items:center;min-width:37px;min-height:34px;line-height:1.0;font:800 13px ui-monospace,monospace}
+.lm-editor .lm-strip small{color:#768677;font:700 8px ui-monospace,monospace}
+.lm-editor .lm-strip button[aria-current=true]{color:#fff7d5;background:var(--teal);border-color:#024f50;box-shadow:0 2px 0 #044742}
+.lm-editor .lm-strip button[aria-current=true] small{color:#bce5cc}
+.lm-editor .lm-strip .lm-err{box-shadow:inset 0 -3px #cc5850}
+.lm-editor .lm-shelf{overflow:auto;min-height:0;padding:12px;scrollbar-width:thin;overscroll-behavior:contain}
+.lm-editor label.lm-label,.lm-editor .lm-label{display:block;font-size:12px;line-height:1.3;font-weight:850;color:#53655d;margin:0 0 5px}
+.lm-editor .lm-shelf input,.lm-editor .lm-shelf select,.lm-editor dialog input,.lm-editor dialog select,.lm-editor dialog textarea,.lm-editor .lm-dialog textarea{width:100%;padding:7px 9px;border:1px solid #aebaaa;border-radius:5px;background:#fbf9ec;color:#182e38}
+.lm-editor .lm-settings-line{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;margin-bottom:11px}
+.lm-editor .lm-part-label{margin:9px 0 6px;color:#354d4c;font-size:12px;font-weight:800}
+.lm-editor .lm-work-tabs{display:flex;gap:3px;margin-top:8px}
+.lm-editor .lm-work-tabs button{flex:1;min-width:0;padding:5px 2px;box-shadow:none;border-radius:5px;min-height:32px;font-size:13px}
+.lm-editor .lm-work-tabs button[aria-pressed=true]{background:#155c59;color:#f4f3df;border-color:#155c59}
+.lm-editor .lm-pieces{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lm-editor .lm-piece{position:relative;text-align:left;display:flex;align-items:center;min-width:0;gap:5px;min-height:45px;padding:4px 5px;font-size:12px;line-height:1.14}
+.lm-editor .lm-piece .lm-glyph{height:22px;width:22px;flex:0 0 22px;color:#23696a}
+.lm-editor .lm-piece[data-family=Stunts] .lm-glyph{color:#b87323}
+.lm-editor .lm-piece[data-family=Hazards] .lm-glyph{color:#a54b37}
+.lm-editor .lm-code{display:block;font:750 9px ui-monospace,monospace;color:#738377;letter-spacing:.07em}
+.lm-editor .lm-selected{margin:12px 0 5px;padding:8px 9px;border:1px solid #b7c5b3;border-radius:7px;background:#e5e9d9}
+.lm-editor .lm-sel-name{display:block;font-weight:850;font-size:14px;margin-bottom:5px}
+.lm-editor .lm-flex{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lm-editor .lm-flex button{font-size:12px;min-height:31px;padding:4px 7px}
+.lm-editor .lm-build-foot{background:#fbf8eb;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #c4c8b6;padding:7px max(12px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.lm-editor .lm-note{font-size:13px;line-height:1.25;color:#3c5c50;max-width:75ch;margin:0}
+.lm-editor .lm-note.bad{color:#a83d2e}
+.lm-editor .lm-build-foot button{font-size:13px;min-height:32px}
+.lm-editor .lm-help{font-size:12px;color:#64716d;margin:9px 0 3px;line-height:1.4}
+.lm-editor .lm-warn-list{display:grid;gap:4px;margin:5px 0}
+.lm-editor .lm-warn-list button{background:#f8e1d1;color:#78392c;min-height:28px;text-align:left;font-size:12px}
+.lm-editor .lm-modal{border:none;border-radius:13px;box-shadow:0 18px 70px #0d1b2b5c;padding:0;width:min(440px,90dvw);max-height:88dvh;color:#163431;background:#fbf7e8}
+.lm-editor .lm-modal::backdrop{background:#0b2636af}
+.lm-editor .lm-modal-inner{padding:20px;max-height:85dvh;overflow:auto}
+.lm-editor .lm-modal h2{margin:0 0 12px;font-size:24px;letter-spacing:-.045em}
+.lm-editor .lm-modal p{font-size:14px;margin:8px 0;line-height:1.4}
+.lm-editor .lm-modal textarea{font:13px ui-monospace,monospace;min-height:76px;resize:vertical;margin-bottom:6px}
+.lm-editor .lm-modal .lm-flex{margin-bottom:11px}
+.lm-editor .lm-modal .lm-feedback{min-height:18px;color:#845132;font-weight:700}
+@media(max-height:510px) and (orientation:landscape){.lm-editor .lm-build-header{padding-top:4px;padding-bottom:5px}.lm-editor .lm-work-brand{display:none}.lm-editor .lm-build-foot{padding-top:4px;padding-bottom:4px}.lm-editor .lm-strip{min-height:42px;padding:4px 8px}.lm-editor .lm-telemetry{top:7px;left:8px}.lm-editor .lm-shelf{padding:8px}.lm-editor .lm-build-body{grid-template-columns:minmax(0,1fr) clamp(210px,29%,300px)}}
+@media(max-width:620px) and (orientation:portrait){.lm-editor .lm-build-body{grid-template-columns:1fr;grid-template-rows:minmax(146px,1.2fr) minmax(0,1fr)}.lm-editor .lm-work-layout{border-right:0}.lm-editor .lm-shelf{padding:6px 10px}.lm-editor .lm-pieces{grid-template-columns:repeat(3,minmax(0,1fr))}.lm-editor .lm-work-brand{display:none}.lm-editor .lm-build-header{gap:4px;padding:6px}.lm-editor .lm-build-acts{gap:4px}.lm-editor .lm-build-acts button{font-size:12px}.lm-editor h1{font-size:21px}.lm-editor .lm-note{font-size:12px}.lm-editor .lm-undo-label{display:none}}
+
+.lm-editor .lm-bend{margin-top:5px}
+.lm-editor input,.lm-editor textarea{user-select:text;-webkit-user-select:text}

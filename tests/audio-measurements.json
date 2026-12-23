@@ -1,0 +1,111 @@
+{
+  "description": "Native OfflineAudioContext stereo verification; no device loudspeaker or physical input used.",
+  "test": "tests/audio-native.mjs",
+  "nodeWebAudioApi": "2.3.0",
+  "srcDigests": {
+    "src/audio/index.ts": "ead8530b4660c9d3c7683e2a9244e6b40165614aef6df2c44d0292b63158ad4b",
+    "src/audio/score.ts": "317a4b1bb69209450fb7f55a9c6a3999bfba8be17dbbdbf3b0a4f8f022e61cee"
+  },
+  "results": [
+    {
+      "world": "kitchen",
+      "rate": 44100,
+      "rms": 0.12323727051032311,
+      "peak": 0.5477225184440613,
+      "maxJump": 0.058763766661286354,
+      "digest": "f1bd8bcebb17"
+    },
+    {
+      "world": "yard",
+      "rate": 44100,
+      "rms": 0.12325188230354497,
+      "peak": 0.5062980651855469,
+      "maxJump": 0.058886127546429634,
+      "digest": "d6610041bc59"
+    },
+    {
+      "world": "attic",
+      "rate": 44100,
+      "rms": 0.12355537744797285,
+      "peak": 0.5462753176689148,
+      "maxJump": 0.06676977500319481,
+      "digest": "354a2bcf4cae"
+    },
+    {
+      "world": "bath",
+      "rate": 44100,
+      "rms": 0.12385353980348546,
+      "peak": 0.506665050983429,
+      "maxJump": 0.058657169342041016,
+      "digest": "c5d8cbe85dc7"
+    },
+    {
+      "world": "kitchen",
+      "rate": 48000,
+      "rms": 0.12262815759579308,
+      "peak": 0.4271153509616852,
+      "maxJump": 0.05293196439743042,
+      "digest": "f88921cbdbbb"
+    },
+    {
+      "world": "yard",
+      "rate": 48000,
+      "rms": 0.12306133128820082,
+      "peak": 0.4340241849422455,
+      "maxJump": 0.053827106952667236,
+      "digest": "7cc018778a7f"
+    },
+    {
+      "world": "attic",
+      "rate": 48000,
+      "rms": 0.1230580978158959,
+      "peak": 0.4356237053871155,
+      "maxJump": 0.05878019239753485,
+      "digest": "9a6fd80fd311"
+    },
+    {
+      "world": "bath",
+      "rate": 48000,
+      "rms": 0.1236749406702488,
+      "peak": 0.43395254015922546,
+      "maxJump": 0.052919596433639526,
+      "digest": "23fb68122528"
+    },
+    {
+      "world": "kitchen",
+      "rate": 96000,
+      "rms": 0.12195382298928707,
+      "peak": 0.4599344730377197,
+      "maxJump": 0.05080972984433174,
+      "digest": "5da46ff2220b"
+    },
+    {
+      "world": "yard",
+      "rate": 96000,
+      "rms": 0.12225373012541317,
+      "peak": 0.46171990036964417,
+      "maxJump": 0.03941383585333824,
+      "digest": "c537a5dc3474"
+    },
+    {
+      "world": "attic",
+      "rate": 96000,
+      "rms": 0.12237031888137352,
+      "peak": 0.4647807478904724,
+      "maxJump": 0.03933398425579071,
+      "digest": "8ef7ff5a1d8f"
+    },
+    {
+      "world": "bath",
+      "rate": 96000,
+      "rms": 0.12290491063057167,
+      "peak": 0.46163061261177063,
+      "maxJump": 0.03922358714044094,
+      "digest": "88cf4049d453"
+    }
+  ],
+  "slowMusicRms": 0.010090159929006602,
+  "fastMusicRms": 0.011385214042456878,
+  "mutedPeak": 0,
+  "dedupRmsDiff": 0
+}

@@ -1,0 +1,246 @@
+{
+  "timeTo50": 3.4833333333333334,
+  "restartMeanMS": 0.0016954389999999648,
+  "campaign": [
+    {
+      "id": "K1",
+      "length": 738,
+      "time": 15.535,
+      "inputs": 1865,
+      "ghost": 157,
+      "peakKph": 316,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "drift": 4,
+        "boost": 3,
+        "jump": 1,
+        "landing": 1,
+        "perfect": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "K2",
+      "length": 817,
+      "time": 15.255,
+      "inputs": 1831,
+      "ghost": 154,
+      "peakKph": 340,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "boost": 2,
+        "jump": 1,
+        "landing": 1,
+        "perfect": 1,
+        "brick": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "K3",
+      "length": 995.1,
+      "time": 17.507,
+      "inputs": 2101,
+      "ghost": 177,
+      "peakKph": 327,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "checkpoint": 2,
+        "boost": 2,
+        "finish": 1
+      }
+    },
+    {
+      "id": "Y1",
+      "length": 632.1,
+      "time": 15.043,
+      "inputs": 1806,
+      "ghost": 152,
+      "peakKph": 238,
+      "cp": 1,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "drift": 4,
+        "boost": 2,
+        "checkpoint": 1,
+        "spring": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "Y2",
+      "length": 815.8,
+      "time": 14.66,
+      "inputs": 1760,
+      "ghost": 148,
+      "peakKph": 317,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "boost": 2,
+        "spring": 1,
+        "jump": 1,
+        "landing": 1,
+        "perfect": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "Y3",
+      "length": 877.2,
+      "time": 15.912,
+      "inputs": 1910,
+      "ghost": 161,
+      "peakKph": 324,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "cannon": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "boost": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "A1",
+      "length": 667.9,
+      "time": 12.07,
+      "inputs": 1449,
+      "ghost": 122,
+      "peakKph": 319,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "boost": 2,
+        "jump": 1,
+        "landing": 1,
+        "perfect": 1,
+        "checkpoint": 2,
+        "finish": 1
+      }
+    },
+    {
+      "id": "A2",
+      "length": 1033.8,
+      "time": 17.818,
+      "inputs": 2139,
+      "ghost": 180,
+      "peakKph": 338,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "cannon": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "boost": 2,
+        "finish": 1
+      }
+    },
+    {
+      "id": "A3",
+      "length": 1127.2,
+      "time": 18.693,
+      "inputs": 2244,
+      "ghost": 188,
+      "peakKph": 341,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "boost": 3,
+        "checkpoint": 2,
+        "cannon": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "finish": 1
+      }
+    },
+    {
+      "id": "B1",
+      "length": 712.1,
+      "time": 13.001,
+      "inputs": 1561,
+      "ghost": 132,
+      "peakKph": 318,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "checkpoint": 2,
+        "boost": 2,
+        "jump": 1,
+        "landing": 1,
+        "perfect": 1,
+        "drift": 1,
+        "finish": 1
+      }
+    },
+    {
+      "id": "B2",
+      "length": 959.7,
+      "time": 16.4,
+      "inputs": 1969,
+      "ghost": 166,
+      "peakKph": 332,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "boost": 2,
+        "checkpoint": 2,
+        "cannon": 1,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "finish": 1
+      }
+    },
+    {
+      "id": "B3",
+      "length": 1209.7,
+      "time": 19.86,
+      "inputs": 2384,
+      "ghost": 200,
+      "peakKph": 339,
+      "cp": 2,
+      "crashes": 0,
+      "events": {
+        "start": 1,
+        "boost": 4,
+        "checkpoint": 2,
+        "jump": 2,
+        "landing": 2,
+        "perfect": 2,
+        "drift": 1,
+        "cannon": 1,
+        "finish": 1
+      }
+    }
+  ]
+}
