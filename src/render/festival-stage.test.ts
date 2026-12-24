@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {campaign,parseTrack,sampleTrack} from '../track';
 import {makeStage} from './stage';
+import {routeLandmarks} from '../data/route-art';
 import {carModel} from './props';
 
 describe('festival geometry at full circuit scale',()=>{
@@ -8,7 +9,9 @@ describe('festival geometry at full circuit scale',()=>{
   expect(campaign).toHaveLength(12);
   for(const m of campaign){
    const t=parseTrack(m);expect(t.errors,m.id).toHaveLength(0);expect(t.closed,m.id).toBe(true);
-   const st=makeStage(t),hero=t.blocks.find(b=>['LOOP','CORK','WALL'].includes(b.code));
+   const st=makeStage(t);expect(st.actors.filter(a=>a.mode==='cheer').length,m.id).toBeGreaterThan(20);
+   for(const lm of routeLandmarks(t))expect(st.labels.some(l=>l.text===lm.name.toUpperCase()),m.id+': '+lm.name).toBe(true);
+   const hero=t.blocks.find(b=>['LOOP','CORK','WALL'].includes(b.code));
    expect(hero,m.id).toBeDefined();
    const q=sampleTrack(t,hero!.start-40);
    let parts=0,kit=0,lamps=0,lower=Infinity,invalid=0;
@@ -34,7 +37,7 @@ describe('festival geometry at full circuit scale',()=>{
    expect(ps.filter(p=>p.tag==='hub').length).toBeGreaterThanOrEqual(4);
    const sockets=ps.filter(p=>p.tag==='exhaustOutlet');
    expect(sockets).toHaveLength(2);
-   expect(sockets.every(p=>Math.abs(p.p.x)>.5&&p.p.z< -2.12&&p.size.x>=.29)).toBe(true);
+   expect(sockets.every(p=>Math.abs(p.p.x)>.5&&p.p.z< -2.12&&p.size.x>=.35)).toBe(true);
    expect(ps.every(p=>Number.isFinite(p.color)&&Math.min(p.size.x,p.size.y,p.size.z)>0)).toBe(true);
   }
  });

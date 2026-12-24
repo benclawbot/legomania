@@ -2,7 +2,7 @@
 
 ![Legomania — Brick Festival concept-art hero](docs/legomania-hero.webp)
 
-**Tiny cars, massive stunts.** An original browser-based toy-brick arcade racer. The Brick Festival edition has twelve full-length closed circuits, magnetic vertical loops and corkscrews, AI rivals, lap records, a track workshop and a brick-by-brick car and driver builder. The hero above is clearly labeled concept artwork; actual in-engine views are shown below.
+**Tiny cars, massive stunts.** An original browser-based toy-brick arcade racer. The V7 Brick Festival edition has twelve redesigned closed circuits, magnetic vertical loops and corkscrews, contact-enabled arcade rival races, the explorable Prism County, five offline championships, casual online rooms, a track workshop and a brick-by-brick car and driver builder. The hero above is clearly labeled concept artwork; actual in-engine views are shown below.
 
 Legomania is a user-selected independent project title. All geometry, logos, textures and track music are original procedural assets; some sound effects use credited freely reusable source audio; no affiliation, endorsement or use of third-party character art is claimed.
 
@@ -10,16 +10,18 @@ Legomania is a user-selected independent project title. All geometry, logos, tex
 
 ## Run
 
-Requires Node 22+; no backend or external asset calls after startup.
+Requires Node 24+ for the local SQLite room relay. Solo and offline modes need no account; online rooms use the same-origin Worker and D1 (or the local development adapter).
 
 ```sh
 npm ci
 npm test
 npm run dev
-npm run build
+npm run build:worker
+npm run test:online
+npm run serve:online
 ```
 
-`dist/` is a complete static deployment. Open the dev server URL in Chrome, Edge or Firefox; on phones, landscape is recommended. The first interaction activates sound. If WebGL2 is unavailable, the renderer falls back to software rendering. The build uses a fixed 120 Hz deterministic simulation independently of display refresh rate.
+The build contains the static game and a bundled Worker with D1 room routes. `npm run dev` runs the offline front-end preview; the local Worker server adds invite rooms. Open the dev server URL in Chrome, Edge or Firefox; on phones, landscape is recommended. The first interaction activates sound. If WebGL2 is unavailable, the renderer falls back to software rendering. The build uses a fixed 120 Hz deterministic simulation independently of display refresh rate.
 
 ## Race
 
@@ -28,6 +30,7 @@ npm run build
 - **Gamepad:** left stick, right/left triggers, Y/B, right stick click, Start.
 - **Touch:** steering zones or optional calibrated tilt; brake button, auto throttle by default.
 - Brake and steer at speed to drift; release for a charged burst. Keep sufficient speed through magnetic walls and loops.
+- In arcade rival/cup races, **Space / A** hops and **F / X** uses an item; mobile has dedicated controls. Collect turbo, shield or trap, then use at the right moment. Cars can bump and break crates. Solo time trials retain their separate deterministic rules.
 - Steering assistance is enabled by default: gentle line and edge recovery helps beginners. Turn it off in Settings for the original manual handling.
 
 ## Modes
@@ -35,6 +38,9 @@ npm run build
 - 12 distinct closed-lap campaign courses across four festival districts. Default 3 laps, optional 1 or 5. Each author lap is around two minutes at the calibrated racing pace.
 - Time attack with personal-best and medal-pace ghosts, ordered checkpoints, continuous lap timing and route/lap-count versioned local records.
 - **Race Rivals:** drive against solid AI-controlled toy cars in a separate exhibition race, with a position indicator and finish standings.
+- **Championships:** five saved, progressively unlocked cups with actual race standings, points, driver XP and round-by-round resume.
+- **Free drive:** explore four districts of Prism County, collect 24 prisms, transition between street/off-road/boat driving and complete four activities.
+- **Online rooms:** share an invite code, ready up and race together from a common start or explore shared roam. Remote poses are interpolated, non-contact and explicitly casual, not ranked competitive anti-cheat.
 - A deterministic daily challenge certified by the autonomous driver before offering.
 - Pass-and-play party time trials for 2–4 drivers with a time budget adapted to full circuits.
 - Track editor with snapping, geometry validation, selected-block practice, undo/redo and compressed share codes. A full creator lap certifies your closed route and author time. LM2 codes retain closed-circuit mode; legacy LM1 sprints remain importable, explicitly labeled, and cannot be confused with circuit records.
@@ -50,12 +56,13 @@ To add a block, extend `BlockCode` in `src/core/contracts.ts`, its parser/cross-
 
 ```sh
 npm test
-npm run build
+npm run build:worker
+npm run test:online
 npx playwright install chromium
 npm run test:browser
 ```
 
-Use F3 for an unranked physics tuning bench. The `?qa=1` test interface uses isolated local records; do not mistake synthetic replay evidence for physical-device performance. See `SPEC.md` for the revised full brief and `DECISIONS.md` for design decisions and verified limitations.
+Use F3 for an unranked physics tuning bench. The `?qa=1` test interface uses isolated local records; do not mistake synthetic replay evidence for physical-device performance. See [V7 acceptance gates](docs/v7-acceptance.md), [arcade mechanics](docs/arcade-v4-v7.md), [online implementation](docs/v7/online.md) and `SPEC.md` for the revised full brief and `DECISIONS.md` for design decisions and verified limitations.
 
 ## Circuit catalogue
 
@@ -64,18 +71,18 @@ Measured by the actual fixed-step author-driving simulation. Distances are geome
 
 | Circuit | Length | Mean lap | Route map |
 |---|---:|---:|---|
-| Syrup Speedway | 7.83 km | 116.5 s | [Map](docs/maps/K1.svg) |
-| Jam Jar Junction | 7.70 km | 118.4 s | [Map](docs/maps/K2.svg) |
-| Toaster Rocket GP | 8.16 km | 124.1 s | [Map](docs/maps/K3.svg) |
-| Sandcastle Ribbon | 7.79 km | 116.3 s | [Map](docs/maps/Y1.svg) |
-| Timberline Bowl | 7.82 km | 118.3 s | [Map](docs/maps/Y2.svg) |
-| Dinosaur Quarry | 8.01 km | 122.3 s | [Map](docs/maps/Y3.svg) |
-| Moonfan Observatory | 7.72 km | 115.3 s | [Map](docs/maps/A1.svg) |
-| Cannonball Constellation | 7.97 km | 119.5 s | [Map](docs/maps/A2.svg) |
-| Orbital Switchyard | 8.05 km | 122.4 s | [Map](docs/maps/A3.svg) |
-| Bubble Boardwalk | 7.65 km | 115.1 s | [Map](docs/maps/B1.svg) |
-| Rubber Duck Regatta | 8.11 km | 121.1 s | [Map](docs/maps/B2.svg) |
-| The Big Drain | 8.15 km | 123.4 s | [Map](docs/maps/B3.svg) |
+| Syrup Speedway | 8.07 km | 118.4 s | [Map](docs/maps/K1.svg) |
+| Jam Jar Junction | 8.00 km | 122.8 s | [Map](docs/maps/K2.svg) |
+| Toaster Rocket GP | 8.29 km | 126.1 s | [Map](docs/maps/K3.svg) |
+| Sandcastle Ribbon | 8.02 km | 119.9 s | [Map](docs/maps/Y1.svg) |
+| Timberline Bowl | 8.26 km | 124.9 s | [Map](docs/maps/Y2.svg) |
+| Dinosaur Quarry | 8.16 km | 124.7 s | [Map](docs/maps/Y3.svg) |
+| Moonfan Observatory | 8.02 km | 119.9 s | [Map](docs/maps/A1.svg) |
+| Cannonball Constellation | 8.36 km | 125.3 s | [Map](docs/maps/A2.svg) |
+| Orbital Switchyard | 8.36 km | 127.1 s | [Map](docs/maps/A3.svg) |
+| Bubble Boardwalk | 7.90 km | 118.8 s | [Map](docs/maps/B1.svg) |
+| Rubber Duck Regatta | 8.29 km | 123.9 s | [Map](docs/maps/B2.svg) |
+| The Big Drain | 8.35 km | 126.4 s | [Map](docs/maps/B3.svg) |
 
 ## Visual and audio documentation
 

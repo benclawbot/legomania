@@ -2,6 +2,8 @@
  * simulation; see ../circuit-guide.md. stdout is the deterministic catalogue. */
 import {campaign,parseTrack,sampleTrack} from '../../src/track';
 import {createCar,stepCar,botInput} from '../../src/sim';
+import {routeLandmarks} from '../../src/data/route-art';
+import {routeHash} from '../../src/game/progress';
 import type {TrackSample} from '../../src/core/contracts';
 const n3=(n:number)=>+n.toFixed(3),n1=(n:number)=>+n.toFixed(1);
 type P=[number,number];
@@ -30,6 +32,9 @@ for(const m of campaign){
  const plan=polyline(t.samples.map(q=>[q.pos.x,q.pos.z])).map(([x,z])=>[n1(x),n1(z)]);
  const trace=t.samples.reduce((b,q)=>[Math.min(b[0],q.pos.x),Math.max(b[1],q.pos.x),Math.min(b[2],q.pos.z),Math.max(b[3],q.pos.z)],[Infinity,-Infinity,Infinity,-Infinity]).map(n1);
  const landmarks=t.blocks.filter(b=>groups.has(b.code)).map(b=>{const s=(b.start+b.end)*.5;return{kind:b.code,metres:n1(s),xz:p(s)};});
- courses.push({id:m.id,name:m.name,world:m.world,description:m.description,lengthMetres:n3(t.length),courseWidthMetres:t.width,physicalSeamErrorMetres:Math.hypot(...axes(t.samples.at(-1)!)),checkpoints:t.checkpoints.map(n1),threeLapSeconds:n3(c.time),lapSeconds:c.lapTimes.map(n3),crashes:types.crash??0,jumps:types.jump??0,landings:types.landing??0,validCheckpointCrossings:perLapGates.length,stunts:t.blocks.filter(b=>['LOOP','CORK','WALL'].includes(b.code)).map(b=>({kind:b.code,start:n1(b.start),end:n1(b.end),middleRoadUpY:n3(sampleTrack(t,(b.start+b.end)*.5).up.y)})),planXZ:plan,boundsXZ:trace,landmarks});
+ const scenicLandmarks=routeLandmarks(t).map(({s,...rest})=>({...rest,metres:n3(s),xz:p(s),height:n1(sampleTrack(t,s).pos.y)}));
+ const heights=Array.from({length:161},(_,i)=>n1(sampleTrack(t,t.length*i/160).pos.y));
+ const arrows=Array.from({length:6},(_,i)=>{const a=sampleTrack(t,t.length*(i+.6)/6);return{xz:[n1(a.pos.x),n1(a.pos.z)],dir:[n3(a.forward.x),n3(a.forward.z)]};});
+ courses.push({id:m.id,name:m.name,routeHash:routeHash(m),pieceCount:t.blocks.length,scenicLandmarks,heights,arrows,world:m.world,description:m.description,lengthMetres:n3(t.length),courseWidthMetres:t.width,physicalSeamErrorMetres:Math.hypot(...axes(t.samples.at(-1)!)),checkpoints:t.checkpoints.map(n1),threeLapSeconds:n3(c.time),lapSeconds:c.lapTimes.map(n3),crashes:types.crash??0,jumps:types.jump??0,landings:types.landing??0,validCheckpointCrossings:perLapGates.length,stunts:t.blocks.filter(b=>['LOOP','CORK','WALL'].includes(b.code)).map(b=>({kind:b.code,start:n1(b.start),end:n1(b.end),middleRoadUpY:n3(sampleTrack(t,(b.start+b.end)*.5).up.y)})),planXZ:plan,boundsXZ:trace,landmarks});
 }
-console.log(JSON.stringify({edition:'Brick Festival Stunt Arena',units:'metres and seconds',pace:'Default deterministic author, no assists or restarts, 120 Hz. The first lap starts from rest. This is not a handset performance benchmark.',coordinates:'World X,Z in metres; each map is the actual track centreline projected to plan, simplified to 1.5 m. Different y heights can project onto each other. All physical seam frames coincide.',courses},null,1));
+console.log(JSON.stringify({edition:'Brick Festival Stunt Arena · V7 World Tour',units:'metres and seconds',pace:'Default deterministic author, no assists or restarts, 120 Hz. The first lap starts from rest. This is not a handset performance benchmark.',coordinates:'World X,Z in metres; each map is the actual track centreline projected to plan, simplified to 1.5 m. Different y heights can project onto each other. All physical seam frames coincide.',courses},null,1));

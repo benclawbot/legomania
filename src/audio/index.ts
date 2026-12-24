@@ -261,6 +261,11 @@ export class AudioEngine {
       if(this.seen.size>1200)this.seen.delete(this.seen.values().next().value!);
       this.seen.add(key);if(this.eGain<.001)continue;
       switch(e.type){
+        // Reuse the shipped effects bank; no new sound material.
+        case 'arcade-pickup':this.sample('checkpoint',t,.26,1.05);break;
+        case 'arcade-item':if(e.detail==='shield')this.sample('perfect',t,.27,1.04);else if(e.detail==='trap')this.sample('clackB',t,.22,.91);break;
+        case 'arcade-hit':this.sample(e.detail==='shield'?'clackA':'contact',t,.24,.96);break;
+        case 'arcade-smash':this.sample('brick',t,.29,1.02);break;
         case 'start':this.cue('go');break;
         case 'checkpoint':this.sample('checkpoint',t,.30,.88);break;
         case 'lap':this.sample('lap',t,.36,.96);this.fanfare([69,73,76,81],.048,.10);break;

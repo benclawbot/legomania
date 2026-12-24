@@ -8,6 +8,7 @@ import {makeStage,type Stage} from './stage';
 import type {Backend,CameraPose,SceneFrame,Decal,Report,CarShadow,Jet} from './backend';
 import {GPU} from './gpu';
 import {Software} from './software';
+export interface ArcadeVisualObject {id:number|string;kind:'pickup'|'crate'|'trap';item?:'turbo'|'shield'|'trap';s:number;lateral:number;active:boolean}
 export interface RaceVisualCar {id:number;name:string;color:string;body:number;car:CarState}
 type Mode='title'|'countdown'|'race'|'finish'|'garage';
 type Particle={p:Vec3;v:Vec3;life:number;ttl:number;size:number;color:number;spin:number;shape:Part['shape'];soft:boolean;flat:boolean};
@@ -46,7 +47,7 @@ const trailPaint:Record<string,number[]>={'Spark':[0xffb13e,0xffd156,0xf76840],'
 const ghostParts=[part('brick',V(0,.71,-.04),V(1.82,.41,3.59),0xffffff),part('wedge',V(0,.98,.64),V(1.6,.48,1.83),0xffffff,ay(Math.PI)),part('ball',V(0,1.28,-.29),V(1.14,.78,1.11),0xffffff),part('brick',V(0,1.39,-1.6),V(2.05,.16,.39),0xffffff),...[-1,1].flatMap(s=>[-1.22,1.18].map(z=>part('tube',V(s*.98,.45,z),V(.9,.38,.9),0xffffff,az(Math.PI/2))))];
 export class Renderer {
  private canvas:HTMLCanvasElement;private backend:Backend;private stageData:Stage|null=null;private track:Track|null=null;private clock=0;private lastTime=-1;private mode:Mode='race';private modeTime=0;private presentationT=0;private cam:CameraPose|null=null;private second:GhostSample|null=null;
- private raceCars:readonly RaceVisualCar[]=[];private rivalModels=new Map<number,{paint:number;body:number;near:Part[];mid:Part[]}>();private rivalsVisible=0;
+ private arcadeObjects:readonly ArcadeVisualObject[]=[];private raceCars:readonly RaceVisualCar[]=[];private rivalModels=new Map<number,{paint:number;body:number;near:Part[];mid:Part[]}>();private rivalsVisible=0;
  private body=0;private paint=defaultPaint;private trail='classic';private custom:CustomBuild|null=null;private stock=stock(0,defaultPaint,null);
  private visibleDecals=0;private particles:Particle[]=[];private marks:Mark[]=[];private serial=1;private broken=new Set<number>();private shake=0;private squash=0;private snap=0;private sparks=0;private skid=0;private cpFlare=0;private lastCP=-1;private lastTicks=-1;private low=false;private elapsedFrame=0;private frameLimit=0;private controlDt=0;private worldReset=true;private dead=false;private fxLayer:HTMLCanvasElement;private fx2:CanvasRenderingContext2D|null;
  constructor(private host:HTMLElement){
@@ -58,7 +59,7 @@ export class Renderer {
   this.fxLayer=mk();this.fxLayer.style.pointerEvents='none';this.fxLayer.setAttribute('aria-hidden','true');host.append(this.fxLayer);this.fx2=this.fxLayer.getContext('2d');this.canvas.addEventListener('webglcontextlost',this.contextLost)
  }
  private contextLost=(e:Event)=>{e.preventDefault();if(this.dead)return;this.canvas.removeEventListener('webglcontextlost',this.contextLost);this.backend.dispose();const next=document.createElement('canvas');next.style.cssText=this.canvas.style.cssText;next.setAttribute('aria-label','Legomania driving view');this.canvas.replaceWith(next);this.canvas=next;this.backend=new Software(next);next.dataset.renderer=this.backend.kind;this.worldReset=true};
- setTrack(t:Track,s:Settings){if(!t.samples.length)return;if(this.track!==t||this.worldReset){this.stageData=makeStage(t);this.backend.stage(this.stageData,t,s)}this.worldReset=false;this.track=t;this.cam=null;this.lastTime=-1;this.lastTicks=-1;this.resetFx();this.second=null;this.setRaceCars([])}
+ setTrack(t:Track,s:Settings){if(!t.samples.length)return;if(this.track!==t||this.worldReset){this.stageData=makeStage(t);this.backend.stage(this.stageData,t,s)}this.worldReset=false;this.track=t;this.cam=null;this.lastTime=-1;this.lastTicks=-1;this.resetFx();this.second=null;this.setRaceCars([]);this.setArcadeObjects([])}
  private resetFx(){this.particles.length=0;this.marks.length=0;this.broken.clear();this.shake=0;this.squash=0;this.snap=0;this.cpFlare=0;this.sparks=0;this.skid=0;this.lastCP=-1}
  setAppearance(body:number,paint:string,trail:string){const b=clamp(Math.floor(Number(body)||0),0,5),c=color(paint);this.trail=trail||'classic';if(b!==this.body||c!==this.paint){this.body=b;this.paint=c;this.stock=stock(this.body,this.paint,this.custom)}}
  setCustomBuild(build:CustomBuild|null){this.custom=build;this.stock=stock(this.body,this.paint,build)}
@@ -66,6 +67,34 @@ export class Renderer {
  setSecondaryGhost(g:GhostSample|null){this.second=g}
  /** Live opponents are opaque, independent vehicles, not record ghosts. Input poses use the solver's world coordinates. */
  setRaceCars(cars:readonly RaceVisualCar[]){this.raceCars=cars;if(!cars.length){this.rivalsVisible=0;this.rivalModels.clear()}}
+ /** Gameplay owns placement and availability; only draw the reported live items. */
+ setArcadeObjects(objects:readonly ArcadeVisualObject[]){this.arcadeObjects=objects}
+ private arcade(dst:Part[],eye:Vec3,s:Settings){
+  if(!this.track||this.mode!=='race')return;
+  for(const o of this.arcadeObjects){if(!o.active||!Number.isFinite(o.s+o.lateral))continue;
+   const at=sampleTrack(this.track,o.s);if(!at.ground)continue;
+   const p=add(at.pos,scale(at.right,o.lateral));if(len(sub(p,eye))>(this.low?100:155))continue;
+   const q=orient(at.forward,at.up),phase=rand(typeof o.id==='number'?o.id:o.id.split('').reduce((a,b)=>a+b.charCodeAt(0),0)),t=s.reducedMotion?0:this.clock;
+   if(o.kind==='pickup'){
+    const ink=o.item==='shield'?0x32b9ff:o.item==='trap'?0xf61c81:0xffca05,neo=o.item==='shield'?0x96e7ff:o.item==='trap'?0xffb9ee:0xfff1a5;
+    const b=new Builder(add(p,scale(at.up,1.50+.16*Math.sin(t*3+phase*6))),mul(q,ay(t*1.55+phase*6)));
+    b.box(0,0,0,1.22,1.18,1.22,ink);b.box(0,0,0,1.26,.19,1.26,0xffffff);
+    b.stud(0,.65,0,.78,neo,0);for(const side of [-1,1]){
+     if(o.item==='shield'){b.box(0,.08,side*.634,.61,.56,.04,0x0862c6,az(Math.PI/4));b.box(0,.10,side*.66,.33,.34,.03,neo,az(Math.PI/4));}
+     else if(o.item==='trap'){for(const x of [-.21,.21])b.box(0,.07,side*.638,.13,.73,.04,0x44266a,az(Math.PI/4+x*3.7));}
+     else {b.box(-.11,.13,side*.635,.22,.57,.04,0x233951,az(.55));b.box(.10,-.13,side*.635,.22,.57,.04,0x233951,az(.55));}
+    }dst.push(...b.parts);
+   }else if(o.kind==='crate'){
+    const b=new Builder(p,q);for(let j=0;j<3;j++)for(let k=0;k<2;k++)b.block((k-.5)*.86,(j+.5)*.39,(j%2-.5)*.08,.83,.36,1.17,(j+k)%2?0xe6401a:0xffbf09,2,2);
+    b.box(0,.53,-.625,1.8,.10,.06,0x663f27);dst.push(...b.parts);
+   }else{
+    const b=new Builder(p,q);b.box(0,.12,0,1.67,.24,1.62,0x242b40);
+    for(let j=-1;j<=1;j++){b.box(j*.45,.258,0,.26,.035,1.62,0xff9b05,ay(.25));}
+    b.shape('ring',0,.31,0,1.13,.24,1.13,0xeb1e53);b.cyl(0,.32,0,.55,.15,.55,0xffd64d);
+    b.box(0,.425,0,.38,.075,.38,0xf91e3a,ay(this.clock*1.2));dst.push(...b.parts);
+   }
+  }
+ }
  private drawRivals(dst:Part[],cam:CameraPose,shadows:CarShadow[],jets:Jet[]){
   this.rivalsVisible=0;if(this.mode!=='race'&&this.mode!=='countdown'&&this.mode!=='finish')return;
   const front=unit(sub(cam.look,cam.eye));
@@ -83,7 +112,7 @@ export class Renderer {
     m={paint,body,near,mid:a.parts};this.rivalModels.set(r.id,m);
    }
    const basis=orient(c.forward,c.up),q=mul(basis,az(-clamp(c.sideSpeed*.028+c.heading*.16,-.095,.095))),pieces=dist<(this.low?25:43)?m.near:m.mid;
-   for(const piece of pieces){const v=local(piece,c.pos,q);if(!v.tag)v.tag='vehicle:body';dst.push(v)}
+   for(const piece of pieces){const v=local(piece,c.pos,q);if(!v.tag)v.tag='vehicle:body';if(v.tag==='exhaustOutlet')v.color=c.boost>0?0x5bedff:0x253845;dst.push(v)}
    if(c.boost>0&&!c.crashed&&dist<90)jets.push({p:c.pos,q,power:clamp(c.boost/.11,0,1),ground:!c.airborne,seed:r.id*2.19+3});
    const track=sampleTrack(this.track!,c.s),height=Math.max(0,dot(sub(c.pos,track.pos),track.up));
    if(track.ground&&height<7)shadows.push({p:add(add(track.pos,scale(track.right,c.lateral)),scale(track.up,.039)),q:orient(c.forward,track.up),r:1+height*.028,a:clamp(.84-height*.105,.05,.84)});
@@ -119,7 +148,7 @@ export class Renderer {
     case'FAN':q=mul(q,ax(c.time*8+n));break;case'LOG':p=at(h.lateral,0,0);q=mul(q,ax(c.time*2));break;case'HAMMER':p=at(h.lateral,h.active?0:3.1,0);q=mul(q,az(Math.sin(h.phase*Math.PI*2)*.13));break;case'CHOMP':p=at(0,h.active?-.15:3.15,0);q=mul(q,ax(h.active?.12:-.22));break;case'DUCK':p=at(h.lateral,.08,0);q=mul(q,az(Math.sin(h.phase*4*Math.PI)*.09));break;
     case'SPRING':if(c.block===a.block)sz.y=1+.48*Math.sin(c.time*22);break;case'TOAST':if(c.block===a.block)p=at(0,.7+Math.abs(Math.sin(c.time*7.1))*.92,0);break;
    }}else if(!s.reducedMotion){
-    switch(a.mode){case'steam':p=at(Math.sin(t*.9+n)*.5,(t*.95+n)%2.3,0);sz=V(.9,1+sw*.08,.9);break;case'bubble':{const cycle=(t*.5+n*.17)%1;p=at(Math.sin(t+n),cycle*4,0);const k=.4+Math.sin(cycle*Math.PI)*.73;sz=V(k,k,k);break}case'butterfly':p=at(Math.sin(t*1.4+n)*1.7,Math.sin(t*1.2+n)*.7,Math.cos(t*1.4+n)*1.2);q=mul(q,az(Math.sin(t*13+n)*.35));break;case'blink':{const k=sw>0?1:.29;sz=V(k,k,k);break}case'boat':p=at(0,.18+sw*.18,0);q=mul(q,az(sw*.041));break;case'dino':p=at(0,Math.max(0,sw)*.27,0);q=mul(q,ax(sw*.025));break;case'cat':q=mul(q,az(sw*.14));break}
+    switch(a.mode){case'steam':p=at(Math.sin(t*.9+n)*.5,(t*.95+n)%2.3,0);sz=V(.9,1+sw*.08,.9);break;case'bubble':{const cycle=(t*.5+n*.17)%1;p=at(Math.sin(t+n),cycle*4,0);const k=.4+Math.sin(cycle*Math.PI)*.73;sz=V(k,k,k);break}case'butterfly':p=at(Math.sin(t*1.4+n)*1.7,Math.sin(t*1.2+n)*.7,Math.cos(t*1.4+n)*1.2);q=mul(q,az(Math.sin(t*13+n)*.35));break;case'blink':{const k=sw>0?1:.29;sz=V(k,k,k);break}case'boat':p=at(0,.18+sw*.18,0);q=mul(q,az(sw*.041));break;case'dino':p=at(0,Math.max(0,sw)*.27,0);q=mul(q,ax(sw*.025));break;case'cat':q=mul(q,az(sw*.14));break;case'cheer':q=mul(q,az(-.52+Math.sin(t*3.8+n)*.48));break}
    }
    for(const v of a.parts){if(v.detail>=2&&this.low)continue;const out=local(v,p,q);if(sz.x!==1||sz.y!==1){out.size=V(v.size.x*sz.x,v.size.y*sz.y,v.size.z*sz.z);out.p=add(p,turn(q,V(v.p.x*sz.x,v.p.y*sz.y,v.p.z*sz.z)))}dst.push(out)}
   }
@@ -155,7 +184,7 @@ export class Renderer {
     a.p.y+=driver?dance:0;if(this.squash>0&&a.p.y>.65){const k=this.squash/.15*motion;a.p.y*=1-k*.12;a.size.y*=1-k*.1}
     if(lambda&&motion){const g=lambda*(c.crashed?1:.9);a.p=add(a.p,scale(V((rand(i*7+3)-.5)*4.4,rand(i+32)*3.8,(rand(i*5)-.5)*4.8),g));a.q=mul(ay(rand(i+61)*g*5.2),a.q)}
    }
-   const pv=local(a,origin,bodyQ);if(!pv.tag||pv.tag==='custom'||pv.tag==='chassis')pv.tag='vehicle:body';dst.push(pv)
+   const pv=local(a,origin,bodyQ);if(!pv.tag||pv.tag==='custom'||pv.tag==='chassis')pv.tag='vehicle:body';if(pv.tag==='exhaustOutlet')pv.color=c.boost>0?0x5bedff:0x253845;dst.push(pv)
   }
   if(!c.crashed&&!hood)for(const d of this.stock.decals){const pos=add(origin,turn(bodyQ,d.p)),dq=mul(bodyQ,d.q);if(dot(turn(dq,V(0,0,1)),sub(cam.eye,pos))<=0)continue;decals.push({...d,p:pos,q:dq})}
  }
@@ -168,7 +197,7 @@ export class Renderer {
   if(this.worldReset){this.backend.stage(this.stageData,this.track,s);this.worldReset=false}
   dt=clamp(Number.isFinite(dt)?dt:0,0,.25);if(c.time<this.lastTime-.001||c.tick<this.lastTicks){this.resetFx();this.cam=null}this.clock+=dt;this.modeTime+=dt;this.shake=Math.max(0,this.shake-dt);this.squash=Math.max(0,this.squash-dt);this.snap=Math.max(0,this.snap-dt);this.cpFlare=Math.max(0,this.cpFlare-dt);
   this.eventFX(c,s,dt);this.lastTime=c.time;const cam=this.camera(c,s,dt),ps:Part[]=[],gs:Part[]=[],decals:Decal[]=[];
-  const studio=this.mode==='garage';if(!studio)this.addActors(ps,c,cam.eye,s);else{
+  const studio=this.mode==='garage';if(!studio){this.addActors(ps,c,cam.eye,s);this.arcade(ps,cam.eye,s)}else{
    const b=new Builder(c.pos,orient(c.forward,c.up));b.cyl(0,-.36,0,6.36,.5,6.36,0x273e50);b.cyl(0,-.14,0,6.24,.14,6.24,0xed9b46);b.cyl(0,-.055,0,6.16,.105,6.16,0xa4b5be);b.cyl(0,-.105,0,24,.05,24,0x556b80);
    for(let i=0;i<28;i++){const a=i*2*Math.PI/28;b.box(Math.sin(a)*2.91,.004,Math.cos(a)*2.91,.037,.012,i%7===0?.27:.13,i%7===0?0xd67343:0x547383,ay(a))}ps.push(...b.parts)}
   const rivalShadows:CarShadow[]=[],jets:Jet[]=[];this.drawRivals(ps,cam,rivalShadows,jets);this.car(ps,decals,c,cam,s,jets);this.visibleDecals=decals.length;this.ghost(gs,g,c,s.colorblind?cbHolos[0]:holos[0],s);this.ghost(gs,this.second,c,s.colorblind?cbHolos[1]:holos[1],s);
@@ -188,3 +217,5 @@ export class Renderer {
  dispose(){if(this.dead)return;this.dead=true;this.canvas.removeEventListener('webglcontextlost',this.contextLost);this.backend.dispose();this.canvas.remove();this.fxLayer.remove();this.resetFx();this.setRaceCars([]);this.track=null;this.stageData=null}
 }
 export default Renderer;
+
+export {stock as assembleAdventureCar};

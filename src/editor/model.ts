@@ -1,4 +1,4 @@
-import {campaign,expandLayout,MAX_BLOCKS as CIRCUIT_LIMIT} from '../track';
+import {campaign,expandLayout,parseTrack,MAX_BLOCKS as CIRCUIT_LIMIT} from '../track';
 import type {BlockCode,TrackMeta,WorldId} from '../core/contracts';
 
 export const CATALOGUE = [
@@ -45,6 +45,27 @@ export function validVariants(d:Draft){
  if(d.variants===undefined)return true;
  return d.circuit===true&&Array.isArray(d.variants)&&d.variants.length===d.blocks.length&&d.variants.every((k,i)=>validVariant(d.blocks[i],k));
 }
+/** Drop-in modules have the same outgoing position, direction and height as
+ * the straight tiles they replace. A paired left/right physical loop repays
+ * its lateral offset, unlike arbitrarily inserting a single helix in a circuit. */
+type InlayAtom=readonly [BlockCode,number?];
+export const INLAYS=[
+ {id:'roll',title:'Right-hand corkscrew',width:4,atoms:[['CORK']]},
+ {id:'reverse-roll',title:'Left-hand corkscrew',width:4,atoms:[['CORK',-1]]},
+ {id:'loops',title:'Twin vertical loops',width:10,atoms:[['BOOST'],['S'],['LOOP',2],['S'],['LOOP',-2],['S']]},
+ {id:'jump',title:'Boosted jump',width:5,atoms:[['BOOST'],['J2']]},
+ {id:'overlook',title:'Raised deck',width:8,atoms:[['RU'],['RU'],['S'],['S'],['S'],['S'],['RD'],['RD']]},
+ {id:'esses',title:'Banked double apex',width:13,atoms:[['BR',3],['BL',3],['S'],['BL',3],['BR',3]]}
+] as const satisfies readonly {id:string;title:string;width:number;atoms:readonly InlayAtom[]}[];
+export function inlayStart(d:Draft,selected:number,n:number):number{
+ if(!d.circuit||d.blocks[selected]!=='S')return -1;
+ let first=selected,last=selected;
+ while(first>0&&d.blocks[first-1]==='S')first--;while(last+1<d.blocks.length&&d.blocks[last+1]==='S')last++;
+ if(last-first+1<n)return -1;
+ // Keep the entry at the selected tile where possible; move it back only to
+ // fit before the next occupied component. No checkpoint or grid is consumed.
+ return Math.max(first,Math.min(selected,last-n+1));
+}
 function replaceBlocks(d:Draft,blocks:BlockCode[],variants?:number[]):Draft{
  const {variants:unused,...rest}=d;return {...rest,blocks,...variants?.some(n=>n!==0)?{variants}:{}};
 }
@@ -89,6 +110,17 @@ export class WorkshopModel{
     if(this.selected===0){this.quay(dir);return ''}
     if(this.d.blocks.length>=blockLimit(this.d))return 'No space for a connecting turn.';
     const b=[...this.d.blocks];b.splice(this.selected,0,dir<0?'L':'R');const v=this.d.variants?.slice();v?.splice(this.selected,0,0);this.set(replaceBlocks(this.d,b,v),this.selected+1);return '';
+  }
+  stampInlay(id:string){
+    const spec=INLAYS.find(x=>x.id===id);
+    if(!spec)return 'Select a stunt.';
+    const start=inlayStart(this.d,this.selected,spec.width);
+    if(start<0)return 'Select an uninterrupted stretch of at least '+spec.width+' straight tiles.';
+    const b=[...this.d.blocks],v=this.d.variants?.slice()??b.map(()=>0),atoms:readonly InlayAtom[]=spec.atoms;
+    b.splice(start,spec.width,...atoms.map(x=>x[0]));v.splice(start,spec.width,...atoms.map(x=>x[1]??0));
+    const candidate=replaceBlocks(this.d,b,v),checked=parseTrack(makeMeta(candidate));
+    if(!checked.closed||checked.errors.length)return 'Not enough clearance here: '+(checked.errors[0]??'the loop must close.');
+    this.set(candidate,start);return '';
   }
   setVariant(k:number){
     const code=this.d.blocks[this.selected];if(!this.d.circuit||!code||!validVariant(code,k))return false;

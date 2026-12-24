@@ -47,7 +47,7 @@ function setDistance(track:Track,c:SimCar){if(track.closed)c.totalDistance=compl
 
 interface Dynamics {
   ride:number;rideV:number;rayLengths:number[];wheelCompression:number[];
-  steer:number;assistDriftHold:number;assistBraking:number;airY:number;airV:number;airTargetSpeed:number;pitchV:number;rollV:number;airElapsed:number;launch:'jump'|'cannon'|'spring'|'toast'|'fall';tricks:number;
+  steer:number;assistDriftHold:number;assistBraking:number;airY:number;airV:number;airTargetSpeed:number;pitchV:number;rollV:number;airElapsed:number;launch:'jump'|'cannon'|'spring'|'toast'|'fall'|'hop';tricks:number;
   driftPower:number;boostAccel:number;boostFeed:number;checkpointS:number;checkpointSpeed:number;lastHazard:number;lastPad:number;lastCrash:string;offroadTime:number;
 }
 export interface SimCar extends CarState {dynamics:Dynamics}
@@ -148,6 +148,41 @@ function launch(c:SimCar,q:TrackSample,vy:number,kind:Dynamics['launch'],targetS
   if(kind==='cannon')event(c,'cannon');else if(kind==='spring')event(c,'spring');
   event(c,'jump',vy,kind);
 }
+/** Arcade-only abilities are invoked by the exhibition session after its fixed tick.
+ * They use the existing physical pose and boost integration, never station teleportation. */
+export function arcadeBoost(car:CarState,amount:number,duration:number,detail:string){
+  if(car.finished||car.crashed)return false;
+  const c=car as SimCar,d=c.dynamics;
+  if(!d)return false;
+  const oldFeed=d.boostFeed;d.boostFeed=Math.max(oldFeed,clamp(duration,.3,1.5));
+  const acceleration=clamp(amount,0,24)/Math.max(.3,clamp(duration,.3,1.5));
+  d.boostAccel=oldFeed>0?Math.max(d.boostAccel,acceleration):acceleration;
+  c.boost=Math.max(c.boost,duration);
+  event(c,'boost',amount,detail);return true;
+}
+export const arcadeGround=(track:Track,c:CarState)=>{
+  if(c.crashed||c.finished||c.airborne)return false;
+  const q=frame(track,c.s);
+  return q.ground&&!q.magnet&&(q.code==='S'||q.code==='ST'||q.code==='BOOST'||q.code==='CK'||q.code==='L'||q.code==='R'||q.code==='BL'||q.code==='BR')&&q.up.y>.75;
+};
+export function arcadeHop(track:Track,car:CarState){
+  if(!arcadeGround(track,car)||car.speed<7)return false;
+  const c=car as SimCar,q=frame(track,c.s),vy=7.8,flight=2*vy/TUNING.gravity;
+  const length=Math.max(6,c.speed*flight+5);
+  // An optional hop must not consume a mandatory ramp or the ordered checkpoint.
+  for(const gate of [...track.checkpoints,track.length]){
+    const gap=track.closed?(gate-c.s+track.length)%track.length:gate-c.s;
+    if(gap>=0&&gap<length)return false;
+  }
+  for(let s=2;s<length;s+=2){
+    const f=frame(track,c.s+s);
+    if(!f.ground||f.magnet||f.up.y<.70||['SPRING','TOAST','HAMMER','LOG','CHOMP','FAN','DUCK','J1','J2','J3','CAN','BRK'].includes(f.code))return false;
+  }
+  launch(c,q,vy,'hop');return true;
+}
+export function refreshArcadePose(track:Track,c:CarState){
+  if(!c.crashed&&!c.airborne&&(c as SimCar).dynamics)pose(c as SimCar,frame(track,c.s));
+}
 function activeHazard(track:Track,c:SimCar,q:TrackSample){
   const b=track.blocks[q.block],d=c.dynamics;
   if(!b||d.lastHazard===q.block||c.s<b.start+(b.end-b.start)*.48)return;
@@ -227,7 +262,7 @@ function advanceAir(track:Track,c:SimCar,q:TrackSample,input:InputFrame){
     const relP=Math.asin(clamp(dot(c.forward,q.up),-1,1)),relR=Math.asin(clamp(dot(c.right,q.up),-1,1));
     c.airborne=false;d.ride=equilibrium();d.rideV=clamp(rate*.12,-3.4,0);d.rayLengths.fill(TUNING.rayMount+d.ride);c.pitch=relP;c.roll=relR;
     event(c,'landing',normalImpact,net?'net':d.launch);
-    if(a<TUNING.perfectAngle){c.speed=Math.min(TUNING.boostMax,c.speed+TUNING.perfectBonus);event(c,'perfect',TUNING.perfectBonus);}
+    if(a<TUNING.perfectAngle&&d.launch!=='hop'){c.speed=Math.min(TUNING.boostMax,c.speed+TUNING.perfectBonus);event(c,'perfect',TUNING.perfectBonus);}
   }
 }
 export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
@@ -247,15 +282,16 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   const aided=input.assist===true&&!c.airborne&&q.ground;
   if(aided)d.steer=easeWheel(d.steer,steer,dt);
   else d.steer+=(steer-d.steer)*(1-Math.exp(-TUNING.steerResponse*dt));
-  const driftCommand=!c.airborne&&brake>.21&&Math.abs(steer)>(c.drift>0?.08:aided?.39:.19)&&c.speed>TUNING.driftSpeed-(c.drift>0?3:0);
+  const arcade=input.arcade===true;
+  const driftCommand=!c.airborne&&brake>(arcade?.18:.21)&&Math.abs(steer)>(c.drift>0?.08:arcade?.22:aided?.39:.19)&&c.speed>(arcade?15:TUNING.driftSpeed)-(c.drift>0?3:0);
   d.assistDriftHold=aided&&driftCommand?d.assistDriftHold+dt:0;
-  const wantDrift=driftCommand&&(!aided||c.drift>0||d.assistDriftHold>=TUNING.assistDriftHold);
+  const wantDrift=driftCommand&&(!aided||c.drift>0||d.assistDriftHold>=(arcade?.065:TUNING.assistDriftHold));
   if(wantDrift){
-    const old=driftTier(c.drift);c.drift+=dt;
+    const old=driftTier(c.drift);c.drift+=dt*(arcade?1.25:1);
     if(driftTier(c.drift)>old)event(c,'drift',driftTier(c.drift),'charge');
   }else if(c.drift>0){
     const tier=driftTier(c.drift);c.drift=0;
-    if(tier){const bonus=[0,TUNING.driftBonus1,TUNING.driftBonus2,TUNING.driftBonus3][tier]!;
+    if(tier){const bonus=[0,TUNING.driftBonus1,TUNING.driftBonus2,TUNING.driftBonus3][tier]!*(arcade?1.14:1);
       d.boostAccel=bonus/TUNING.driftBoostTime;d.boostFeed=TUNING.driftBoostTime;c.boost=Math.max(c.boost,TUNING.driftBoostTime);
       event(c,'boost',bonus,'drift');
     }
@@ -266,10 +302,10 @@ export function stepCar(track:Track,state:CarState,input:InputFrame):SimCar{
   const over=c.speed-pace;
   const wantedBrake=clamp(over*4,0,TUNING.assistBrakeMax);
   d.assistBraking=aided?d.assistBraking+(wantedBrake-d.assistBraking)*(-Math.expm1(-12*dt)):0;
-  const propulsion=c.airborne?gas*.08:aided?gas*(1-brake*(wantDrift?.7:.95))*clamp((1.5-over)/2.2,0,1):gas;
+  const propulsion=c.airborne?gas*.08:aided?gas*(1-brake*(wantDrift?(arcade?.32:.7):.95))*clamp((1.5-over)/2.2,0,1):gas;
   const acc=TUNING.acceleration*(1-(Math.min(c.speed,cap)/cap)**2)*propulsion;
   const drag=(1-propulsion)*(TUNING.coastDrag+c.speed*c.speed*TUNING.coastQuadratic);
-  const brakeF=c.airborne?0:Math.max(d.assistBraking,brake*TUNING.braking*(wantDrift?(aided?.47:.12):1));
+  const brakeF=c.airborne?0:Math.max(d.assistBraking,brake*TUNING.braking*(wantDrift?(aided?(arcade?.24:.47):.12):1));
   const slopeForce=c.airborne||q.magnet?0:-TUNING.gravity*q.forward.y;
   c.speed=clamp(c.speed+(acc-drag-brakeF+slopeForce)*dt+(d.boostFeed>0?Math.min(dt,d.boostFeed)*d.boostAccel:0),0,TUNING.boostMax);
   if(c.speed>cap)c.speed=Math.max(cap,c.speed-(q.code==='JAM'?95:5.5)*dt);

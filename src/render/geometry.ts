@@ -29,10 +29,10 @@ export function shade(c:number,n:number){return (clamp(Math.round((c>>16)*n),0,2
 export const hexc=(c:number)=>'#'+c.toString(16).padStart(6,'0');
 export const rand=(n:number)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 export const palette={
- kitchen:{sky:0x92d8f7,top:0x0863dc,fog:0xa5c9d8,floor:0x07b49e,accent:0xef3229,secondary:0xffcc0c,back:0xed9c52,road:0x253548,edge:0xfc302c,base:0x1561b9,lines:0xffcd1b},
- yard:{sky:0x97dcff,top:0x0758d9,fog:0xa7cfe9,floor:0x44b934,accent:0xff6706,secondary:0xffcc0a,back:0x19904b,road:0x293b50,edge:0xff7806,base:0x116bc6,lines:0xffcf21},
- attic:{sky:0x5f56a0,top:0x15124e,fog:0x7265ac,floor:0x443281,accent:0xf32991,secondary:0x16e0e2,back:0x6f4d93,road:0x292a50,edge:0xcd36ef,base:0x2443a4,lines:0x8bffef},
- bath:{sky:0xa4e9fc,top:0x0878d8,fog:0xa9d5eb,floor:0x04bfc4,accent:0xffc400,secondary:0xff543c,back:0x64d7dd,road:0x243e55,edge:0x00d6a4,base:0x0963bd,lines:0xffd030}
+ kitchen:{sky:0x92d8f7,top:0x0863dc,fog:0x96c5ef,floor:0x08c4b5,accent:0xef3229,secondary:0xffcc0c,back:0xed9c52,road:0x25314a,edge:0xfc302c,base:0x1561b9,lines:0xffcd1b},
+ yard:{sky:0x97dcff,top:0x0758d9,fog:0x99d0f5,floor:0x42c52b,accent:0xff6706,secondary:0xffcc0a,back:0x19904b,road:0x29364d,edge:0xff7806,base:0x116bc6,lines:0xffcf21},
+ attic:{sky:0x5f56a0,top:0x15124e,fog:0x7265ac,floor:0x4c32ae,accent:0xf32991,secondary:0x16e0e2,back:0x6f4d93,road:0x292850,edge:0xcd36ef,base:0x2443a4,lines:0x8bffef},
+ bath:{sky:0xa4e9fc,top:0x0878d8,fog:0xa9d5eb,floor:0x04c7e0,accent:0xffc400,secondary:0xff543c,back:0x64d7dd,road:0x203752,edge:0x00d6a4,base:0x0963bd,lines:0xffd030}
 } satisfies Record<WorldId,Record<string,number>>;
 export type Palette=typeof palette[WorldId];
 export class Builder {

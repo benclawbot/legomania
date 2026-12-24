@@ -1,0 +1,1208 @@
+{
+  "native": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": [
+    800,
+    450
+  ],
+  "settings": {
+    "music": 0.45,
+    "effects": 0.8,
+    "quality": "high",
+    "camera": "chase",
+    "reducedMotion": false,
+    "colorblind": false,
+    "tilt": false,
+    "sensitivity": 1,
+    "autoThrottle": true,
+    "steeringAssist": true,
+    "keys": {
+      "left": "ArrowLeft",
+      "right": "ArrowRight",
+      "gas": "ArrowUp",
+      "brake": "ArrowDown",
+      "restart": "KeyR",
+      "respawn": "Enter",
+      "camera": "KeyC",
+      "pause": "Escape"
+    }
+  },
+  "tracks": [
+    {
+      "id": "K1",
+      "buildMs": 301,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 210,
+        "triangles": 408144,
+        "pixelRatio": 1,
+        "instances": 5509,
+        "giProbes": 16605,
+        "giRays": 431730,
+        "giBytes": 398520,
+        "giBakeMs": 121,
+        "activeChunks": 47,
+        "residentChunks": 51,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 264,
+        "triangles": 476304,
+        "pixelRatio": 1,
+        "instances": 4590,
+        "giProbes": 16605,
+        "giRays": 431730,
+        "giBytes": 398520,
+        "giBakeMs": 121,
+        "activeChunks": 31,
+        "residentChunks": 104,
+        "jetPairs": 0,
+        "reflectionDraws": 78,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.98,
+        "changedPixelFraction": 0.0611
+      },
+      "boostDelta": {
+        "meanRGB": 3.587,
+        "changedPixelFraction": 0.064
+      },
+      "motionDelta": {
+        "meanRGB": 0.507,
+        "changedPixelFraction": 0.0475
+      },
+      "giDelta": {
+        "meanRGB": 3.909,
+        "changedPixelFraction": 0.3428
+      },
+      "drawWallMs": [
+        3409.8,
+        78.9,
+        68.4,
+        74.8,
+        785.2,
+        104.2,
+        87.9,
+        97,
+        82.2,
+        172.6,
+        72.2,
+        60.6
+      ]
+    },
+    {
+      "id": "K2",
+      "buildMs": 660,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 206,
+        "triangles": 395190,
+        "pixelRatio": 1,
+        "instances": 5954,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 221,
+        "activeChunks": 39,
+        "residentChunks": 40,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 253,
+        "triangles": 456638,
+        "pixelRatio": 1,
+        "instances": 4269,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 221,
+        "activeChunks": 30,
+        "residentChunks": 99,
+        "jetPairs": 0,
+        "reflectionDraws": 76,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.879,
+        "changedPixelFraction": 0.0556
+      },
+      "boostDelta": {
+        "meanRGB": 3.594,
+        "changedPixelFraction": 0.0644
+      },
+      "motionDelta": {
+        "meanRGB": 0.553,
+        "changedPixelFraction": 0.0467
+      },
+      "giDelta": {
+        "meanRGB": 3.541,
+        "changedPixelFraction": 0.3066
+      },
+      "drawWallMs": [
+        236.7,
+        87.3,
+        54.2,
+        78.9,
+        90.7,
+        89.5,
+        76.1,
+        74.5,
+        85.3,
+        85.3,
+        82.6,
+        68.1
+      ]
+    },
+    {
+      "id": "K3",
+      "buildMs": 310,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 217,
+        "triangles": 411266,
+        "pixelRatio": 1,
+        "instances": 6078,
+        "giProbes": 16641,
+        "giRays": 432666,
+        "giBytes": 399384,
+        "giBakeMs": 181,
+        "activeChunks": 47,
+        "residentChunks": 51,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 243,
+        "triangles": 464688,
+        "pixelRatio": 1,
+        "instances": 4481,
+        "giProbes": 16641,
+        "giRays": 432666,
+        "giBytes": 399384,
+        "giBakeMs": 181,
+        "activeChunks": 28,
+        "residentChunks": 104,
+        "jetPairs": 0,
+        "reflectionDraws": 74,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "kitchen",
+        "track": "K3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.912,
+        "changedPixelFraction": 0.0566
+      },
+      "boostDelta": {
+        "meanRGB": 3.63,
+        "changedPixelFraction": 0.0636
+      },
+      "motionDelta": {
+        "meanRGB": 0.636,
+        "changedPixelFraction": 0.0522
+      },
+      "giDelta": {
+        "meanRGB": 3.931,
+        "changedPixelFraction": 0.3702
+      },
+      "drawWallMs": [
+        216.9,
+        84.6,
+        72.1,
+        89.5,
+        104.1,
+        83.6,
+        74.1,
+        66.2,
+        82.6,
+        208.8,
+        61.9,
+        52.4
+      ]
+    },
+    {
+      "id": "Y1",
+      "buildMs": 288,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 178,
+        "triangles": 423204,
+        "pixelRatio": 1,
+        "instances": 5377,
+        "giProbes": 16317,
+        "giRays": 424242,
+        "giBytes": 391608,
+        "giBakeMs": 140,
+        "activeChunks": 38,
+        "residentChunks": 43,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 256,
+        "triangles": 473848,
+        "pixelRatio": 1,
+        "instances": 4450,
+        "giProbes": 16317,
+        "giRays": 424242,
+        "giBytes": 391608,
+        "giBakeMs": 140,
+        "activeChunks": 28,
+        "residentChunks": 76,
+        "jetPairs": 0,
+        "reflectionDraws": 78,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.835,
+        "changedPixelFraction": 0.0582
+      },
+      "boostDelta": {
+        "meanRGB": 3.323,
+        "changedPixelFraction": 0.0604
+      },
+      "motionDelta": {
+        "meanRGB": 0.914,
+        "changedPixelFraction": 0.0779
+      },
+      "giDelta": {
+        "meanRGB": 2.359,
+        "changedPixelFraction": 0.2566
+      },
+      "drawWallMs": [
+        212.8,
+        99.3,
+        62.5,
+        76.2,
+        88.2,
+        123.4,
+        87,
+        116.5,
+        42.2,
+        113.4,
+        55.2,
+        60.8
+      ]
+    },
+    {
+      "id": "Y2",
+      "buildMs": 293,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 201,
+        "triangles": 420130,
+        "pixelRatio": 1,
+        "instances": 5418,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 135,
+        "activeChunks": 33,
+        "residentChunks": 38,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 253,
+        "triangles": 482800,
+        "pixelRatio": 1,
+        "instances": 4552,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 135,
+        "activeChunks": 28,
+        "residentChunks": 79,
+        "jetPairs": 0,
+        "reflectionDraws": 74,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.803,
+        "changedPixelFraction": 0.0558
+      },
+      "boostDelta": {
+        "meanRGB": 3.228,
+        "changedPixelFraction": 0.0603
+      },
+      "motionDelta": {
+        "meanRGB": 0.875,
+        "changedPixelFraction": 0.0796
+      },
+      "giDelta": {
+        "meanRGB": 2.121,
+        "changedPixelFraction": 0.2759
+      },
+      "drawWallMs": [
+        221.4,
+        68.5,
+        59.4,
+        70.6,
+        107.4,
+        86.7,
+        82.7,
+        74.7,
+        42.2,
+        167.7,
+        63.1,
+        69.4
+      ]
+    },
+    {
+      "id": "Y3",
+      "buildMs": 359,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 197,
+        "triangles": 407422,
+        "pixelRatio": 1,
+        "instances": 5236,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 215,
+        "activeChunks": 42,
+        "residentChunks": 46,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 269,
+        "triangles": 532632,
+        "pixelRatio": 1,
+        "instances": 4857,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 215,
+        "activeChunks": 28,
+        "residentChunks": 104,
+        "jetPairs": 0,
+        "reflectionDraws": 83,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "yard",
+        "track": "Y3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.769,
+        "changedPixelFraction": 0.0541
+      },
+      "boostDelta": {
+        "meanRGB": 3.248,
+        "changedPixelFraction": 0.0602
+      },
+      "motionDelta": {
+        "meanRGB": 0.751,
+        "changedPixelFraction": 0.0697
+      },
+      "giDelta": {
+        "meanRGB": 1.108,
+        "changedPixelFraction": 0.1402
+      },
+      "drawWallMs": [
+        221.6,
+        71.4,
+        72.3,
+        88.1,
+        85.2,
+        65,
+        71.1,
+        67.9,
+        53.2,
+        172.6,
+        60.8,
+        60.8
+      ]
+    },
+    {
+      "id": "A1",
+      "buildMs": 414,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 195,
+        "triangles": 362670,
+        "pixelRatio": 1,
+        "instances": 4738,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 295,
+        "activeChunks": 35,
+        "residentChunks": 39,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 276,
+        "triangles": 528832,
+        "pixelRatio": 1,
+        "instances": 4911,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 295,
+        "activeChunks": 34,
+        "residentChunks": 104,
+        "jetPairs": 0,
+        "reflectionDraws": 84,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.11,
+        "changedPixelFraction": 0.0109
+      },
+      "boostDelta": {
+        "meanRGB": 3.489,
+        "changedPixelFraction": 0.0634
+      },
+      "motionDelta": {
+        "meanRGB": 0.495,
+        "changedPixelFraction": 0.0409
+      },
+      "giDelta": {
+        "meanRGB": 7.066,
+        "changedPixelFraction": 0.5047
+      },
+      "drawWallMs": [
+        212,
+        62.3,
+        53.9,
+        46.8,
+        55.6,
+        51.3,
+        63.4,
+        54.3,
+        35.2,
+        83.6,
+        46.2,
+        51.7
+      ]
+    },
+    {
+      "id": "A2",
+      "buildMs": 216,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 203,
+        "triangles": 435792,
+        "pixelRatio": 1,
+        "instances": 5608,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 82,
+        "activeChunks": 38,
+        "residentChunks": 41,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 263,
+        "triangles": 449768,
+        "pixelRatio": 1,
+        "instances": 4257,
+        "giProbes": 16146,
+        "giRays": 419796,
+        "giBytes": 387504,
+        "giBakeMs": 82,
+        "activeChunks": 34,
+        "residentChunks": 90,
+        "jetPairs": 0,
+        "reflectionDraws": 78,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.101,
+        "changedPixelFraction": 0.0099
+      },
+      "boostDelta": {
+        "meanRGB": 3.534,
+        "changedPixelFraction": 0.0647
+      },
+      "motionDelta": {
+        "meanRGB": 0.519,
+        "changedPixelFraction": 0.041
+      },
+      "giDelta": {
+        "meanRGB": 5.16,
+        "changedPixelFraction": 0.3727
+      },
+      "drawWallMs": [
+        258.7,
+        186.3,
+        52.9,
+        58.2,
+        70.5,
+        57.5,
+        64.3,
+        64.1,
+        39,
+        84.4,
+        47.8,
+        51.3
+      ]
+    },
+    {
+      "id": "A3",
+      "buildMs": 313,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 202,
+        "triangles": 401952,
+        "pixelRatio": 1,
+        "instances": 5077,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 156,
+        "activeChunks": 35,
+        "residentChunks": 40,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 270,
+        "triangles": 478992,
+        "pixelRatio": 1,
+        "instances": 4601,
+        "giProbes": 16416,
+        "giRays": 426816,
+        "giBytes": 393984,
+        "giBakeMs": 156,
+        "activeChunks": 34,
+        "residentChunks": 98,
+        "jetPairs": 0,
+        "reflectionDraws": 80,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "attic",
+        "track": "A3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.582,
+        "changedPixelFraction": 0.0428
+      },
+      "boostDelta": {
+        "meanRGB": 3.205,
+        "changedPixelFraction": 0.0613
+      },
+      "motionDelta": {
+        "meanRGB": 0.746,
+        "changedPixelFraction": 0.0639
+      },
+      "giDelta": {
+        "meanRGB": 2.909,
+        "changedPixelFraction": 0.3029
+      },
+      "drawWallMs": [
+        191.2,
+        80.7,
+        58.9,
+        58.6,
+        147.7,
+        54.7,
+        59.7,
+        62.8,
+        48.5,
+        84.2,
+        47.7,
+        55.2
+      ]
+    },
+    {
+      "id": "B1",
+      "buildMs": 284,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 200,
+        "triangles": 402980,
+        "pixelRatio": 1,
+        "instances": 5192,
+        "giProbes": 16497,
+        "giRays": 428922,
+        "giBytes": 395928,
+        "giBakeMs": 142,
+        "activeChunks": 40,
+        "residentChunks": 44,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 257,
+        "triangles": 511444,
+        "pixelRatio": 1,
+        "instances": 4630,
+        "giProbes": 16497,
+        "giRays": 428922,
+        "giBytes": 395928,
+        "giBakeMs": 142,
+        "activeChunks": 28,
+        "residentChunks": 97,
+        "jetPairs": 0,
+        "reflectionDraws": 79,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B1",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.286,
+        "changedPixelFraction": 0.0307
+      },
+      "boostDelta": {
+        "meanRGB": 3.61,
+        "changedPixelFraction": 0.0632
+      },
+      "motionDelta": {
+        "meanRGB": 0.627,
+        "changedPixelFraction": 0.0497
+      },
+      "giDelta": {
+        "meanRGB": 4.718,
+        "changedPixelFraction": 0.3578
+      },
+      "drawWallMs": [
+        254.6,
+        72,
+        58.6,
+        61.8,
+        90.4,
+        70.7,
+        62.6,
+        126.6,
+        58.1,
+        90,
+        87.6,
+        53.4
+      ]
+    },
+    {
+      "id": "B2",
+      "buildMs": 309,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 194,
+        "triangles": 401190,
+        "pixelRatio": 1,
+        "instances": 5238,
+        "giProbes": 16236,
+        "giRays": 422136,
+        "giBytes": 389664,
+        "giBakeMs": 165,
+        "activeChunks": 33,
+        "residentChunks": 35,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 260,
+        "triangles": 503808,
+        "pixelRatio": 1,
+        "instances": 4652,
+        "giProbes": 16236,
+        "giRays": 422136,
+        "giBytes": 389664,
+        "giBakeMs": 165,
+        "activeChunks": 28,
+        "residentChunks": 78,
+        "jetPairs": 0,
+        "reflectionDraws": 79,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B2",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.301,
+        "changedPixelFraction": 0.0328
+      },
+      "boostDelta": {
+        "meanRGB": 3.498,
+        "changedPixelFraction": 0.062
+      },
+      "motionDelta": {
+        "meanRGB": 0.505,
+        "changedPixelFraction": 0.0446
+      },
+      "giDelta": {
+        "meanRGB": 4.892,
+        "changedPixelFraction": 0.3641
+      },
+      "drawWallMs": [
+        270,
+        77,
+        63.2,
+        77.6,
+        99.1,
+        63.3,
+        70.6,
+        83.2,
+        73.3,
+        113.5,
+        61.8,
+        73.2
+      ]
+    },
+    {
+      "id": "B3",
+      "buildMs": 309,
+      "stats": {
+        "kind": "WebGL2",
+        "drawCalls": 188,
+        "triangles": 426764,
+        "pixelRatio": 1,
+        "instances": 5337,
+        "giProbes": 16317,
+        "giRays": 424242,
+        "giBytes": 391608,
+        "giBakeMs": 165,
+        "activeChunks": 32,
+        "residentChunks": 35,
+        "jetPairs": 3,
+        "reflectionDraws": 0,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 2,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "gridStats": {
+        "kind": "WebGL2",
+        "drawCalls": 252,
+        "triangles": 446888,
+        "pixelRatio": 1,
+        "instances": 4230,
+        "giProbes": 16317,
+        "giRays": 424242,
+        "giBytes": 391608,
+        "giBakeMs": 165,
+        "activeChunks": 28,
+        "residentChunks": 78,
+        "jetPairs": 0,
+        "reflectionDraws": 77,
+        "roadReflection": true,
+        "adaptiveLow": false,
+        "rivalsSubmitted": 2,
+        "rivalsVisible": 0,
+        "bodyPieces": 125,
+        "world": "bath",
+        "track": "B3",
+        "customCarParts": 0,
+        "customDriverParts": 0,
+        "driverSeatHeight": 1.25,
+        "decalCount": 4,
+        "visibleDecals": 2,
+        "stickerIds": [
+          "number7",
+          "bolt",
+          "flame"
+        ]
+      },
+      "reflectionDelta": {
+        "meanRGB": 0.255,
+        "changedPixelFraction": 0.0282
+      },
+      "boostDelta": {
+        "meanRGB": 3.544,
+        "changedPixelFraction": 0.0637
+      },
+      "motionDelta": {
+        "meanRGB": 0.481,
+        "changedPixelFraction": 0.0442
+      },
+      "giDelta": {
+        "meanRGB": 3.883,
+        "changedPixelFraction": 0.3078
+      },
+      "drawWallMs": [
+        209.8,
+        81.5,
+        65.3,
+        69.3,
+        76.3,
+        72,
+        90.2,
+        85.7,
+        80.4,
+        200.3,
+        55.7,
+        61.9
+      ]
+    }
+  ],
+  "errors": []
+}

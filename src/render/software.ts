@@ -1,6 +1,6 @@
 /** Perspective toy renderer for browsers that do not expose WebGL2. Shares the actual stage and car, including custom bricks, decals and hazards. */
 import type {Vec3,Settings,Track} from '../core/contracts';
-import {V,add,sub,scale,unit,cross,dot,turn,len,clamp,shade,lerpColor,hexc,palette,type Part,type Shape,type Quat} from './geometry';
+import {V,add,sub,scale,unit,cross,dot,turn,len,clamp,shade,lerpColor,hexc,palette,rand,type Part,type Shape,type Quat} from './geometry';
 import type {Stage} from './stage';
 import {labelCanvas,type Backend,type SceneFrame,type Report,type CameraPose} from './backend';
 import {SoftDepth,type MirrorMap} from './soft-depth';
@@ -71,9 +71,9 @@ export class Software implements Backend{
    const fs=make(wheel&&!far?'tyre':far&&p.shape==='stud'?'farStud':far&&p.shape==='brick'?'tile':p.shape),h=unit(add(view,sun)),key=unit(add(scale(view,.78),V(.12,.56,-.10))),kh=unit(add(key,view));
    for(const fc of fs){const n=unit(turn(p.q,V(fc.n.x/(p.size.x||1),fc.n.y/(p.size.y||1),fc.n.z/(p.size.z||1))));if(dot(n,view)<-.015)continue;
     const diff=Math.max(0,dot(n,sun)),front=Math.max(0,dot(n,key)),side=1-Math.abs(dot(n,view)),spe=Math.pow(Math.max(0,dot(n,h)),metal?15:42),rim=Math.pow(Math.max(0,dot(n,kh)),car?21:35);
-    const kd=(wheel?.48:.46)+.64*diff+.13*Math.max(0,n.y)+(car?.25:.10)*front;
+    const kd=(wheel?.48:.46)+.64*diff+.13*Math.max(0,n.y)+(car?.19:.09)*front;
     let co=emitter?0xfff3cf:pigment(p.color,kd,wheel?V():lit);
-    co=lerpColor(co,metal?0xd9f0ff:0xfff3d5,Math.min(metal?.81:.73,spe*(metal?.66:.64)+rim*(metal?.45:wheel?.10:car?.39:.20)+side**3*(metal?.22:wheel?.075:.12)));
+    co=lerpColor(co,metal?0xd9f0ff:0xfff3d5,Math.min(metal?.81:.73,spe*(metal?.66:.64)+rim*(metal?.45:wheel?.10:car?.28:.19)+side**3*(metal?.22:wheel?.075:.16)));
     if(wheel)co=lerpColor(co,0x8aa0b4,.08*Math.max(0,n.y));
     this.polygon(fc.v.map(a=>add(p.p,turn(p.q,V(a.x*p.size.x,a.y*p.size.y,a.z*p.size.z)))),co,ghost?.36:1,undefined,p.shape==='brick'&&pix>10?1:0)
    }
@@ -139,6 +139,8 @@ export class Software implements Backend{
     }
     for(let n=0;n<(this.low?4:9);n++){const age=(t*(.8+n*.015)+n*.618+seed+11)%1,k=n*2.4+sign,x=ox+Math.cos(k)*(.13+age**2*.63),y=oy+Math.sin(k)*(.14+age**2*.4),z=oz-.2-(3.6+n*.1)*age,ww=.023;
      this.polygon([at(x-ww,y,z),at(x+ww,y,z),at(x+.009,y-.02,z-.23)],0x9eefff,j.power*(.22+.65*Math.sin(age*Math.PI)))}
+    for(let n=0;n<(this.low?3:6);n++){const age=(t*(1.31+n*.06)+n*.618+seed+11)%1,x=sign*(1.02+age*(.60+.12*n)),y=.24+age*(1-age)*.36,z=oz+.40-age*(2.2+.18*n),ww=.019;
+     this.polygon([at(x-ww,y,z),at(x+ww,y,z),at(x+.005,y,z-.17)],0xffa62c,j.power*.80*Math.sin(age*Math.PI))}
    }
   }
  }
@@ -154,6 +156,20 @@ export class Software implements Backend{
   ctx.globalAlpha=1;const horizon=clamp(h*.5+this.f*this.fw.y/Math.max(.2,Math.hypot(this.fw.x,this.fw.z)),0,h),bg=ctx.createLinearGradient(0,0,0,Math.max(horizon,1));bg.addColorStop(0,frame.studio?'#263b54':hexc(P.top));bg.addColorStop(.68,frame.studio?'#465f79':hexc(lerpColor(P.top,P.sky,.36)));bg.addColorStop(1,frame.studio?'#74899b':hexc(lerpColor(P.top,P.sky,.80)));ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   if(!frame.studio){
   const sunPt=this.proj(this.view(add(this.eye,scale(sun,170))));if(sunPt.z>1){const g=ctx.createRadialGradient(sunPt.x,sunPt.y,0,sunPt.x,sunPt.y,Math.max(1,h*.12));g.addColorStop(0,'#fff9df');g.addColorStop(.045,'#fff1c2');g.addColorStop(.075,'rgba(255,219,150,.24)');g.addColorStop(1,'rgba(255,220,144,0)');ctx.fillStyle=g;ctx.fillRect(sunPt.x-h*.12,sunPt.y-h*.12,h*.24,h*.24)}
+  // Original cumulus puffs in world directions, projected into the same
+  // camera as the scenery. No screen-locked clouds or panorama photographs.
+  if(!frame.studio&&this.track.meta.world!=='attic'){
+   for(let i=0;i<22;i++){
+    const a=i*Math.PI*2/22+rand(i*13)*.12,e=.14+rand(i+41)*.31;
+    const dir=V(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)),view=this.view(add(this.eye,scale(dir,220)));
+    if(view.z<45)continue;const p=this.proj(view),unit=this.f*16/view.z;if(p.x<-5*unit||p.x>w+5*unit||p.y<-3*unit||p.y>h+3*unit)continue;
+    const k=.68+rand(i*4+9)*.85;
+    for(let j=0;j<7;j++){
+     const cx=p.x+(j-3)*unit*.38*k,cy=p.y+(rand(i*37+j*9)-.5)*unit*.43*k-Math.sin(j*Math.PI/6)*unit*.38*k,rr=unit*(.63+rand(i+j*7)*.41)*k;
+     const g=ctx.createRadialGradient(cx-rr*.14,cy-rr*.20,rr*.12,cx,cy,rr);g.addColorStop(0,'rgba(255,255,251,.97)');g.addColorStop(.44,'rgba(239,248,255,.97)');g.addColorStop(.78,'rgba(209,234,253,.80)');g.addColorStop(1,'rgba(200,228,255,0)');ctx.fillStyle=g;ctx.fillRect(cx-rr,cy-rr,rr*2,rr*2);
+    }
+   }
+  }
   // Draw a ground plane with a world grid, not a horizon-baked screenshot.
   const floor=this.world.floor,R=this.low?120:176,cell=16,ox=Math.floor(this.eye.x/cell),oz=Math.floor(this.eye.z/cell);
   // Solid far ground first; use a clipped near-camera plane in the same camera basis.
@@ -168,7 +184,14 @@ export class Software implements Backend{
   }else{const vignette=ctx.createRadialGradient(w*.56,h*.45,h*.04,w*.56,h*.45,h*.79);vignette.addColorStop(0,'rgba(202,216,222,.36)');vignette.addColorStop(.63,'rgba(24,44,65,.12)');vignette.addColorStop(1,'rgba(10,20,37,.62)');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h)}
   for(const p of (frame.shadow?[frame.shadow,...(frame.rivalShadows||[])]:frame.rivalShadows||[])){
    for(const [r,a] of [[1.32,.14],[1.12,.18],[.92,.20],[.72,.22]])
-    this.polygon(Array.from({length:16},(_,i)=>add(p.p,turn(p.q,V(Math.cos(i*Math.PI/8)*1.5*p.r*r,.012,Math.sin(i*Math.PI/8)*2.35*p.r*r)))),0x101923,p.a*a)
+    this.polygon(Array.from({length:16},(_,i)=>add(p.p,turn(p.q,V(Math.cos(i*Math.PI/8)*1.5*p.r*r,.012,Math.sin(i*Math.PI/8)*2.35*p.r*r)))),0x0b1428,p.a*a*1.28)
+  }
+  for(const sh of (frame.shadow?[frame.shadow,...(frame.rivalShadows||[])]:frame.rivalShadows||[])){
+   if(sh.a<.57||sh.r>1.18)continue;const up=turn(sh.q,V(0,1));
+   for(const wheel of frame.parts){if(wheel.tag!=='wheel')continue;const off=sub(wheel.p,sh.p);if(dot(off,off)>7.4)continue;
+    const ground=sub(wheel.p,scale(up,dot(off,up)-.018));
+    for(const [r,a] of [[1.05,.25],[.76,.36],[.53,.48]])this.polygon(Array.from({length:12},(_,i)=>add(ground,turn(sh.q,V(Math.cos(i*Math.PI/6)*.43*r,0,Math.sin(i*Math.PI/6)*.54*r)))),0x080d1b,sh.a*a,undefined,undefined,0,true);
+   }
   }
   this.parts(frame.parts);this.parts(frame.ghosts,true);this.jetsFX(this.jets,frame.clock,settings.reducedMotion);
   for(const l of frame.decals){let c=this.stickers.get(l.id);if(!c){c=document.createElement('canvas');c.width=c.height=96;drawSticker(c.getContext('2d')!,l.id,96);this.stickers.set(l.id,c)}this.plate(l.p,l.q,l.w,l.h,c)}

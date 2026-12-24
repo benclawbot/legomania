@@ -1,7 +1,7 @@
 /** An original, physically assembled toy-brick race set. Faces and studs carry their own depth on both rendering paths. */
 import type {WorldId} from '../core/contracts';
 import {Builder,I,V,ax,ay,az,mul,shade} from './geometry';
-import type {Label} from './props';
+import type {Label,Actor} from './props';
 export const plastic={red:0xf52d26,blue:0x0754d2,yellow:0xffca05,white:0xfff6dc,coal:0x202c43,green:0x0ea23e,cyan:0x08b8bb,orange:0xff7804,pink:0xf52d85};
 const {red,blue,yellow,white,coal,green,cyan,orange,pink}=plastic;
 export const setInk:Record<WorldId,readonly number[]>={
@@ -124,14 +124,22 @@ export function shopKit(b:Builder,w:WorldId,n:number):Label[]{
  }
  return labels;
 }
-export function grandstandKit(b:Builder,w:WorldId,n:number){
+export function grandstandKit(b:Builder,w:WorldId,n:number,actors?:Actor[]){
  const p=setInk[w];for(let row=0;row<3;row++){
   const z=2.7-row*2.10,h=1.7+row*1.45;b.box(0,h*.5,z,13.0,h,2.15,p[3]);b.box(0,h+.12,z,13.35,.25,2.18,p[row%2]);
   for(let i=0;i<5;i++){
    const x=(i-2)*2.18+((row%2)*.34-.17),c=[red,blue,green,yellow,pink,cyan][(row*7+i*3+n+((i+row)%3))%6],y=h+.26;
-   b.box(x,y+.36,z,.80,.72,.65,coal);b.box(x,y+1.15,z,1.09,1.04,.72,c);
-   b.cyl(x,y+2.05,z,.80,.75,.80,[yellow,0xeab371,0xa66c46][(row+i+n)%3]);b.stud(x,y+2.50,z,.48,c,0);
-   if((row+i)%3===0)b.box(x+.58,y+1.77,z,.32,1.04,.35,c,az(-.43));
+   b.box(x-.22,y+.31,z,.42,.62,.62,coal);b.box(x+.22,y+.31,z,.42,.62,.62,coal);
+   b.box(x,y+1.12,z,1.08,.96,.72,c);b.box(x,y+1.06,z+.373,.50,.36,.033,shade(c,1.34));
+   const skin=(i+row+n)%7===0?0xf2b477:yellow;
+   b.cyl(x,y+2.02,z,.80,.73,.80,skin);b.stud(x,y+2.45,z,.48,skin,0);
+   for(const s of [-1,1]){b.sphere(x+s*.155,y+2.095,z+.397,.103,.129,.071,coal);b.sphere(x+s*.64,y+1.25,z,.26,.28,.27,skin);}
+   b.box(x,y+1.90,z+.405,.24,.045,.025,coal);for(const s of [-1,1])b.box(x+s*.12,y+1.936,z+.407,.038,.08,.020,coal,az(-s*.4));
+   b.box(x-.60,y+1.48,z,.30,.66,.34,c,az(.35));
+   if(actors){const wave=new Builder(V(),I,b.k);
+    wave.box(.02,.36,0,.31,.68,.33,c,az(-.05));wave.sphere(.04,.77,.012,.32,.30,.31,skin);
+    actors.push({parts:wave.parts,p:b.at(x+.54,y+1.55,z),q:b.q,mode:'cheer',phase:(row*7+i*3+n)*.73});
+   }else b.box(x+.58,y+1.77,z,.32,1.04,.35,c,az(-.43));
   }
  }
  for(const x of [-6.25,0,6.25])b.cyl(x,5.1,-1.9,.42,10.2,.42,p[3]);
@@ -140,6 +148,17 @@ export function grandstandKit(b:Builder,w:WorldId,n:number){
  for(const x of [-4.4,0,4.4]){b.box(x,9.81,.27,1.58,.25,.72,coal);b.box(x,9.64,.27,1.32,.12,.57,0xffe5ab,I,0,'lamp');}
  for(let i=0;i<6;i++){const x=(i-2.5)*2.12;b.box(x,.65,3.91,2.0,1.22,.43,i%2?yellow:p[0]);b.box(x,1.26,4.13,2.06,.20,.21,white);}
  for(const side of [-1,1])pennant(b,side*5.4,10.5,-.65,p[side>0?0:1]);
+}
+export function festivalPlanter(b:Builder,w:WorldId,n:number){
+ const c=setInk[w],stem=w==='attic'?0x19a978:0x16b342,base=w==='yard'?0x35bf46:0x08c5bc;
+ showBrick(b,0,.20,0,3.7,.40,3.6,base,4,4,true,'flower-platform');
+ const smallStart=b.parts.length;for(let i=0;i<4;i++){
+  const x=(i%2-.5)*1.51,z=(Math.floor(i/2)-.5)*1.48,h=.56+(i+n)%3*.18,petal=[0xffeeed,yellow,pink,orange,white][(n+i)%5];
+  b.cyl(x,.40+h*.50,z,.24,h,.24,stem);b.box(x-.20,.40+h*.41,z,.53,.18,.25,stem,az(.40));
+  b.box(x,.47+h,z,.75,.22,.31,petal);b.box(x,.47+h,z,.31,.22,.75,petal);b.stud(x,.60+h,z,.34,yellow,0);
+ }
+ b.box(1.66,.62,1.60,.20,.83,.20,c[3]);b.box(1.66,1.05,1.60,.58,.30,.20,c[(n+1)%3]);
+ for(let i=smallStart;i<b.parts.length;i++)b.parts[i].detail=1;
 }
 export function streetTree(b:Builder,w:WorldId,n:number){
  const leaf=w==='bath'?[0x009f71,0x28c65b]:w==='attic'?[0x173884,0x006875]:[0x147d3b,0x32b94f];

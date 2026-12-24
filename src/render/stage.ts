@@ -1,7 +1,8 @@
 import type {Track,TrackSample,Vec3} from '../core/contracts';
 import {sampleTrack} from '../track';
+import {routeLandmarks} from '../data/route-art';
 import {V,I,Builder,part,orient,basis,add,sub,scale,unit,cross,turn,ay,az,ax,mul,clamp,shade,lerpColor,rand,palette,type Part,type Tri} from './geometry';
-import {plastic,pitKit,decorateRunway,flagBlock,shopKit,grandstandKit,streetTree,blimpKit,showBrick,festivalTree,championTrophy,festivalTower,festivalDinosaur,festivalRobot,festivalWheel,raceBridge,festivalPlaza} from './kit';
+import {plastic,pitKit,decorateRunway,festivalPlanter,flagBlock,shopKit,grandstandKit,streetTree,blimpKit,showBrick,festivalTree,championTrophy,festivalTower,festivalDinosaur,festivalRobot,festivalWheel,raceBridge,festivalPlaza} from './kit';
 import {model,spectator,duck,type Label,type Actor} from './props';
 export interface Chunk {parts:Part[];tris:Tri[];center:Vec3;radius:number}
 export interface Stage {chunks:Chunk[];labels:Label[];actors:Actor[];floor:number;extent:{minX:number;maxX:number;minZ:number;maxZ:number}}
@@ -51,13 +52,13 @@ export function makeStage(track:Track):Stage{
    const stuntCol=code==='CORK'?0xff7808:code==='WALL'?P.accent:0xe51c24;
    strip(a,b,hw,-hw,-depth,-depth,shade(stunt?0x39415b:P.base,.76));
    for(const s of [-1,1]){
-    const x=hw*s,web=x+s*shell,sideCol=code==='LOOP'&&s>0?0xffc300:stuntCol,edge=stunt?(Math.floor((a.s+b.s)/4)%6===0?0xfff1d9:sideCol):Math.floor((a.s+b.s)/5.0)%2?0xfff6e1:0xf13223;
+    const x=hw*s,web=x+s*shell,sideCol=code==='LOOP'&&s>0?0xffc300:stuntCol,edge=stunt?(Math.floor((a.s+b.s)/4)%6===0?0xfff1d9:sideCol):Math.floor((a.s+b.s)/5.0)%2?0xfffcf1:0xef2025;
     strip(a,b,x-s*.66,x+s*.02,.10,.12,edge);strip(a,b,x-s*.66,x-s*.66,0,.10,shade(edge,.78));
     strip(a,b,x+s*.03,web,.12,.02,stunt?sideCol:P.base);
     strip(a,b,web,web,.02,-depth,stunt?sideCol:P.base);
     if(stunt){strip(a,b,web-s*.055,web-s*.055,-.36,-.46,shade(sideCol,.77));strip(a,b,web-s*.055,web-s*.055,-depth+.24,-depth+.36,shade(sideCol,.73));}
     strip(a,b,web,x,-depth,-depth,shade(stunt?sideCol:P.base,.71));
-    strip(a,b,s*(hw-1.24),s*(hw-1.08),.016,.016,0xfff3d8);
+    strip(a,b,s*(hw-1.24),s*(hw-1.08),.016,.016,0xfff8ed);
    }
    if(!['ST','FN','SOAP','JAM','SPRING','BOOST'].includes(code)&&Math.floor((a.s+b.s)/8)%2===0){
     strip(a,b,-.15,.15,.020,.020,P.lines);
@@ -172,13 +173,30 @@ export function makeStage(track:Track):Stage{
   const s0=(block.start+block.end)*.5;if(bridges&&s0<track.length*(bridges-1)*.33)continue;
   bridgeAt(s0)
  }
+ // Every authored circuit also receives its own named landmarks at real
+ // road stations, rather than sharing an identical festival district.
+ for(const lm of routeLandmarks(track)){
+  const r=lm.kind==='wheel'?15.3:lm.kind==='tower'?6.5:lm.kind==='sculpture'?13:lm.kind==='grandstand'?10:7.0;
+  for(const offset of [0,18,-18,37,-37,55,-55,81,-81]){
+   const placed=placeAt(lm.s+offset,lm.side,r,[hw+r+6,hw+r+14,hw+r+25,hw+r+39,hw+r+57],b=>{
+    if(lm.kind==='wheel')festivalWheel(b,w);
+    else if(lm.kind==='tower'||lm.kind==='bridge')festivalTower(b,w,theme+Math.round(lm.s/100));
+    else if(lm.kind==='grandstand')grandstandKit(b,w,theme+Math.round(lm.s/100),actors);
+    else if(lm.kind==='sculpture'){if(lm.name==='Golden Duck')duck(b);else if(w==='yard')festivalDinosaur(b);else festivalRobot(b,w);}
+    else festivalPlaza(b,w,theme+Math.round(lm.s/100));
+    // A readable enamel route plaque sits in front of this distinctive piece.
+    const z=r*.79; b.box(0,.30,z,6.75,.60,.75,lm.color);b.box(-2.7,1.3,z,.28,2.3,.28,P.base);b.box(2.7,1.3,z,.28,2.3,.28,P.base);
+    b.box(0,2.50,z,6.3,1.34,.48,lm.color);return [{p:b.at(0,2.50,z+.25),q:b.q,w:5.92,h:1.07,text:lm.name.toUpperCase(),ink:0xfffcf2,paper:0x182b49}];
+   });if(placed)break;
+  }
+ }
  // A packed signature festival sequence at the first true physical stunt. Place large
  // silhouettes first, then foreground plazas at shorter intervals. Objects on the other
  // side of a winding stunt are never forced into the ribbon; room can be skipped.
  const hero=track.blocks.find(b=>['LOOP','CORK','WALL'].includes(b.code));
  if(hero){
   for(const side of [-1,1]){
-   placeAt(hero.start-27,side,9.6,[hw+13.3,hw+21,hw+31],b=>grandstandKit(b,w,theme+side+1));
+   placeAt(hero.start-27,side,9.6,[hw+13.3,hw+21,hw+31],b=>grandstandKit(b,w,theme+side+1,actors));
    placeAt(hero.start-13,side,10.3,[hw+13.6,hw+25,hw+38],b=>side<0?pitKit(w,b,theme):shopKit(b,w,theme));
    placeAt(hero.start-6,side,16.1,[hw+22,hw+35,hw+48,hw+66],b=>{
     const giant=new Builder(b.p,b.q,1.27);if(side<0)festivalDinosaur(giant);else festivalRobot(giant,w);b.parts.push(...giant.parts);
@@ -193,13 +211,22 @@ export function makeStage(track:Track):Stage{
  }
  // Pit/grandstands first, aligned with the opening view but always safely outside the entire route.
  for(const side of [-1,1]){
-  placeAt(25,side,9.6,[21.5,30,42,55],b=>grandstandKit(b,w,theme));
+  placeAt(25,side,9.6,[21.5,30,42,55],b=>grandstandKit(b,w,theme,actors));
   placeAt(54,side,10.8,[23,31,44,58],b=>pitKit(w,b,theme+side));
  }
  // Hero trophy and signature giant sculpture on the approach; positions selected by route clearance.
  placeAt(83,1,6.5,[21,29,42,55],b=>championTrophy(b,w));
  placeAt(110,-1,12.5,[32,43,59,70],b=>w==='yard'?festivalDinosaur(b):festivalRobot(b,w));
  placeAt(146,1,15.0,[35,46,65],b=>festivalWheel(b,w));
+ // Bright planted brick islands bring the foreground to life even between
+ // the large preauthored landmarks. Placement uses every ribbon section:
+ // flowers, studs and trees never get forced into a crossing or stunt.
+ for(let at=16,n=0;at<track.length-18;at+=(balanced?25:19),n++){
+  for(const side of [-1,1]){
+   if((n+side+theme)%3===0)placeAt(at,side,3.4,[hw+5.2,hw+9.3,hw+14],b=>festivalTree(b,w,n+theme));
+   placeAt(at+7,side,2.35,[hw+3.9,hw+6.5,hw+11.5],b=>festivalPlanter(b,w,n*3+theme+(side>0?2:0)));
+  }
+ }
  // Independent airship: avoid all driving primitives (including higher elevated return roads).
  {const a=sampleTrack(track,0),f=unit(V(a.forward.x,0,a.forward.z)),rt=unit(cross(V(0,1),f));for(const offset of [35,47,59]){
    const p=add(add(a.pos,scale(f,84)),scale(rt,offset));if(!free(p.x,p.z,14.8))continue;
@@ -212,7 +239,7 @@ export function makeStage(track:Track):Stage{
   placeAt(s0,side,r,[hw+r+3.7,hw+r+10,hw+r+20,hw+r+34],b=>{
    if(selector===2||selector===11){festivalTree(b,w,variant);}
    else if(selector===5){festivalTower(b,w,variant);}
-   else if(selector===8){grandstandKit(b,w,variant);}
+   else if(selector===8){grandstandKit(b,w,variant,actors);}
    else if(selector===9){return pitKit(w,b,variant);}
    else{return shopKit(b,w,variant);}
   });

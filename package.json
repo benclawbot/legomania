@@ -1,1 +1,25 @@
-{"name":"legomania","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"tsc --noEmit && vite build","test":"vitest run","test:browser":"playwright test"},"dependencies":{"three":"^0.183.2"},"devDependencies":{"@types/three":"^0.183.1","typescript":"^5.9.3","vite":"^7.2.2","vitest":"^4.0.8","@playwright/test":"^1.56.1"}}
+{
+  "name": "legomania",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "build:worker": "npm run build && node tools/build_online_worker.mjs --local",
+    "test:online": "node tools/test_online_http.mjs && node tools/test_online_clients.mjs",
+    "serve:online": "node tools/serve_online_local.mjs"
+  },
+  "dependencies": {
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.8",
+    "@playwright/test": "^1.56.1"
+  }
+}

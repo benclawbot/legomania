@@ -17,6 +17,30 @@ const right=(d:P):P=>[d[1],-d[0]];
 const span=(p:string)=>p.startsWith('LOOP')?3:p.startsWith('CORK')||p==='WALL'?4:p==='CAN'?9:/^J[123]$/.test(p)?Number(p[1])+2:/^S\d+$/.test(p)?Number(p.slice(1)):1;
 const lateral=(p:string)=>p.startsWith('LOOP')?Number(p.split(':')[1]??1):0;
 
+/** A linked sweeper is built from ordinary workshop pieces rather than a
+ * single opaque spline. Its asymmetrical radii give a fast entrance / late
+ * apex or the reverse. Four banked quarters cancel the lateral offset and
+ * turn angle. A mid straight lets the driver settle before changing sides. */
+function sectorParts(token:string):string[]{
+  const m=/^WEAVE:([LR]):([2-9]):([2-9]):([0-6]):([0-6])$/.exec(token);
+  if(!m)return [token];
+  const a=m[1]!,b=a==='L'?'R':'L',r1=m[2],r2=m[3],side=+m[4]!,crown=+m[5]!;
+  return ['B'+a+':'+r1,side?'S'+side:'','B'+b+':'+r2,crown?'S'+crown:'','B'+b+':'+r2,side?'S'+side:'','B'+a+':'+r1].filter(Boolean);
+}
+const forwardSpan=(token:string)=>/^(?:B?[LR])(?::[2-9])?$/.test(token)?Number(token.split(':')[1]??2):span(token);
+function cueGroup(group:string):{tokens:string[],forward:number,drift:number}{
+ const tokens:string[]=[];let x=0,z=0,h=0;
+ for(const raw of group.trim().split(/\s+/).filter(Boolean))for(const p of sectorParts(raw)){
+   tokens.push(p);
+   const dirs:readonly P[]=[[0,1],[1,0],[0,-1],[-1,0]],d=dirs[h]!,r=right(d);
+   if(/^B?[LR](?::[2-9])?$/.test(p)){
+     const sign=p.includes('R')?1:-1,n=forwardSpan(p);x+=n*(d[0]+sign*r[0]);z+=n*(d[1]+sign*r[1]);h=(h+sign+4)%4;
+   }else{const n=span(p),l=lateral(p);x+=d[0]*n+r[0]*l;z+=d[1]*n+r[1]*l;}
+ }
+ if(h!==0)throw Error('Sector must return to the original heading: '+group);
+ return{tokens,forward:z,drift:x};
+}
+
 function compile(course:Course):TrackMeta{
   const {id,name,world,tag,scale}=course,points=course.corners.map(([x,z])=>[Math.round(x*scale),Math.round(z*scale)] as P);
   const bends=course.turns.split(' '),pieces:string[]=[];
@@ -30,13 +54,13 @@ function compile(course:Course):TrackMeta{
     if(!last&&(dot(d,nextD)!==0||Math.abs(dot(nextD,nextD)-1)>1e-6))throw Error(id+' non-orthogonal bend '+i);
     if(dot(minus(corner,here),right(d))!==0)throw Error(id+' construction missed heading at '+i);
     const run=dot(minus(corner,here),d)-r;
-    const groups=course.scenes[i]!.split('/').map(s=>s.trim().split(/\s+/).filter(Boolean)).filter(g=>g.length);
+    const groups=course.scenes[i]!.split('/').map(cueGroup).filter(g=>g.tokens.length);
     if(i===0)pieces.push('ST');
     // Keep the entire grid straight and the final sector unambiguous, not
     // merely crossing identical coordinates on a different orientation.
     const head=i===0?7:1,tail=last?7:1;
-    const tiles=groups.flat().reduce((n,p)=>n+span(p),0);
-    const drift=groups.flat().reduce((n,p)=>n+lateral(p),0);
+    const tiles=groups.reduce((n,g)=>n+g.forward,0);
+    const drift=groups.reduce((n,g)=>n+g.drift,0);
     if(last&&drift)throw Error(id+' final straight has lateral offset');
     const space=run-tiles-head-tail-(i===0?1:0)-(last?1:0);
     if(space<0)throw Error(id+' line '+i+' needs '+(-space)+' additional tiles');
@@ -45,7 +69,7 @@ function compile(course:Course):TrackMeta{
     // sequence (e.g. a bank exit, boost then six-tile gap) into one gesture.
     for(let j=0;j<=groups.length;j++){
       straights(Math.floor((j+1)*space/(groups.length+1))-Math.floor(j*space/(groups.length+1)));
-      for(const p of groups[j]??[]){pieces.push(p);if(p==='RU')elevation++;if(p==='RD')elevation--;}
+      for(const p of groups[j]?.tokens??[]){pieces.push(p);if(p==='RU')elevation++;if(p==='RD')elevation--;}
     }
     straights(tail);
     here=plus(plus(here,d,run),right(d),drift);
@@ -60,13 +84,13 @@ function compile(course:Course):TrackMeta{
 
 /** Authored festival venues; part size, checkpoint location, signed stunt
  * direction, inside/outside lines and easy/hard sectors are real geometry.
- * Each circuit starts on a long straight and uses its own non-crossing footprint. */
+ * Each circuit starts on a long straight. Grade crossings use real elevated ribbon. */
 const venues:Course[]=[
- {id:'K1',name:'Syrup Speedway',world:'kitchen',scale:1.33,
-  tag:'The opening parade: a wide grid, an amber syrup loop, a toaster straight and the blue grandstand fly-by.',
-  corners:[[0,42],[25,42],[25,58],[75,58],[75,30],[92,30],[92,-24],[45,-24],[45,-41],[0,-41]],
-  turns:'b7 b4 f3 b6 b4 b6 b7 b4 f4 b7',
-  scenes:['CK / BOOST LOOP:2','BRK','CK','RU RU / BOOST WALL','J1','CK','RD RD / TOAST S7','CK / BOOST','BRK','CK / CORK:-1','BOOST / CK']},
+ {id:'K1',name:'Syrup Speedway',world:'kitchen',scale:1.30,
+  tag:'The Syrup Eight: pass under the four-storey syrup viaduct, climb onto the same crossing, and dive around the toaster terrace.',
+  corners:[[0,50],[50,50],[50,20],[-50,20],[-50,-45],[0,-45]],
+  turns:'b7 b6 b5 b6 b7 b6',
+  scenes:['CK / BOOST','BOOST LOOP:2 / RU RU RU RU / CK','CK','BOOST / CK / BRK','RD RD RD RD / WEAVE:R:4:3:1:2 / CK','TOAST S8 / CORK:-1 / CK','BOOST / CK']},
  {id:'K2',name:'Jam Jar Junction',world:'kitchen',scale:1.25,
   tag:'Cut around the conserve jars, climb the double-deck confectioner’s walk, and cross the checkerboard after a reverse roll.',
   corners:[[0,54],[49,54],[49,36],[30,36],[30,15],[78,15],[78,-48],[50,-48],[50,-21],[0,-21]],
@@ -123,4 +147,21 @@ const venues:Course[]=[
   turns:'b6 f4 b4 f4 b5 f3 b4 b3 f4 b5 f3 b5',
   scenes:['CK / BOOST LOOP:2','SOAP / RU RU / CK','BOOST WALL','CK','BOOST J3 / BRK','DUCK','CK','CORK:-1','RD RD / BOOST','CAN S3 / CK','SOAP','BOOST LOOP:-2','CK']}
 ];
-export const campaign:TrackMeta[]=venues.map(compile);
+/** V7 changes the *driven* route, not just the course names or scenery:
+ * each venue has its own bend sequence, height profile, and stunt rhythm.
+ * Sectors are keyed by construction leg (0 is the grid); every compiled
+ * block remains independently editable and shareable in the workshop. */
+const changes:Record<string,{scale?:number,tag:string,legs:Record<number,string>}>={
+ K2:{tag:'Cut the jar chicane, traverse the high preserve deck, and sweep left past the marmalade press before the violet helix.',legs:{4:'BOOST CORK',5:'RU RU RU / CK',6:'WEAVE:L:3:4:2:1 / BOOST LOOP:-2 / HAMMER',7:'RD RD RD / BOOST'}},
+ K3:{scale:1.072,tag:'Two opposite ignition loops, the sunken mallet bowl and a sweeping exit from the long rocket runway.',legs:{5:'BOOST WALL',6:'RD RD / HAMMER / WEAVE:L:4:3:1:3 / BOOST J3 / CK',7:'BOOST LOOP:-2'}},
+ Y1:{tag:'Take the outside bank around the turreted moat, invert over the dune loop, then launch past the spring garden.',legs:{2:'RU RU RU',3:'WEAVE:R:3:3:2:4 / BOOST LOOP:-2 / LOG',5:'RD RD RD / CORK:-1'}},
+ Y2:{scale:1.33,tag:'Two opposed timber helices bookend a high sawmill catwalk. The asymmetric log-yard esses open late.',legs:{1:'WEAVE:L:3:5:1:0 / LOG / RU RU RU RU / CK',6:'RD RD',7:'BOOST J2 / CK / RD RD'}},
+ Y3:{tag:'Descend from the fossil shelf through a wide outside quarry bowl; the cannon crosses the pit before the long rock spiral.',legs:{3:'RU RU / WALL / LOG',6:'CAN S4 / CHOMP / WEAVE:R:5:3:0:1 / CK',7:'RD RD RD RD / BOOST LOOP:-2'}},
+ A1:{tag:'Roll inside the moonfan, climb past the telescope dome, and invert around the high-lit orbital transfer loop.',legs:{1:'WEAVE:L:4:3:2:2 / FAN / BOOST J2 / CK',2:'RU RU RU',6:'RD RD RD / BRK',7:'BOOST LOOP:-2 / CK'}},
+ A2:{scale:1.24,tag:'Twin moons flank a brass cannon, with a right-hand orbital dogleg as the orrery rotates into view.',legs:{2:'RU RU RU',4:'CAN S4 / WEAVE:R:3:4:1:4 / BOOST LOOP:2',7:'RD RD RD'}},
+ A3:{scale:1.30,tag:'A three-tier satellite yard descends through the comet loop, then zigzags along the relay gantry.',legs:{1:'RU RU RU RU',7:'CK / RD RD',8:'WEAVE:L:4:4:0:2 / BOOST LOOP:2 / FAN',9:'RD RD / BRK'}},
+ B1:{tag:'A full blue-water inversion above the promenade, a shallow soap bend and a broad outside pier sweep.',legs:{1:'SOAP / BOOST LOOP:2 / CK',3:'RU RU RU',4:'DUCK / WEAVE:R:3:4:0:1 / CK / BOOST WALL',5:'RD RD RD',9:'BOOST CORK:-1'}},
+ B2:{tag:'A raised duck marina drops into a real channel jump. A late-apex switch past the buoy arena opens the return.',legs:{2:'RU RU RU',6:'CAN S3 / WEAVE:L:3:5:1:1 / CK / CORK:-1',7:'RD RD RD / DUCK'}},
+ B3:{scale:1.21,tag:'A counter-rotating whirlpool, a double-apex pump gallery and an exposed final drain-cannon sprint.',legs:{1:'WEAVE:R:4:3:2:0 / SOAP / RU RU RU / CK',7:'CORK:-1 / RD',8:'RD RD / BOOST'}}
+};
+export const campaign:TrackMeta[]=venues.map(v=>{const m=changes[v.id];return compile(m?{...v,scale:m.scale??v.scale,tag:m.tag,scenes:v.scenes.map((a,i)=>m.legs[i]??a)}:v);});

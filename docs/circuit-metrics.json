@@ -3,63 +3,67 @@
     "id": "K1",
     "name": "Syrup Speedway",
     "world": "kitchen",
-    "length": 7832.938766042394,
+    "length": 8066.749,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      118.17535881931488,
-      115.66470525662908,
-      115.66027318735783
+      120.036,
+      117.521,
+      117.521
     ],
-    "time": 349.5003372633018,
-    "checkpointCount": 6,
+    "time": 355.078,
+    "checkpointCount": 7,
     "stunts": {
       "LOOP": 1,
       "CORK": 1,
-      "WALL": 1,
-      "J1": 1,
+      "WALL": 0,
+      "J1": 0,
       "J2": 0,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-89bef3f7",
+    "editablePieces": 423
   },
   {
     "id": "K2",
     "name": "Jam Jar Junction",
     "world": "kitchen",
-    "length": 7699.547284905448,
+    "length": 8000.015,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      120.11550459724953,
-      117.59999923482113,
-      117.59999999735001
+      124.466,
+      121.938,
+      121.908
     ],
-    "time": 355.31550382942066,
+    "time": 368.311,
     "checkpointCount": 6,
     "stunts": {
-      "LOOP": 0,
-      "CORK": 2,
+      "LOOP": 1,
+      "CORK": 1,
       "WALL": 1,
       "J1": 0,
       "J2": 1,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-d44c03d5",
+    "editablePieces": 409
   },
   {
     "id": "K3",
     "name": "Toaster Rocket GP",
     "world": "kitchen",
-    "length": 8162.491846683213,
+    "length": 8290.346,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      125.84646671846389,
-      123.2572666494599,
-      123.27602625055505
+      127.787,
+      125.193,
+      125.192
     ],
-    "time": 372.37975961847883,
+    "time": 378.171,
     "checkpointCount": 7,
     "stunts": {
       "LOOP": 2,
@@ -69,45 +73,49 @@
       "J2": 0,
       "J3": 1,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-8b32b63e",
+    "editablePieces": 404
   },
   {
     "id": "Y1",
     "name": "Sandcastle Ribbon",
     "world": "yard",
-    "length": 7793.718290524736,
+    "length": 8018.28,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      118.02404838488656,
-      115.50744666973532,
-      115.50980087603114
+      121.548,
+      119.037,
+      119.032
     ],
-    "time": 349.041295930653,
+    "time": 359.617,
     "checkpointCount": 6,
     "stunts": {
-      "LOOP": 0,
+      "LOOP": 1,
       "CORK": 1,
       "WALL": 1,
       "J1": 1,
       "J2": 0,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-ca2dc07a",
+    "editablePieces": 408
   },
   {
     "id": "Y2",
     "name": "Timberline Bowl",
     "world": "yard",
-    "length": 7819.697540522057,
+    "length": 8258.919,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      119.99036181333871,
-      117.46767984381141,
-      117.47262263086915
+      126.584,
+      124.072,
+      124.067
     ],
-    "time": 354.9306642880193,
+    "time": 374.723,
     "checkpointCount": 6,
     "stunts": {
       "LOOP": 2,
@@ -117,21 +125,23 @@
       "J2": 1,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-eaf65dcc",
+    "editablePieces": 407
   },
   {
     "id": "Y3",
     "name": "Dinosaur Quarry",
     "world": "yard",
-    "length": 8011.555908074232,
+    "length": 8162.777,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      124.01165593159801,
-      121.50038835031857,
-      121.49960150010759
+      126.387,
+      123.867,
+      123.876
     ],
-    "time": 367.0116457820242,
+    "time": 374.13,
     "checkpointCount": 7,
     "stunts": {
       "LOOP": 1,
@@ -141,45 +151,49 @@
       "J2": 0,
       "J3": 0,
       "CAN": 1
-    }
+    },
+    "routeHash": "c1-85e790bd",
+    "editablePieces": 406
   },
   {
     "id": "A1",
     "name": "Moonfan Observatory",
     "world": "attic",
-    "length": 7722.344804505533,
+    "length": 8022.812,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      116.93027248984535,
-      114.41445174757064,
-      114.41234085143381
+      121.554,
+      119.042,
+      119.042
     ],
-    "time": 345.7570650888498,
+    "time": 359.638,
     "checkpointCount": 7,
     "stunts": {
-      "LOOP": 0,
-      "CORK": 2,
+      "LOOP": 1,
+      "CORK": 1,
       "WALL": 1,
       "J1": 0,
       "J2": 1,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-73163c4f",
+    "editablePieces": 401
   },
   {
     "id": "A2",
     "name": "Cannonball Constellation",
     "world": "attic",
-    "length": 7971.704212883375,
+    "length": 8358.109,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      121.22469434683241,
-      118.70260193094548,
-      118.70834445545165
+      126.988,
+      124.475,
+      124.475
     ],
-    "time": 358.63564073322954,
+    "time": 375.938,
     "checkpointCount": 6,
     "stunts": {
       "LOOP": 2,
@@ -189,21 +203,23 @@
       "J2": 0,
       "J3": 1,
       "CAN": 1
-    }
+    },
+    "routeHash": "c1-b609290d",
+    "editablePieces": 409
   },
   {
     "id": "A3",
     "name": "Orbital Switchyard",
     "world": "attic",
-    "length": 8051.897885146304,
+    "length": 8363.12,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      124.04983331230784,
-      121.53233033245161,
-      121.53331521025277
+      128.782,
+      126.262,
+      126.267
     ],
-    "time": 367.1154788550122,
+    "time": 381.311,
     "checkpointCount": 6,
     "stunts": {
       "LOOP": 1,
@@ -213,45 +229,49 @@
       "J2": 1,
       "J3": 0,
       "CAN": 1
-    }
+    },
+    "routeHash": "c1-78249af3",
+    "editablePieces": 408
   },
   {
     "id": "B1",
     "name": "Bubble Boardwalk",
     "world": "bath",
-    "length": 7654.31926459512,
+    "length": 7897.147,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      116.80118534183391,
-      114.28335057385884,
-      114.28315662303208
+      120.488,
+      117.975,
+      117.975
     ],
-    "time": 345.36769253872484,
+    "time": 356.438,
     "checkpointCount": 6,
     "stunts": {
-      "LOOP": 0,
+      "LOOP": 1,
       "CORK": 1,
       "WALL": 1,
       "J1": 0,
       "J2": 1,
       "J3": 0,
       "CAN": 0
-    }
+    },
+    "routeHash": "c1-cde92de6",
+    "editablePieces": 401
   },
   {
     "id": "B2",
     "name": "Rubber Duck Regatta",
     "world": "bath",
-    "length": 8111.87584592602,
+    "length": 8292.547,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      122.79099937509324,
-      120.27578131829532,
-      120.27939548910845
+      125.561,
+      123.055,
+      123.054
     ],
-    "time": 363.346176182497,
+    "time": 371.671,
     "checkpointCount": 7,
     "stunts": {
       "LOOP": 1,
@@ -261,21 +281,23 @@
       "J2": 1,
       "J3": 0,
       "CAN": 1
-    }
+    },
+    "routeHash": "c1-d0f026f1",
+    "editablePieces": 413
   },
   {
     "id": "B3",
     "name": "The Big Drain",
     "world": "bath",
-    "length": 8151.093310546632,
+    "length": 8345.498,
     "closed": true,
     "errors": [],
     "lapTimes": [
-      125.04275638985371,
-      122.5400635655165,
-      122.53334500039767
+      128.007,
+      125.485,
+      125.558
     ],
-    "time": 370.1161649557679,
+    "time": 379.05,
     "checkpointCount": 6,
     "stunts": {
       "LOOP": 2,
@@ -285,6 +307,8 @@
       "J2": 0,
       "J3": 1,
       "CAN": 1
-    }
+    },
+    "routeHash": "c1-f71ef6d8",
+    "editablePieces": 404
   }
 ]

@@ -43,11 +43,11 @@ export class SoftDepth{
   const blur=new Uint32Array(w*h);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    let r=0,g=0,b=0,a=0;
-   for(let dy=-3;dy<=3;dy++)for(let dx=-1;dx<=1;dx++){
-    const c=rgba[Math.max(0,Math.min(h-1,y+dy))*w+Math.max(0,Math.min(w-1,x+dx))],k=(4-Math.abs(dy))*(2-Math.abs(dx))*(c>>>24)/255;
+   for(let dy=-2;dy<=2;dy++)for(let dx=-1;dx<=1;dx++){
+    const c=rgba[Math.max(0,Math.min(h-1,y+dy))*w+Math.max(0,Math.min(w-1,x+dx))],k=(3-Math.abs(dy))*(2-Math.abs(dx))*(c>>>24)/255;
     r+=(c&255)*k;g+=((c>>>8)&255)*k;b+=((c>>>16)&255)*k;a+=k;
    }
-   if(a>.01)blur[y*w+x]=(Math.min(255,a/64*255)<<24)|((b/a)<<16)|((g/a)<<8)|(r/a);
+   if(a>.01)blur[y*w+x]=(Math.min(255,a/36*255)<<24)|((b/a)<<16)|((g/a)<<8)|(r/a);
   }
   const xx=Int32Array.from({length:W},(_,x)=>Math.max(0,Math.min(w-2,Math.floor((x+.5)*w/W-.5))));
   const fx=Float32Array.from({length:W},(_,x)=>Math.max(0,Math.min(1,(x+.5)*w/W-.5-xx[x])));
@@ -62,7 +62,7 @@ export class SoftDepth{
   for(let y=0;y<H;y++){const sy=(y+.5)*h/H-.5,yy=Math.max(0,Math.min(h-2,Math.floor(sy))),fy=Math.max(0,Math.min(1,sy-yy)),row=yy*w,row2=row+w;for(let x=0,i=y*W;x<W;x++,i++){
    if(road[i]<2)continue;const c=sample(x,row,row2,fy),a=(c>>>24)/255;
    if(a<.012)continue;const r=c&255,g=(c>>>8)&255,b=(c>>>16)&255,lit=Math.max(r,g,b)/255;
-   const k=a*(road[i]/255)*(.39+.34*lit)*(.63+.37*Math.min(1,z[i]*15));p[i]=over(c,p[i],Math.min(.64,k));
+   const k=a*(road[i]/255)*(.43+.37*lit)*(.63+.37*Math.min(1,z[i]*15));p[i]=over(c,p[i],Math.min(.68,k));
   }}
  }
  /** Small world-anchored moulded polymer grain, anti-aliased as texels become sub-pixel. */

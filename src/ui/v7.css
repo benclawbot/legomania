@@ -1,0 +1,7 @@
+/* Festival V7 adds routes to the established full-screen game without replacing its controls. */
+.lm-app[data-screen="adventure"] .lm-scene,.lm-app[data-screen="adventure"] .lm-touch,
+.lm-app[data-screen="online-lobby"] .lm-touch { visibility:hidden; }
+.lm-app[data-screen="adventure"] .lm-editorhost,.lm-app[data-screen="online-lobby"] .lm-editorhost { position:absolute;inset:0;overflow:auto;z-index:4; }
+.lm-festival-menu .lm-miniactions{display:flex;flex-wrap:wrap;gap:.45rem}
+.lm-festival-menu .lm-miniactions .lm-textbutton{min-height:40px}
+@media(max-width:760px){.lm-festival-menu .lm-miniactions{gap:.30rem}.lm-festival-menu .lm-miniactions .lm-textbutton{font-size:.82rem;min-height:44px}}

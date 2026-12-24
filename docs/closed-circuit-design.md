@@ -1,6 +1,6 @@
 # Legomania – Stunt Arena closed-circuit revision
 
-**Status: design requirement for the next implementation. Not deployed.**
+**Design history.** The shipped V3 supplied the first closed circuits. For the redesigned World Tour routes, maps and actual driving measurements, see the [V7 circuit guide](circuit-guide.md).
 
 The original twelve point-to-point layouts must be redesigned into twelve continuous, closed circuits. The standard race is three laps (optional one or five laps); the same start/finish line is crossed on every lap. Vertical stunt loops are distinct from circuit closure.
 

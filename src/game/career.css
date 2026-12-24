@@ -1,0 +1,15 @@
+.lm-career .lm-cup-profile{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;padding:16px}
+.lm-cup-profile>div:first-child{display:grid;gap:4px;flex:1}.lm-cup-profile>div:nth-child(2){display:grid;text-align:center;gap:2px}
+.lm-cup-profile h2,.lm-cup-active h2,.lm-cup-tile h2{margin:3px 0;font-size:clamp(20px,2.4vw,32px);line-height:1.1;letter-spacing:-.035em}
+.lm-cup-profile progress{display:block;width:min(100%,420px);height:12px;accent-color:#f9d840}
+.lm-cup-profile span,.lm-cup-profile p{font-size:13px}.lm-cup-profile>div:nth-child(2)>strong{font-size:32px;color:#ffda58}
+.lm-cup-active{margin-bottom:16px;border-left:6px solid #ffce37;padding:16px}.lm-cup-difficulty{margin:0 0 15px;border:1px solid #5591be;padding:12px}.lm-cup-difficulty legend{font-weight:900}.lm-cup-difficulty small{display:block;margin-top:8px}
+.lm-cup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.lm-cup-tile.lm-panel{padding:14px;display:flex;flex-direction:column;gap:9px;border-top:5px solid var(--cup-color);min-width:0}
+.lm-cup-tile .lm-kicker{color:var(--cup-color)}.lm-cup-tile p{margin:0;font-size:13px}.lm-cup-tile ol{padding-left:1.4em;margin:0 0 3px;font-size:14px;line-height:1.7}
+.lm-cup-tile .primary,.lm-cup-lock{margin-top:auto}.lm-cup-lock{display:grid;align-content:center;color:#e8eef6;font-weight:700;font-size:13px;min-height:42px;border:1px solid #6b91bd;border-radius:8px;padding:8px}
+.lm-cup-record{color:#ffe070}.lm-cup-rules,.lm-cup-restart-note{font-size:13px;line-height:1.5}
+.lm-cup-board li{display:grid;grid-template-columns:26px 12px 1fr auto;align-items:center;gap:9px}.lm-cup-board li i{width:10px;height:10px;border-radius:50%;background:var(--driver-color)}.lm-cup-board li.is-you{background:#245895;border-radius:8px}
+.lm-cup-result h2{margin:12px 0 6px;font-size:18px}.lm-cup-result{max-height:calc(100dvh - 18px);overflow:auto}.lm-cup-result .lm-btnrow .lm-btn{white-space:normal}
+@media (max-width:550px){.lm-career .lm-cup-profile{padding:12px}.lm-cup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.lm-cup-tile.lm-panel{padding:10px;gap:7px}.lm-cup-tile h2{font-size:20px}.lm-cup-tile ol{font-size:12px;line-height:1.5}.lm-cup-tile .lm-kicker{font-size:10px}.lm-cup-tile .lm-btn{min-height:44px}}
+@media (max-width:345px){.lm-cup-grid{grid-template-columns:1fr}}

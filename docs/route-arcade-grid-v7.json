@@ -1,0 +1,3139 @@
+{
+  "version": 1,
+  "stepHz": 120,
+  "method": "Live-interactive five-rival/one-player, three-lap fields, same ordering as game. Bot drives the player with arcade handling and requests held items every 0.5 sim seconds. AI participants use their own physics and item decisions. Contact reports count the arcade-hit events emitted to cars (not unique impacts).",
+  "runs": [
+    {
+      "id": "K1",
+      "route": "c1-89bef3f7",
+      "level": "easy",
+      "stepCount": 56561,
+      "contactReports": 64,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.522,
+            116.034,
+            115.973
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 216,
+          "uses": 216,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            147.308,
+            145.96,
+            145.972
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            154.293,
+            152.645,
+            152.647
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            150.716,
+            148.932,
+            148.932
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            158.537,
+            156.394,
+            156.41
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            147.169,
+            144.761,
+            144.757
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "route": "c1-89bef3f7",
+      "level": "sport",
+      "stepCount": 49055,
+      "contactReports": 37,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.522,
+            116.034,
+            115.973
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 216,
+          "uses": 216,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            129.237,
+            127.601,
+            127.598
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            134.514,
+            132.644,
+            132.652
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            131.995,
+            129.865,
+            129.869
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            137.925,
+            135.429,
+            135.43
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            130.142,
+            126.726,
+            126.701
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "route": "c1-89bef3f7",
+      "level": "expert",
+      "stepCount": 44631,
+      "contactReports": 179,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.522,
+            116.034,
+            115.973
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 216,
+          "uses": 216,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            120.076,
+            118.558,
+            118.297
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            123.361,
+            121.192,
+            121.192
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            122.72,
+            119.869,
+            119.525
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            125.633,
+            123.15,
+            123.138
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            122.723,
+            119.802,
+            118.037
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "route": "c1-d44c03d5",
+      "level": "easy",
+      "stepCount": 57904,
+      "contactReports": 26,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            122.008,
+            119.589,
+            119.551
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 202,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            151.698,
+            150.561,
+            150.4
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            158.089,
+            156.467,
+            156.467
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            155.008,
+            153.333,
+            153.25
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            162.195,
+            160.182,
+            160.151
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            151.471,
+            149.064,
+            149.067
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "route": "c1-d44c03d5",
+      "level": "sport",
+      "stepCount": 50620,
+      "contactReports": 52,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            122.008,
+            119.589,
+            119.551
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 202,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            134.278,
+            132.64,
+            132.6
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            138.972,
+            137.1,
+            137.1
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            136.83,
+            134.832,
+            134.734
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            142.11,
+            139.829,
+            139.89
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            134.692,
+            131.533,
+            131.409
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 8
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "route": "c1-d44c03d5",
+      "level": "expert",
+      "stepCount": 46345,
+      "contactReports": 244,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            121.991,
+            119.605,
+            119.551
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 200,
+          "uses": 199,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            125.345,
+            123.557,
+            122.991
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            127.579,
+            125.587,
+            125.681
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            127.997,
+            124.165,
+            124.201
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            130.644,
+            127.824,
+            127.737
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            127.671,
+            123.164,
+            122.233
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "route": "c1-8b32b63e",
+      "level": "easy",
+      "stepCount": 59690,
+      "contactReports": 52,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.904,
+            123.366,
+            123.553
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 201,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            156.16,
+            154.837,
+            154.833
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            162.713,
+            161.067,
+            161.124
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            159.671,
+            157.733,
+            157.733
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            167.348,
+            165.042,
+            165.025
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            155.894,
+            153.461,
+            153.467
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "route": "c1-8b32b63e",
+      "level": "sport",
+      "stepCount": 52076,
+      "contactReports": 90,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.904,
+            123.366,
+            123.553
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 201,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            138.125,
+            136.333,
+            136.267
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            142.834,
+            140.891,
+            140.909
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            140.68,
+            138.483,
+            138.484
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            146.299,
+            143.833,
+            143.833
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            138.39,
+            135.172,
+            135.127
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "route": "c1-8b32b63e",
+      "level": "expert",
+      "stepCount": 47603,
+      "contactReports": 163,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.904,
+            123.366,
+            123.553
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 200,
+          "uses": 200,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            127.776,
+            126.4,
+            126.767
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            130.463,
+            129.037,
+            129.099
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            130.548,
+            127.506,
+            127.511
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            134.05,
+            131.319,
+            131.314
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            130.095,
+            127.713,
+            125.579
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y1",
+      "route": "c1-ca2dc07a",
+      "level": "easy",
+      "stepCount": 57242,
+      "contactReports": 16,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.339,
+            117.069,
+            116.7
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 201,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            148.952,
+            147.697,
+            147.737
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            156.421,
+            154.7,
+            154.7
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            152.546,
+            150.7,
+            150.7
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            160.439,
+            158.3,
+            158.272
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            148.938,
+            146.626,
+            146.629
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 2
+        }
+      ]
+    },
+    {
+      "id": "Y1",
+      "route": "c1-ca2dc07a",
+      "level": "sport",
+      "stepCount": 49680,
+      "contactReports": 108,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.382,
+            116.697,
+            117.03
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 202,
+          "uses": 202,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            130.815,
+            129.371,
+            129.624
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            136.572,
+            134.667,
+            134.667
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            133.815,
+            131.669,
+            131.667
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            139.385,
+            137.299,
+            137.312
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            131.742,
+            128.679,
+            128.778
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y1",
+      "route": "c1-ca2dc07a",
+      "level": "expert",
+      "stepCount": 45298,
+      "contactReports": 318,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.629,
+            116.961,
+            116.922
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 204,
+          "uses": 204,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            121.872,
+            120.227,
+            120.135
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            124.744,
+            123.053,
+            123.033
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            124.176,
+            121.521,
+            121.043
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            127.616,
+            124.94,
+            124.92
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            124.12,
+            121.572,
+            119.268
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y2",
+      "route": "c1-eaf65dcc",
+      "level": "easy",
+      "stepCount": 59378,
+      "contactReports": 133,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            123.178,
+            121.234,
+            121.23
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 200,
+          "uses": 200,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            155.309,
+            153.845,
+            153.837
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            161.98,
+            160.367,
+            160.316
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            158.661,
+            156.765,
+            156.766
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            166.357,
+            164.234,
+            164.221
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            155.082,
+            152.488,
+            152.501
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 8
+        }
+      ]
+    },
+    {
+      "id": "Y2",
+      "route": "c1-eaf65dcc",
+      "level": "sport",
+      "stepCount": 51620,
+      "contactReports": 66,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            123.178,
+            121.234,
+            121.23
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 200,
+          "uses": 200,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            136.414,
+            134.941,
+            134.936
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            141.623,
+            139.753,
+            139.754
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            139.283,
+            137,
+            137
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            144.727,
+            142.706,
+            142.727
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            137.162,
+            133.836,
+            133.742
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y2",
+      "route": "c1-eaf65dcc",
+      "level": "expert",
+      "stepCount": 47085,
+      "contactReports": 261,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            123.678,
+            121.252,
+            121.063
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 197,
+          "uses": 197,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            127.162,
+            125.201,
+            124.799
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            129.569,
+            127.956,
+            127.806
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            129.81,
+            126.676,
+            126.125
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            132.534,
+            129.917,
+            129.919
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            129.937,
+            125.407,
+            124.191
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 3
+        }
+      ]
+    },
+    {
+      "id": "Y3",
+      "route": "c1-85e790bd",
+      "level": "easy",
+      "stepCount": 59053,
+      "contactReports": 90,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.302,
+            121.882,
+            121.777
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 204,
+          "uses": 204,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            153.661,
+            152.599,
+            152.578
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 6,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            161.374,
+            159.666,
+            159.654
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            157.48,
+            155.567,
+            155.582
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            165.433,
+            163.333,
+            163.334
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            154.097,
+            151.636,
+            151.598
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y3",
+      "route": "c1-85e790bd",
+      "level": "sport",
+      "stepCount": 51424,
+      "contactReports": 53,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.319,
+            121.855,
+            121.778
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 203,
+          "uses": 203,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            135.607,
+            134.128,
+            133.967
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            141.206,
+            139.299,
+            139.311
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            137.556,
+            136.292,
+            136.233
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            144.499,
+            142,
+            142.031
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            135.331,
+            133.176,
+            133.167
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "Y3",
+      "route": "c1-85e790bd",
+      "level": "expert",
+      "stepCount": 46945,
+      "contactReports": 230,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.345,
+            121.872,
+            121.735
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 202,
+          "uses": 202,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            126.144,
+            124.93,
+            124.736
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            129.201,
+            127.741,
+            127.607
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 7,
+          "uses": 7,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            129.05,
+            126.453,
+            125.8
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            132.204,
+            129.5,
+            129.499
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            128.931,
+            125.919,
+            124.028
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "route": "c1-73163c4f",
+      "level": "easy",
+      "stepCount": 57086,
+      "contactReports": 31,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.232,
+            116.52,
+            116.529
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 207,
+          "uses": 207,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            149.471,
+            148.109,
+            147.992
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            155.713,
+            154.089,
+            154.045
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            152.732,
+            150.815,
+            150.933
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            159.979,
+            157.866,
+            157.867
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            148.807,
+            146.585,
+            146.599
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "route": "c1-73163c4f",
+      "level": "sport",
+      "stepCount": 49646,
+      "contactReports": 89,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.232,
+            116.52,
+            116.529
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 207,
+          "uses": 207,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            131.503,
+            129.827,
+            129.64
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            136.237,
+            134.209,
+            134.2
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            134.213,
+            131.784,
+            131.706
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            139.549,
+            137.07,
+            137.098
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            131.798,
+            128.684,
+            128.466
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "route": "c1-73163c4f",
+      "level": "expert",
+      "stepCount": 45232,
+      "contactReports": 189,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            119.285,
+            116.765,
+            116.743
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 208,
+          "uses": 208,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            121.785,
+            120.132,
+            120.201
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            124.792,
+            122.667,
+            122.667
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            124.339,
+            121.51,
+            121.068
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            127.432,
+            124.734,
+            124.766
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            124.296,
+            120.907,
+            119.213
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "route": "c1-b609290d",
+      "level": "easy",
+      "stepCount": 59427,
+      "contactReports": 54,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.803,
+            122.411,
+            122.376
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 210,
+          "uses": 210,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            154.786,
+            153.516,
+            153.551
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            162.254,
+            160.6,
+            160.6
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            158.502,
+            156.633,
+            156.633
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            166.485,
+            164.367,
+            164.367
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            154.947,
+            152.64,
+            152.533
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "route": "c1-b609290d",
+      "level": "sport",
+      "stepCount": 51767,
+      "contactReports": 54,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.804,
+            122.412,
+            122.347
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 208,
+          "uses": 208,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            136.231,
+            134.902,
+            134.944
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            142.251,
+            140.327,
+            140.376
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            139.488,
+            137.285,
+            137.296
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            145.189,
+            143.095,
+            143.1
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            137.601,
+            134.182,
+            134.272
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "route": "c1-b609290d",
+      "level": "expert",
+      "stepCount": 47295,
+      "contactReports": 313,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.793,
+            122.449,
+            122.454
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 209,
+          "uses": 209,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            126.975,
+            125.291,
+            124.97
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            129.801,
+            128.734,
+            128.499
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 7,
+          "uses": 7,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            130.263,
+            127.005,
+            126.471
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            133.121,
+            130.5,
+            130.5
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            130.269,
+            126.499,
+            124.572
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "route": "c1-78249af3",
+      "level": "easy",
+      "stepCount": 60175,
+      "contactReports": 58,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.704,
+            123.155,
+            123.298
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 202,
+          "uses": 201,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            157.572,
+            156.19,
+            156.234
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            164.337,
+            162.636,
+            162.633
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            161.038,
+            159.217,
+            159.163
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            168.517,
+            166.429,
+            166.504
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            157.359,
+            154.813,
+            154.796
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "route": "c1-78249af3",
+      "level": "sport",
+      "stepCount": 52515,
+      "contactReports": 80,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.714,
+            123.573,
+            123.5
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 199,
+          "uses": 199,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            138.35,
+            137.324,
+            137.351
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            143.935,
+            142.021,
+            142.178
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            141.577,
+            139.5,
+            139.5
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            147.558,
+            144.985,
+            145.082
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            139.728,
+            136.313,
+            136.252
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "route": "c1-78249af3",
+      "level": "expert",
+      "stepCount": 47894,
+      "contactReports": 250,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.714,
+            123.574,
+            123.5
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 197,
+          "uses": 197,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            128.9,
+            127.367,
+            127.233
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            132.236,
+            130.159,
+            130.031
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 7,
+          "uses": 6,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            132.278,
+            128.742,
+            128.51
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            134.781,
+            132.167,
+            132.167
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            132.413,
+            127.384,
+            126.534
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "route": "c1-cde92de6",
+      "level": "easy",
+      "stepCount": 56466,
+      "contactReports": 57,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.579,
+            115.732,
+            115.999
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 196,
+          "uses": 196,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            147.288,
+            145.974,
+            145.878
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            154.298,
+            152.665,
+            152.578
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            150.683,
+            148.86,
+            148.867
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            158.282,
+            156.097,
+            156.171
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            147.355,
+            144.997,
+            144.805
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "route": "c1-cde92de6",
+      "level": "sport",
+      "stepCount": 49124,
+      "contactReports": 74,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.579,
+            115.732,
+            115.999
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 195,
+          "uses": 195,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            129.626,
+            127.86,
+            127.96
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            135.132,
+            133.2,
+            133.106
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            132.507,
+            130.133,
+            130.155
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            138.07,
+            135.652,
+            135.637
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            130.176,
+            127.149,
+            127.016
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "route": "c1-cde92de6",
+      "level": "expert",
+      "stepCount": 44818,
+      "contactReports": 228,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            118.577,
+            115.733,
+            115.821
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 195,
+          "uses": 195,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            120.149,
+            119.243,
+            118.761
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            124.273,
+            121.767,
+            121.767
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 7,
+          "uses": 7,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            123.374,
+            120.332,
+            119.814
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            126.42,
+            123.53,
+            123.533
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            123.182,
+            120.089,
+            118.107
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "route": "c1-d0f026f1",
+      "level": "easy",
+      "stepCount": 58839,
+      "contactReports": 19,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            123.533,
+            121.45,
+            121.126
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 203,
+          "uses": 203,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            154.025,
+            152.699,
+            152.704
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            160.51,
+            158.903,
+            158.86
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            157.45,
+            155.502,
+            155.531
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            164.884,
+            162.709,
+            162.724
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            153.654,
+            151.381,
+            151.37
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "route": "c1-d0f026f1",
+      "level": "sport",
+      "stepCount": 51231,
+      "contactReports": 87,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.06,
+            121.558,
+            121.564
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 204,
+          "uses": 204,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            135.502,
+            134.088,
+            133.936
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            140.552,
+            138.578,
+            138.633
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            138.337,
+            136.087,
+            136.1
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            143.787,
+            141.567,
+            141.567
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            136.287,
+            132.9,
+            132.807
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "route": "c1-d0f026f1",
+      "level": "expert",
+      "stepCount": 46650,
+      "contactReports": 229,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            124.025,
+            121.615,
+            121.5
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 204,
+          "uses": 204,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            125.77,
+            124.168,
+            124.127
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 6,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            129.116,
+            126.708,
+            126.825
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 5,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            128.31,
+            125.853,
+            125.216
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            131.099,
+            128.817,
+            128.832
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            127.99,
+            126.278,
+            123.176
+          ],
+          "gates": 21,
+          "crashes": 0,
+          "pickups": 2,
+          "uses": 2,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "route": "c1-f71ef6d8",
+      "level": "easy",
+      "stepCount": 59926,
+      "contactReports": 31,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.46,
+            122.729,
+            122.726
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 193,
+          "uses": 193,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            156.425,
+            155.091,
+            155.14
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 4,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            163.684,
+            162.033,
+            162.033
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            160.011,
+            158.1,
+            158.084
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            167.882,
+            165.76,
+            165.736
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 0,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            156.206,
+            154.02,
+            154.034
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "route": "c1-f71ef6d8",
+      "level": "sport",
+      "stepCount": 52232,
+      "contactReports": 103,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.46,
+            122.729,
+            122.726
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 193,
+          "uses": 193,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            137.264,
+            136.665,
+            136.854
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 6,
+          "uses": 5,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            143.661,
+            141.896,
+            141.8
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 2,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            141.102,
+            138.727,
+            138.816
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            146.215,
+            144.546,
+            144.499
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 3,
+          "uses": 3,
+          "bricks": 2
+        },
+        {
+          "id": 5,
+          "laps": [
+            138.894,
+            135.67,
+            135.93
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "route": "c1-f71ef6d8",
+      "level": "expert",
+      "stepCount": 47824,
+      "contactReports": 212,
+      "stats": [
+        {
+          "id": 0,
+          "laps": [
+            125.545,
+            122.882,
+            122.618
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 192,
+          "uses": 192,
+          "bricks": 0
+        },
+        {
+          "id": 1,
+          "laps": [
+            128.544,
+            127.043,
+            126.44
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 2,
+          "laps": [
+            132.13,
+            130.035,
+            129.931
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 4,
+          "uses": 3,
+          "bricks": 0
+        },
+        {
+          "id": 3,
+          "laps": [
+            130.632,
+            128.381,
+            127.791
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 2
+        },
+        {
+          "id": 4,
+          "laps": [
+            134.564,
+            131.967,
+            131.996
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        },
+        {
+          "id": 5,
+          "laps": [
+            130.689,
+            127.206,
+            125.837
+          ],
+          "gates": 18,
+          "crashes": 0,
+          "pickups": 1,
+          "uses": 1,
+          "bricks": 0
+        }
+      ]
+    }
+  ]
+}

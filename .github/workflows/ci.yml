@@ -11,10 +11,11 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build:worker
+      - run: npm run test:online
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

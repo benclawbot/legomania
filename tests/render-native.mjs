@@ -50,6 +50,14 @@ for(const id of ids){
   draw(gridPose);
   if(gridStats.roadReflection&&reflectionDelta.changedPixelFraction<.002)throw Error('Grid reflection did not affect visible road '+id);
  }
+ if(process.env.ARCADE_PROOF==='1'){
+  // Real track-relative props, same camera and simulation state, no generated overlay.
+  const objects=[{id:1,kind:'pickup',item:'turbo',s:18,lateral:0,active:true},{id:2,kind:'crate',s:22,lateral:-3,active:true},{id:3,kind:'trap',s:16,lateral:3,active:true}];
+  render.setArcadeObjects(objects);render.cam=null;frame(sample(tr,6));const active=shot(id+'-arcade-active');
+  render.setArcadeObjects(objects.map(o=>({...o,active:false})));render.cam=null;frame(sample(tr,6));const hidden=shot(id+'-arcade-inactive');
+  const deltaObjects=delta(active,hidden);if(deltaObjects.changedPixelFraction<.001)throw Error('Arcade object visibility switch did not change frame '+id);
+  console.log('arcade render',id,JSON.stringify(deltaObjects));render.setArcadeObjects([]);
+ }
  // Other public gallery viewpoints use actual fixed-tick drives, rather than placing a car in mid-air.
  if(process.env.VIEWS==='1'){
   const select={K1:['LOOP','TOAST'],K2:['J2','CORK'],K3:['J3','TOAST'],Y1:['J1','CORK'],Y2:['LOOP','LOG'],Y3:['CHOMP','CAN'],A1:['FAN','CORK'],A2:['CAN','J3'],A3:['WALL','FAN'],B1:['SOAP','J2'],B2:['DUCK','WALL'],B3:['CORK','CAN']}[id];

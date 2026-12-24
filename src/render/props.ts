@@ -85,14 +85,19 @@ export function carModel(body:number,paint:number):Part[]{
   bb(side*.845,.91,-.64,.63,.27,.46,co);bb(side*.863,.95,.33,.57,.34,1.10,co);
   bb(side*.849,1.04,1.25,.60,.28,.87,co);bb(side*.849,1.222,1.22,.55,.079,.69,co);
   bb(side*.79,.829,-2.132,.45,.179,.062,0xcd4417);bb(side*.79,.833,-2.169,.355,.118,.032,0xff9526,I,'tailLight');bb(side*.79,.895,-2.174,.322,.021,.024,0xffcd6c,I,'tailLight');
-  bb(side*.81,.90,1.91,.48,.19,.09,0xfff6d0,I,'headLight');bb(side*.63,.602,-2.008,.575,.435,.36,metal,I,'exhaust');
-  d.cyl(side*.63,.602,-2.190,.440,.104,.440,0xc4cad3,ax(Math.PI/2),'exhaust');
-  d.cyl(side*.63,.602,-2.248,.358,.056,.358,0x223146,ax(Math.PI/2),'exhaust');
-  d.cyl(side*.63,.602,-2.276,.304,.037,.304,0x43d9ff,ax(Math.PI/2),'exhaustOutlet');
+  bb(side*.81,.90,1.91,.48,.19,.09,0xfff6d0,I,'headLight');bb(side*.63,.602,-2.008,.649,.496,.36,metal,I,'exhaust');
+  d.cyl(side*.63,.602,-2.190,.525,.104,.525,0xd7e2ed,ax(Math.PI/2),'exhaust');
+  d.cyl(side*.63,.602,-2.248,.433,.056,.433,0x202a3c,ax(Math.PI/2),'exhaust');
+  d.cyl(side*.63,.602,-2.276,.376,.037,.376,0x253845,ax(Math.PI/2),'exhaustOutlet');
   bb(side*.72,1.12,-1.19,.13,.61,.21,N);bb(side*.57,1.29,-.70,.18,.40,.35,N);bb(side*.65,1.00,-.22,.30,.24,.59,N);
   bb(side*.71,1.18,.53,.39,.21,.63,co);bb(side*.930,1.25,1.37,.34,.15,.60,co);
   for(let j=0;j<2;j++)d.stud(side*.86,1.255,-.98+j*.49,.248,co,1);
  }
+ // Separate rear diffuser fins, sockets, panel joints and the bright molded
+ // outer bumper lip retain the reference car's brick construction.
+ bb(0,.59,-2.14,1.73,.13,.26,0x182238);
+ for(const x of [-.39,0,.39])bb(x,.46,-2.07,.11,.11,.23,0x4c596b,I,'rearDiffuser');
+ for(const x of [-.94,.94]){bb(x,.998,-2.015,.34,.095,.23,co);d.stud(x,1.067,-2.014,.22,co,1);}
  bb(0,1.035,-1.37,1.055,.25,1.01,co);
  bb(-.271,1.198,-1.48,.521,.062,.76,co);bb(.271,1.198,-1.48,.521,.062,.76,co);
  bb(0,1.274,-1.31,1.57,.225,.62,co);for(let j=0;j<3;j++)d.stud((j-1)*.46,1.447,-1.32,.299,co,0);

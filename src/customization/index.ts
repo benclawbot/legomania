@@ -1,5 +1,5 @@
 import {BRICK_SHAPES,STICKERS,BUILD_LIMIT,drawSticker,type CustomBrick,type CustomBuild,type BuildTarget,type BrickShape,type StickerId,type Rotation} from '../core/customization';
-import {BuildHistory,CAR_TEMPLATES,DRIVER_TEMPLATES,bounds,clampBrick,getCustomBuild,setCustomBuild,template,palette} from './model';
+import {BuildHistory,CAR_TEMPLATES,DRIVER_TEMPLATES,bounds,clampBrick,getCustomBuild,setCustomBuild,template,palette,nudgeBrick,mirrorBrick,savedBuilds,NAMED_BUILD_LIMIT} from './model';
 import './studio.css';
 export {getCustomBuild,setCustomBuild} from './model';
 type Callbacks={onBack:()=>void;onSave:()=>void};
@@ -14,12 +14,12 @@ const nextId=()=> 'part-'+Date.now().toString(36)+'-'+(++seq).toString(36);
 export function openCustomization(container:HTMLElement, callbacks:Callbacks):()=>void{
  const history=new BuildHistory(getCustomBuild()??{car:template('car',0),driver:template('driver',0)});
  let target:BuildTarget='car',selected:string|null=history.state.car[0]?.id??null;
- let yaw=.9,tilt=.48,zoom=1;let dirty=false;let pointer:{x:number;y:number;id:number;moved:boolean}|null=null;
+ let yaw=.9,tilt=.48,zoom=1;let dirty=false,discardArmed=false,removeArmed='',factoryArmed=false;let pointer:{x:number;y:number;id:number;moved:boolean}|null=null;
  const page=document.createElement('section');page.className='lm-studio';page.dataset.testid='customization';
- page.innerHTML=`<header class="lm-st-head"><button data-act="back" class="lm-st-small" aria-label="Back to garage">BACK</button><div><strong>BRICK LAB</strong><span>Design your race machine.</span></div><button data-act="save" class="lm-st-save" data-testid="custom-save">SAVE BUILD</button></header>
+ page.innerHTML=`<header class="lm-st-head"><button data-act="back" class="lm-st-small" aria-label="Back to garage">BACK</button><div><strong>BRICK LAB</strong><span>Design your race machine.</span></div><button data-act="save" class="lm-st-save" data-testid="custom-save">SAVE &amp; EQUIP</button></header>
  <nav class="lm-st-tabs" aria-label="Build target"><button data-target="car" aria-pressed="true" data-testid="custom-car">CAR</button><button data-target="driver" aria-pressed="false" data-testid="custom-driver">DRIVER</button></nav>
  <div class="lm-st-layout"><div class="lm-st-stage"><canvas aria-label="Orbit and tap the model to select bricks" tabindex="0"></canvas><div class="lm-st-view-tools"><button data-act="rotleft" aria-label="Orbit left">↶</button><button data-act="rotright" aria-label="Orbit right">↷</button><button data-act="zoomout" aria-label="Zoom out">−</button><button data-act="zoomin" aria-label="Zoom in">+</button><button data-act="viewreset">RESET VIEW</button></div><p class="lm-st-view-hint">Drag to orbit · Tap a brick to select · Scroll to zoom</p></div>
- <aside class="lm-st-tools"><label>STARTING TEMPLATE <select data-select="template" aria-label="Starting template" data-testid="custom-template"></select></label><button data-act="loadtemplate" data-testid="custom-load-template">LOAD TEMPLATE</button>
+ <aside class="lm-st-tools"><section class="lm-st-garage"><strong>MY GARAGE</strong><small>Store up to ${NAMED_BUILD_LIMIT} complete car + driver builds.</small><label>Saved builds<select data-select="saved" aria-label="Saved builds" data-testid="custom-saved"></select></label><div class="lm-st-history"><button data-act="loadsaved" data-testid="custom-load-saved">LOAD BUILD</button><button data-act="deletesaved" data-testid="custom-delete-saved">REMOVE</button></div><label>Build name<input type="text" maxlength="32" placeholder="My racing machine" data-build-name data-testid="custom-build-name" aria-label="Build name"></label><button data-act="saveslot" data-testid="custom-save-slot">SAVE / UPDATE SLOT</button></section><label>STARTING TEMPLATE <select data-select="template" aria-label="Starting template" data-testid="custom-template"></select></label><button data-act="loadtemplate" data-testid="custom-load-template">LOAD TEMPLATE</button>
  <div class="lm-st-history"><button data-act="undo">UNDO</button><button data-act="redo">REDO</button></div>
  <div class="lm-st-part-title"><strong>BRICKS <span data-count></span></strong><label><span>Shape</span><select data-select="newshape" aria-label="New brick shape">${BRICK_SHAPES.map(s=>'<option>'+s+'</option>').join('')}</select></label><button data-act="add" data-testid="custom-add">+ ADD BRICK</button></div>
  <div class="lm-st-list" data-list aria-label="Parts"></div>
@@ -32,8 +32,16 @@ export function openCustomization(container:HTMLElement, callbacks:Callbacks):()
  const getPart=()=>history.state[target].find(p=>p.id===selected);
  const current=()=>history.state[target];
  const report=(s:string)=>{status.textContent=s};
+ const savedSelect=q<HTMLSelectElement>('[data-select=saved]'),buildName=q<HTMLInputElement>('[data-build-name]');
+ const syncSlots=(want=savedSelect.value)=>{
+   const items=savedBuilds.list();
+   const no=document.createElement('option');no.value='';no.textContent=items.length?'Choose a saved build':'No saved builds yet';
+   savedSelect.replaceChildren(no,...items.map(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;return o}));
+   if(items.some(x=>x.id===want))savedSelect.value=want;
+   for(const action of ['loadsaved','deletesaved'])q<HTMLButtonElement>('[data-act='+action+']').disabled=!savedSelect.value;
+ };
  const setTemplates=()=>{tmpl.replaceChildren(...(target==='car'?CAR_TEMPLATES:DRIVER_TEMPLATES).map((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=s;return o}));};
- const change=(fn:(x:CustomBuild)=>void)=>{history.change(fn);dirty=true;refresh()};
+ const change=(fn:(x:CustomBuild)=>void)=>{history.change(fn);dirty=true;discardArmed=false;factoryArmed=false;refresh()};
  const edit=(fn:(p:CustomBrick)=>void)=>{const id=selected;if(!id)return;change(x=>{const p=x[target].find(b=>b.id===id);if(p){fn(p);Object.assign(p,clampBrick(p,target))}})};
  function refresh(){
   if(!getPart())selected=current()[0]?.id??null;
@@ -45,9 +53,12 @@ export function openCustomization(container:HTMLElement, callbacks:Callbacks):()
   const p=getPart();
   if(!p){inspector.innerHTML='<p>Select or add a brick to edit.</p>';draw();return}
   const fields=(['x','y','z','w','h','d'] as const).map(k=>`<label>${({x:'Right / left',y:'Height',z:'Front / back',w:'Width',h:'Thickness',d:'Depth'})[k]}<input type="number" step="${target==='car'?'.25':'.05'}" min="${['w','h','d'].includes(k)?'.025':'-4'}" max="4" value="${number(p[k])}" data-num="${k}" aria-label="${k}"></label>`).join('');
-  inspector.innerHTML=`<section class="lm-st-inspector"><strong>SELECTED BRICK</strong><div class="lm-st-row"><label>Shape<select data-prop="shape" data-testid="custom-shape">${BRICK_SHAPES.map(s=>`<option ${s===p.shape?'selected':''}>${s}</option>`).join('')}</select></label><label>Sticker<select data-prop="sticker" data-testid="custom-sticker">${STICKERS.map(s=>`<option ${s===(p.sticker??'none')?'selected':''}>${s}</option>`).join('')}</select></label></div>
+  inspector.innerHTML=`<section class="lm-st-inspector"><strong>SELECTED BRICK</strong><div class="lm-st-row"><label>Shape<select data-prop="shape" data-testid="custom-shape">${BRICK_SHAPES.map(s=>`<option ${s===p.shape?'selected':''}>${s}</option>`).join('')}</select></label><label>Sticker<select data-prop="sticker" data-testid="custom-sticker">${STICKERS.map(s=>`<option ${s===(p.sticker??'none')?'selected':''}>${s}</option>`).join('')}</select></label><canvas class="lm-st-sticker-preview" width="64" height="64" aria-hidden="true"></canvas></div>
   <div class="lm-st-colors" aria-label="Brick colors">${palette.map(c=>`<button data-color="${c}" aria-label="Color ${c}" aria-pressed="${c===p.color}" style="--color:${c}"></button>`).join('')}<input type="color" data-prop="color" value="${p.color}" aria-label="Custom color"></div>
-  <div class="lm-st-fields">${fields}</div><div class="lm-st-history"><button data-act="rotate" data-testid="custom-rotate">ROTATE ${p.rotation}°</button><button data-act="duplicate">DUPLICATE</button><button data-act="delete">DELETE</button></div></section>`;
+  <div class="lm-st-nudge" aria-label="Nudge selected brick"><span>MOVE BRICK ON GRID</span><button data-act="nudge:x:-1" aria-label="Move left">←</button><button data-act="nudge:x:1" aria-label="Move right">→</button><button data-act="nudge:y:1" aria-label="Move up">↑</button><button data-act="nudge:y:-1" aria-label="Move down">↓</button><button data-act="nudge:z:1" aria-label="Move forward">FWD</button><button data-act="nudge:z:-1" aria-label="Move backward">BACK</button></div>
+  <div class="lm-st-fields">${fields}</div><div class="lm-st-history"><button data-act="rotate" data-testid="custom-rotate">ROTATE ${p.rotation}°</button><button data-act="duplicate">DUPLICATE</button><button data-act="delete">DELETE</button></div><div class="lm-st-history"><button data-act="mirror" data-testid="custom-mirror">MIRROR ACROSS CENTER</button></div></section>`;
+  const decal=inspector.querySelector<HTMLCanvasElement>('.lm-st-sticker-preview');
+  if(decal){const paint=decal.getContext('2d');if(paint&&p.sticker)drawSticker(paint,p.sticker,64);}
   draw();
  }
  function boxFaces(part:CustomBrick,origin:P={x:0,y:0,z:0}):Face[]{
@@ -112,10 +123,38 @@ export function openCustomization(container:HTMLElement, callbacks:Callbacks):()
    ctx.font='700 12px system-ui';ctx.fillStyle='#ddf2dc88';ctx.fillText(target==='car'?'FUNCTIONAL CHASSIS · COSMETIC BRICKS':'ORIGINAL DRIVER · COSMETIC BRICKS',12,18);
  }
  function action(act:string){
-   if(act==='back'){if(dirty){report('Unsaved changes. Save build to keep them, or tap Back again to discard.');dirty=false;return}callbacks.onBack();return}
+   if(act==='back'){if(dirty&&!discardArmed){report('Unsaved changes. Save & Equip, save a named slot, or tap Back again to discard.');discardArmed=true;return}callbacks.onBack();return}
    if(act==='save'){const ok=setCustomBuild(history.state);report(ok?'Build saved.':'Build available this session; storage unavailable.');dirty=false;callbacks.onSave();return}
-   if(act==='factory'){setCustomBuild(null);dirty=false;callbacks.onSave();return}
-   if(act==='undo'){history.undo();dirty=true;refresh();return}if(act==='redo'){history.redo();dirty=true;refresh();return}
+   if(act==='factory'){
+     if(!factoryArmed){report('Use the factory model? Tap again to equip it. Your named builds are kept.');factoryArmed=true;return}
+     setCustomBuild(null);dirty=false;callbacks.onSave();return;
+   }
+   if(act==='saveslot'){
+     const result=savedBuilds.upsert(buildName.value,history.state);
+     if(!result.ok){report(result.reason);return}
+     syncSlots(result.id);buildName.value=savedBuilds.load(result.id)?.name??'';
+     report(savedBuilds.persistent?'Named build saved. Save & Equip to race with it.':'Named build available for this session only. Save & Equip to race with it.');return;
+   }
+   if(act==='loadsaved'){
+     const stored=savedBuilds.load(savedSelect.value);if(!stored)return;
+     buildName.value=stored.name;change(x=>{x.car=stored.build.car;x.driver=stored.build.driver});report('Build loaded. Undo to return to your previous model. Save & Equip to race with it.');return;
+   }
+   if(act==='deletesaved'){
+     const id=savedSelect.value,stored=savedBuilds.load(id);if(!stored)return;
+     if(removeArmed!==id){removeArmed=id;report('Remove "'+stored.name+'" from your garage? Tap Remove again. Current model stays intact.');return}
+     savedBuilds.remove(id);removeArmed='';syncSlots('');buildName.value='';report('Named slot removed. Your equipped model and current draft are unchanged.');return;
+   }
+   if(act==='mirror'){
+     const p=getPart();if(!p)return;
+     if(Math.abs(p.x)<.0001){report('Move the brick off-center first to create a mirrored copy.');return}
+     if(current().length>=BUILD_LIMIT){report('Part limit reached.');return}
+     const mirrored=mirrorBrick(p,target,nextId());selected=mirrored.id;change(x=>x[target].push(mirrored));report('Mirrored copy placed.');return;
+   }
+   if(act.startsWith('nudge:')){
+     const [,axis,direction]=act.split(':');
+     if(axis==='x'||axis==='y'||axis==='z')edit(p=>Object.assign(p,nudgeBrick(p,target,axis,direction==='-1'?-1:1)));return;
+   }
+   if(act==='undo'){history.undo();dirty=true;discardArmed=false;refresh();return}if(act==='redo'){history.redo();dirty=true;discardArmed=false;refresh();return}
    if(act==='loadtemplate'){change(x=>x[target]=template(target,Number(tmpl.value)));report('Template loaded. Undo restores your previous model.');return}
    if(act==='rotleft'){yaw-=.35;draw();return}if(act==='rotright'){yaw+=.35;draw();return}
    if(act==='zoomout'){zoom=Math.max(.6,zoom-.16);draw();return}if(act==='zoomin'){zoom=Math.min(2.2,zoom+.16);draw();return}
@@ -138,6 +177,7 @@ export function openCustomization(container:HTMLElement, callbacks:Callbacks):()
    if(el.dataset.act)action(el.dataset.act);
  };
  const changed=(e:Event)=>{const t=e.target as HTMLInputElement;
+  if(t===savedSelect as unknown as HTMLInputElement){removeArmed='';const stored=savedBuilds.load(savedSelect.value);buildName.value=stored?.name??'';syncSlots(savedSelect.value);return;}
   if(t.dataset.num&&Number.isFinite(t.valueAsNumber)){const k=t.dataset.num as 'x'|'y'|'z'|'w'|'h'|'d';const n=t.valueAsNumber;edit(p=>p[k]=n)}
   if(t.dataset.prop==='shape')edit(p=>p.shape=t.value as BrickShape);
   if(t.dataset.prop==='sticker')edit(p=>p.sticker=t.value as StickerId);
@@ -149,6 +189,6 @@ export function openCustomization(container:HTMLElement, callbacks:Callbacks):()
  const up=(e:PointerEvent)=>{if(!pointer)return;if(!pointer.moved){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*(canvas.width/r.width),y=(e.clientY-r.top)*(canvas.height/r.height);for(let i=hit.length-1;i>=0;i--)if(ctx.isPointInPath(hit[i].path,x,y)){selected=hit[i].id;refresh();break}}pointer=null};
  const wheel=(e:WheelEvent)=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.2,zoom-e.deltaY*.001));draw()};
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',()=>pointer=null);canvas.addEventListener('wheel',wheel,{passive:false});
- const obs=new ResizeObserver(draw);obs.observe(canvas);setTemplates();refresh();
+ const obs=new ResizeObserver(draw);obs.observe(canvas);setTemplates();syncSlots();refresh();
  return ()=>{obs.disconnect();page.removeEventListener('click',click);page.removeEventListener('change',changed);page.remove()};
 }

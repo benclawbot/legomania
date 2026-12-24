@@ -1,4 +1,5 @@
 import {DEFAULT_SETTINGS} from '../core/contracts';
+import {V3_CIRCUITS} from '../data/route-archive';
 import type {CarState,Ghost,GhostSample,InputFrame,InputRun,Medal,MedalTimes,Settings,TrackMeta,Vec3,WorldId} from '../core/contracts';
 
 export const WORLDS:WorldId[]=['kitchen','yard','attic','bath'];
@@ -144,7 +145,16 @@ const LEGACY_SPRINTS:Record<string,string>={K1:'ST S4 CK S2 R S3 L S3 J1 S3 CK B
 // Previously earned medals unlock the same cosmetic equipment/worlds. They
 // remain archived in the save and are never circuit times or target ghosts.
 export function legacyMedal(p:Progress,t:TrackMeta):Medal {
-  const b=p.records[t.id];return t.circuit&&b&&LEGACY_SPRINTS[t.id]!==undefined&&b.layout===LEGACY_SPRINTS[t.id]&&!b.routeHash?b.medal:'none';
+  if(!t.circuit)return 'none';
+  const b=p.records[t.id],old=V3_CIRCUITS[t.id];
+  let award:Medal=b&&LEGACY_SPRINTS[t.id]!==undefined&&b.layout===LEGACY_SPRINTS[t.id]&&!b.routeHash?b.medal:'none';
+  // Accept only the shipped blueprint, not arbitrary same-name custom routes.
+  // bestFor also verifies the record key, whole layout, lap count and ghost's laps.
+  if(old&&old!==t.layout){
+    const previous={...t,layout:old};
+    for(const laps of [1,3,5]){const m=bestFor(p,previous,laps)?.medal;if(m&&MEDALS.indexOf(m)>MEDALS.indexOf(award))award=m;}
+  }
+  return award;
 }
 export function trackMedal(p:Progress,t:TrackMeta):Medal {
   const candidates=(t.circuit?[1,3,5]:[1]).map(l=>bestFor(p,t,l)?.medal??'none');

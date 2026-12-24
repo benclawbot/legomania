@@ -25,6 +25,8 @@ export class BoostJets{
    // Advect independent streaks down the actual nozzle axis, instead of teleporting a texture.
    for(let i=0;i<11;i++){const b=P.length/3,ph=i*.61803398875+.168*(sign+1);
     for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]])vertex(x,y,z,u,v,ph,3);E.push(b,b+1,b+2,b,b+2,b+3)}
+   for(let i=0;i<8;i++){const b=P.length/3,ph=i*.61803398875+.31*(sign+1);
+    for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]])vertex(sign*1.02,.24,z+.40,u,v,ph,4);E.push(b,b+1,b+2,b,b+2,b+3)}
   }
   this.geometry=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('jetUv',new T.Float32BufferAttribute(A,4));this.geometry.setIndex(E);
   this.material=new T.ShaderMaterial({uniforms:{clock:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,blending:T.AdditiveBlending,toneMapped:false,
@@ -32,7 +34,7 @@ export class BoostJets{
     void main(){a=jetUv;powered=instanceColor.rg;float t=a.x,k=a.w,ph=a.z+powered.y,now=clock;vec3 p=position;
      if(k<1.5){float m=smoothstep(0.,.17,t)*(1.-t);p.x+=m*(.063*sin(t*18.-now*16.+ph)+.032*sin(t*39.-now*35.+ph));
       p.y+=m*(.081*sin(t*16.-now*19.+ph*1.3)+.023*sin(t*35.-now*30.));p.z=-2.295+(p.z+2.295)*(.58+.42*powered.x);}
-     if(k>2.5){float age=fract(now*(.9+fract(ph*3.7)*.46)+ph);float h=fract(sin(ph*21.7)*4375.545),theta=ph*13.73;
+     if(k>=3.5){float age=fract(now*(1.31+fract(ph*2.1)*.63)+ph);float h=fract(sin(ph*29.8)*977.23);p.x+=sign(p.x)*age*(.58+.85*h)+(.015+.014*h)*(a.y*2.-1.);p.y+=.44*age*(1.-age)*h;p.z-=age*(1.8+2.0*h)+a.x*(.09+.22*age);powered.y=age;}else if(k>2.5){float age=fract(now*(.9+fract(ph*3.7)*.46)+ph);float h=fract(sin(ph*21.7)*4375.545),theta=ph*13.73;
       p.x+=cos(theta)*(.13+age*age*(.38+h))+(.016+.012*h)*(a.y*2.-1.);p.y+=sin(theta)*(.14+age*age*.55)+.13*age;
       p.z-=.23+age*(4.1+1.8*h)+a.x*(.09+.35*age);powered.y=age;}
      gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);}`,
@@ -43,7 +45,7 @@ export class BoostJets{
       color=mix(color,vec3(.85,.996,1.),.74*(1.-smoothstep(.018,.19,u))+.23*core);
       opacity=exp(-v*v*mix(3.2,4.9,k))*pow(max(0.,1.-u),mix(1.2,1.65,k))*beat*(1.-smoothstep(.78,1.,v))*mix(.82,.35,k);}
      else if(k<2.5){float r=length(a.xy*2.-1.);color=mix(vec3(.0,.48,1.),vec3(.89,1.,1.),exp(-22.*r*r));opacity=pow(max(0.,1.-r),2.35);}
-     else{color=mix(vec3(.13,.69,1.),vec3(.90,1.,1.),1.-u);opacity=sin(3.14159*clamp(powered.y,0.,1.))*(1.-v*.55)*.82;}
+     else if(k<3.5){color=mix(vec3(.13,.69,1.),vec3(.90,1.,1.),1.-u);opacity=sin(3.14159*clamp(powered.y,0.,1.))*(1.-v*.55)*.82;}else{color=mix(vec3(1.,.27,.02),vec3(1.,.84,.47),1.-u);opacity=sin(3.14159*clamp(powered.y,0.,1.))*(1.-v*.75)*.85;}
      gl_FragColor=vec4(color,clamp(opacity*powered.x,0.,1.));
     }`});
   this.mesh=new T.InstancedMesh(this.geometry,this.material,instances);this.mesh.frustumCulled=false;this.mesh.renderOrder=4;this.mesh.count=0;this.mesh.visible=false;this.mesh.setColorAt(0,new T.Color(1,1,1));this.mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -95,20 +97,26 @@ export class FestivalLighting{
       vec4 h=roadProjector*vec4(festivalWorld,1.);vec2 uv=h.xy/max(h.w,.0001);
       float valid=(1.-smoothstep(.14,.97,abs(dot(roadPlane,vec4(festivalWorld,1.)))))*smoothstep(.82,.96,abs(dot(roadN,roadPlane.xyz)));
       float border=smoothstep(0.,.035,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
-      if(h.w>.01&&valid*border>.001){vec2 blur=vec2(1.3,5.3)*reflectPixel;vec4 ref=texture2D(reflectedScene,uv)*.39+
+      if(h.w>.01&&valid*border>.001){vec2 blur=vec2(.85,3.75)*reflectPixel;vec4 ref=texture2D(reflectedScene,uv)*.39+
        (texture2D(reflectedScene,uv+blur)+texture2D(reflectedScene,uv-blur))*.22+
        (texture2D(reflectedScene,uv+blur*2.35)+texture2D(reflectedScene,uv-blur*2.35))*.085;
        vec3 eye=normalize(cameraPosition-festivalWorld);float fres=pow(1.-abs(dot(roadN,eye)),1.7);
        // Only the local tangent sheet reflects, never the other side of a corkscrew.
        float lumRef=dot(ref.rgb,vec3(.2126,.7152,.0722));
-       float mask=reflectWeight*valid*border*(.09+.37*fres)*ref.a*smoothstep(.065,.58,lumRef);
-       outgoingLight=mix(outgoingLight,outgoingLight*.79+ref.rgb*1.05,mask);
+       float mask=reflectWeight*valid*border*(.14+.44*fres)*ref.a*smoothstep(.065,.58,lumRef);
+       outgoingLight=mix(outgoingLight,outgoingLight*.81+ref.rgb*1.11,mask);
       }
      }
      for(int i=0;i<4;i++){if(jetHead[i].w>.001){vec3 ax=jetAxis[i],v=festivalWorld-jetHead[i].xyz;float along=clamp(dot(v,ax),0.,4.2);
        vec3 ray=jetHead[i].xyz+ax*along-festivalWorld;float dd=dot(ray,ray);
        float inc=max(0.,dot(roadN,ray))/max(.26,sqrt(dd));float light=inc*exp(-dd*1.24)*(1.-smoothstep(.2,4.2,along));
-       outgoingLight+=vec3(.006,.38,1.05)*jetHead[i].w*light;}}
+       outgoingLight+=vec3(.006,.46,1.27)*jetHead[i].w*light;}}
+     // Keep the broad sun spot on the dark polymer road softly exposed.
+     // Bright white curbs/paint markings still use their original material.
+     float roadDark=1.-smoothstep(.075,.23,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
+     float peak=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+     float shoulder=peak<=.38?peak:.38+.32*(1.-exp(-(peak-.38)/.40));
+     outgoingLight*=mix(1.,shoulder/max(.0001,peak),roadDark);
      #include <opaque_fragment>`)}
   };material.customProgramCacheKey=()=>isRoad?'festival.road.bounce.3':'festival.plastic.bounce.3';material.needsUpdate=true
  }

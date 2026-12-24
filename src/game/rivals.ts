@@ -1,6 +1,7 @@
 import type {BlockCode,CarState,InputFrame,Track,SimEvent} from '../core/contracts';
 import {botInput,createGridCar,FIXED_DT,stepCar,TUNING,raceLaps,raceLength,type BotProfile} from '../sim';
 import {clonePose,interpolateCar,distanceOf} from './progress';
+import {ArcadeRace} from './arcade';
 
 export type RivalLevel='easy'|'sport'|'expert';
 export type FieldSize=3|5;
@@ -44,8 +45,9 @@ const pace:Record<RivalLevel,[number,number,number]>={easy:[32,21,30],sport:[47,
 const circuitPace:typeof pace={easy:[49,25,41],sport:[57,29,48],expert:[63,32.2,53]};
 export class RivalRace {
   readonly rivals:Rival[];readonly playerStart:CarState;readonly maxTicks:number;readonly laps:number;readonly length:number;private rivalSplits=new Map<string,number>();private plans:Plan[];
-  tick=0;
-  constructor(readonly track:Track,readonly level:RivalLevel='easy',readonly count:FieldSize=3,laps?:number){
+  tick=0;readonly arcade:ArcadeRace|null;
+  constructor(readonly track:Track,readonly level:RivalLevel='easy',readonly count:FieldSize=3,laps?:number,interactive=false){
+    this.arcade=interactive?new ArcadeRace(track):null;
     this.laps=raceLaps(track,laps);this.length=raceLength(track,this.laps);
     this.playerStart=grid(track,0,count,this.laps);this.plans=plan(track);
     this.maxTicks=Math.ceil(Math.max(100,45+this.length/7)/FIXED_DT);
@@ -59,6 +61,8 @@ export class RivalRace {
     // Near another bumper choose a clear side of the road when feasible. No peer's
     // position enters throttle, acceleration, grip, top speed or race timing.
     let lane=r.lane+.35*Math.sin(c.s*.016+r.id);
+    const pickup=near.laneScale>.8&&c.speed<48?this.arcade?.preferredLane(c,r.id):null;
+    if(pickup!==null&&pickup!==undefined)lane=pickup;
     if(near.laneScale>.8&&!c.airborne){let nearest=17;
       for(const other of [player,...this.rivals.map(d=>d.car)]){
         const gap=this.track.closed?(other.s-c.s+this.track.length)%this.track.length:other.s-c.s;
@@ -81,7 +85,7 @@ export class RivalRace {
     frame.throttle*=mix(throttle,1);
     return frame;
   }
-  step(player:CarState){
+  step(player:CarState,useItem=false,jump=false){
     this.tick++;
     // Input is sensed at 30 Hz; dynamic simulation and hazard contact still run
     // at 120 Hz. All drivers observe the same pre-step grid, independent of order.
@@ -93,7 +97,10 @@ export class RivalRace {
       if(r.car.events.some(e=>e.type==='crash'))r.crashes++;
       if(!r.car.finished&&this.tick>=this.maxTicks)r.dnf=true;
     }
+    if(this.arcade)this.arcade.step([{id:0,car:player,use:useItem,hop:jump},...this.rivals.filter(r=>!r.dnf).map(r=>({id:r.id,car:r.car,use:this.arcade!.botUse(r.car,r.id,player)}))]);
   }
+  arcadeObjects(){return this.arcade?.visible()??[];}
+  arcadeStatus(id=0){return this.arcade?.status(id)??null;}
   sectorReference(key:string){return this.rivalSplits.get(key)??null;}
   get settled(){return this.rivals.every(r=>r.car.finished||r.dnf);}
   renderCars(alpha:number){return this.rivals.filter(r=>!r.dnf&&(!r.car.finished||this.tick-r.car.tick<95)).map(r=>({id:r.id,name:r.name,color:r.color,body:r.body,car:interpolateCar(r.prev,r.car,alpha)}));}
